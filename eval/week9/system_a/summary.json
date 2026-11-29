@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "models": {
+      "gemini": {
+        "id": "gemini-3.5-flash-lite",
+        "revision": "gemini-3.5-flash-lite"
+      }
+    },
+    "gpu": null,
+    "contexts_from": "eval\\week8\\model_comparison\\contexts.json",
+    "date": "2026-11-29T12:57:39+00:00",
+    "split": "dev",
+    "items": 56,
+    "limit_per_task": null,
+    "dry_run": false,
+    "decoding": "temperature 0 via the Gemini API (thinking level low when supported)",
+    "dtype": null,
+    "max_new_tokens": {
+      "generation": 200,
+      "dialect_qa": 300
+    },
+    "context_k": 3,
+    "golden_sha256": "68af73d7672315f2b03c180902007b4551ef49f986d38ecbbb80328fee66fd8d",
+    "corpus_sha256": "7ac2f7c7d76e688415172e0817e2e2fa5724e5ab93064c5e40aea56d14a21de9",
+    "rescored": "2026-11-29T12:58:02+00:00"
+  },
+  "results": {
+    "gemini__no_rag": {
+      "dialect_qa": {
+        "items": 14,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 4.2286,
+        "mean_token_f1_proxy": 0.1464,
+        "grounding_hit_rate": null,
+        "mean_answer_words": 36.8571
+      },
+      "generation/folk": {
+        "items": 21,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 5.4124,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 0.9048,
+        "mean_syllable_accuracy": 0.7738,
+        "rhyme_match_rate": 0.2381,
+        "regional_ok_rate": 0.0952,
+        "mean_regional_terms": 0.6667
+      },
+      "generation/rap": {
+        "items": 21,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 5.6171,
+        "structural_pass_rate": 0.1905,
+        "line_count_ok_rate": 1.0,
+        "mean_syllable_accuracy": 0.7738,
+        "rhyme_match_rate": 0.381,
+        "regional_ok_rate": 0.381,
+        "mean_regional_terms": 0.381
+      }
+    },
+    "gemini__rag": {
+      "dialect_qa": {
+        "items": 14,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 4.9786,
+        "mean_token_f1_proxy": 0.1847,
+        "grounding_hit_rate": 0.6667,
+        "mean_answer_words": 34.2143
+      },
+      "generation/folk": {
+        "items": 21,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 5.4752,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 1.0,
+        "mean_syllable_accuracy": 0.881,
+        "rhyme_match_rate": 0.2857,
+        "regional_ok_rate": 0.1429,
+        "mean_regional_terms": 0.8571
+      },
+      "generation/rap": {
+        "items": 21,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 4.8171,
+        "structural_pass_rate": 0.0952,
+        "line_count_ok_rate": 1.0,
+        "mean_syllable_accuracy": 0.8452,
+        "rhyme_match_rate": 0.5714,
+        "regional_ok_rate": 0.1905,
+        "mean_regional_terms": 0.2857
+      }
+    }
+  }
+}
