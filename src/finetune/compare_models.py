@@ -12,12 +12,20 @@ terms and a token. Use the dev split only: the test split is locked.
     python -m src.finetune.compare_models                 # full run
     python -m src.finetune.compare_models --limit 2       # quick smoke test
     python -m src.finetune.compare_models --dry-run       # no models, checks the pipeline
+
+System A (commercial baseline, Week 9) runs through the Gemini API with the key in
+the GEMINI_API_KEY environment variable, reusing the Week 8 contexts so that it
+gets exactly the same input as the untuned models:
+
+    python -m src.finetune.compare_models --models gemini \
+        --contexts eval/week8/model_comparison/contexts.json --output eval/week9/system_a
 """
 import argparse
 import datetime as dt
 import gc
 import hashlib
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -31,6 +39,7 @@ MODELS = {
     "qwen3-4b": "Qwen/Qwen3-4B-Instruct-2507",
     "gemma3-4b": "google/gemma-3-4b-it",
 }
+API_MODELS = {"gemini": "gemini-3.8-flash"}  # system A; override with --gemini-model
 CONDITIONS = ("no_rag", "rag")
 TASKS = ("generation", "dialect_qa")
 CONTEXT_K = 3
@@ -89,11 +98,11 @@ def verse_lines(text):
     lines = []
     for line in text.splitlines():
         line = line.strip()
-        if line.startswith(("* ", "- ", "— ", "• ", "#", "(", "[")):
-            continue  # bullets, headings and notes
+        if line.startswith(("* ", "- ", "— ", "• ", "#")):
+            continue  # bullets and headings
         line = line.strip("*_").strip()  # markdown bold / italics around a verse
-        if not line or line.endswith(":"):
-            continue
+        if not line or line.endswith(":") or line.startswith(("(", "[")):
+            continue  # preambles and notes, also when wrapped in *( … )*
         lines.append(line)
     return lines
 
@@ -239,6 +248,75 @@ class HFGenerator:
         self.torch.cuda.empty_cache()
 
 
+class GeminiGenerator:
+    """System A: a commercial model through the Gemini API (free tier works).
+
+    Gemini 3 models think before answering, and thinking tokens count against the
+    output limit. So the API limit leaves room for thinking (cap + 4096) and asks for
+    a low thinking level; the cap of the evaluation (200 / 300 tokens) is applied to
+    the visible answer only, as for the open models. Temperature 0. Waits between
+    calls and retries on temporary errors; stops at once if the model has no quota.
+    """
+    THINKING_ROOM = 4096
+
+    def __init__(self, model_id, min_interval=6.0, client=None, types=None):
+        if client is None:
+            if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
+                raise RuntimeError("Set GEMINI_API_KEY to a Gemini API key (Google AI Studio).")
+            from google import genai
+            from google.genai import types
+            client = genai.Client()
+        self.client, self.types = client, types
+        self.model_id = self.revision = model_id
+        self.min_interval = min_interval
+        self.thinking_level = "low"   # set to None if the model rejects it
+        self._last = 0.0
+
+    def __call__(self, messages, max_new_tokens):
+        prompt = messages[-1]["content"]
+        for attempt in range(8):
+            wait = self.min_interval - (time.monotonic() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
+            options = {"temperature": 0.0, "max_output_tokens": max_new_tokens + self.THINKING_ROOM}
+            if self.thinking_level:
+                options["thinking_config"] = self.types.ThinkingConfig(thinking_level=self.thinking_level)
+            try:
+                response = self.client.models.generate_content(
+                    model=self.model_id, contents=prompt,
+                    config=self.types.GenerateContentConfig(**options))
+            except Exception as error:  # the SDK raises different classes per version
+                message = str(error)
+                if self.thinking_level and "thinking" in message.lower():
+                    self.thinking_level = None  # model does not accept a thinking level
+                    continue
+                if "limit: 0" in message or "NOT_FOUND" in message or "404" in message:
+                    raise RuntimeError(
+                        f"{self.model_id} is not available on this API key (no free-tier quota or unknown "
+                        f"model). Try another model with --gemini-model. API message: {message[:300]}"
+                    ) from error
+                if any(code in message for code in ("429", "RESOURCE_EXHAUSTED", "500", "503", "UNAVAILABLE")):
+                    delay = min(90, 10 * 2 ** attempt)
+                    print(f"  Gemini busy or rate-limited, retrying in {delay} s "
+                          f"({attempt + 1}/8): {message[:120]}", flush=True)
+                    time.sleep(delay)
+                    continue
+                raise
+            self.revision = getattr(response, "model_version", None) or self.model_id
+            text = (response.text or "").strip()
+            usage = getattr(response, "usage_metadata", None)
+            tokens = getattr(usage, "candidates_token_count", None) or len(text.split())
+            finish = str(getattr((getattr(response, "candidates", None) or [None])[0], "finish_reason", ""))
+            if "MAX_TOKENS" in finish:
+                print(f"  warning: answer stopped at the API token limit ({tokens} visible tokens)", flush=True)
+            return text, tokens
+        raise RuntimeError("The Gemini API kept failing after 8 attempts.")
+
+    def close(self):
+        pass
+
+
 class DryRunGenerator:
     """Stand-in for a model: returns a fixed verse or answer, to test the pipeline."""
     revision = "dry-run"
@@ -315,19 +393,36 @@ def markdown_table(summary):
     return "\n".join(lines)
 
 
-def run(models, limit=None, dry_run=False, output=OUTPUT):
+def make_generator(name, dry_run=False, gemini_model=None, min_interval=6.0):
+    if dry_run:
+        return DryRunGenerator()
+    if name == "gemini":
+        return GeminiGenerator(gemini_model or API_MODELS["gemini"], min_interval)
+    return HFGenerator(MODELS[name])
+
+
+def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
+        gemini_model=None, min_interval=6.0):
     output.mkdir(parents=True, exist_ok=True)
     items = load_items(limit=limit)
-    retriever = DryRunRetriever() if dry_run else make_retriever()
-    contexts = build_contexts(items, retriever)
-    del retriever
-    gc.collect()
+    if contexts_path:
+        # Reuse saved contexts (e.g. Week 8) so that every system gets identical input.
+        contexts = json.loads(Path(contexts_path).read_text(encoding="utf-8"))
+        missing = [item["id"] for item in items if item["id"] not in contexts]
+        if missing:
+            raise ValueError(f"No saved context for {missing}")
+    else:
+        retriever = DryRunRetriever() if dry_run else make_retriever()
+        contexts = build_contexts(items, retriever)
+        del retriever
+        gc.collect()
     (output / "contexts.json").write_text(json.dumps(contexts, ensure_ascii=False, indent=1) + "\n",
                                           encoding="utf-8")
     summary, settings = {}, {"models": {}}
     for name in models:
-        generator = DryRunGenerator() if dry_run else HFGenerator(MODELS[name])
-        settings["models"][name] = {"id": MODELS[name], "revision": generator.revision}
+        generator = make_generator(name, dry_run, gemini_model, min_interval)
+        model_id = (gemini_model or API_MODELS["gemini"]) if name == "gemini" else MODELS[name]
+        settings["models"][name] = {"id": model_id, "revision": generator.revision}
         for condition in CONDITIONS:
             rows = []
             for item in items:
@@ -339,6 +434,7 @@ def run(models, limit=None, dry_run=False, output=OUTPUT):
                 retrieved = [c["id"] for c in context] if condition == "rag" else None
                 scores = (score_generation(item, text) if item["task"] == "generation"
                           else score_dialect(item, text, retrieved))
+                print(f"  {name} / {condition}: {len(rows) + 1}/{len(items)} {item['id']}", flush=True)
                 rows.append({"id": item["id"], "task": item["task"], "mode": item["mode"],
                              "model": name, "condition": condition, "output": text,
                              "generated_tokens": n_tokens, "hit_token_limit": n_tokens >= cap,
@@ -346,15 +442,20 @@ def run(models, limit=None, dry_run=False, output=OUTPUT):
             with (output / f"{name}__{condition}.jsonl").open("w", encoding="utf-8") as f:
                 for row in rows:
                     f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            settings["models"][name]["revision"] = generator.revision
             summary[f"{name}__{condition}"] = summarize(rows)
             print(f"{name} / {condition}: {len(rows)} items done", flush=True)
         generator.close()
 
-    settings.update(_environment(dry_run))
+    settings.update(_environment(dry_run or not any(name in MODELS for name in models)))
+    if contexts_path:
+        settings["contexts_from"] = str(contexts_path)
     settings.update({
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "split": "dev", "items": len(items), "limit_per_task": limit, "dry_run": dry_run,
-        "decoding": "greedy (do_sample=False)", "dtype": "bfloat16",
+        "decoding": ("temperature 0 via the Gemini API (thinking level low when supported)"
+                     if models == ["gemini"] else "greedy (do_sample=False)"),
+        "dtype": None if models == ["gemini"] else "bfloat16",
         "max_new_tokens": MAX_NEW_TOKENS, "context_k": CONTEXT_K,
         "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
         "corpus_sha256": hashlib.sha256(CHUNKS.read_bytes()).hexdigest(),
@@ -366,6 +467,31 @@ def run(models, limit=None, dry_run=False, output=OUTPUT):
     (output / "summary.md").write_text(table + "\n", encoding="utf-8")
     print(table)
     return summary
+
+
+def rescore(directory):
+    """Recompute scores and summaries from saved outputs, without running any model."""
+    directory = Path(directory)
+    items = {row["id"]: row for row in read_jsonl(GOLDEN)}
+    summary_path = directory / "summary.json"
+    report = json.loads(summary_path.read_text(encoding="utf-8"))
+    results = {}
+    for path in sorted(directory.glob("*__*.jsonl")):
+        rows = read_jsonl(path)
+        for row in rows:
+            item = items[row["id"]]
+            row["scores"] = (score_generation(item, row["output"]) if item["task"] == "generation"
+                             else {**score_dialect(item, row["output"], row["retrieved_ids"]),
+                                   "correctness": row["scores"].get("correctness")})
+        with path.open("w", encoding="utf-8") as f:
+            for row in rows:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+        results[path.stem] = summarize(rows)
+    report["results"] = results
+    report["settings"]["rescored"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    summary_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (directory / "summary.md").write_text(markdown_table(results) + "\n", encoding="utf-8")
+    return results
 
 
 def _environment(dry_run):
@@ -380,12 +506,23 @@ def _environment(dry_run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--models", nargs="+", choices=sorted(MODELS), default=list(MODELS))
+    parser.add_argument("--models", nargs="+", choices=sorted(MODELS) + sorted(API_MODELS),
+                        default=list(MODELS))
     parser.add_argument("--limit", type=int, help="Run only the first N items per task.")
     parser.add_argument("--dry-run", action="store_true", help="No models; checks the pipeline.")
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--contexts", type=Path, help="Reuse a saved contexts.json instead of retrieving.")
+    parser.add_argument("--gemini-model", default=API_MODELS["gemini"],
+                        help="Gemini model ID for system A (default: %(default)s).")
+    parser.add_argument("--min-interval", type=float, default=6.0,
+                        help="Seconds between Gemini calls, for free-tier rate limits (default: 6).")
+    parser.add_argument("--rescore", type=Path, help="Only recompute scores for saved outputs in this folder.")
     args = parser.parse_args()
-    run(args.models, args.limit, args.dry_run, args.output)
+    if args.rescore:
+        print(markdown_table(rescore(args.rescore)))
+        return
+    run(args.models, args.limit, args.dry_run, args.output, args.contexts,
+        args.gemini_model, args.min_interval)
 
 
 if __name__ == "__main__":
