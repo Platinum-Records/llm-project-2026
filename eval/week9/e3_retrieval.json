@@ -1,0 +1,3297 @@
+{
+  "settings": {
+    "split": "dev",
+    "query_count": 21,
+    "top_k": 5,
+    "pool": 20,
+    "rrf_k": 60,
+    "dense_model": "BAAI/bge-m3",
+    "dense_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "reranker_revision": null,
+    "bm25": "k1=1.5, b=0.75; lowercase, folded diacritics, words of 3+ letters cut to 5 letters",
+    "filter": "retrieval: same mode; dialect_qa: dialect_evidence = true",
+    "corpus_sha256": "7ac2f7c7d76e688415172e0817e2e2fa5724e5ab93064c5e40aea56d14a21de9",
+    "golden_sha256": "68af73d7672315f2b03c180902007b4551ef49f986d38ecbbb80328fee66fd8d"
+  },
+  "results": {
+    "dense": {
+      "config": {
+        "method": "dense",
+        "filter": false,
+        "rerank": false
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.5754,
+          "mrr_at_10": 0.5897,
+          "hit_rate_at_5": 0.7619,
+          "precision_at_5": 0.2095
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.7315,
+          "mrr_at_10": 0.587,
+          "hit_rate_at_5": 0.8889,
+          "precision_at_5": 0.2444
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.4583,
+          "mrr_at_10": 0.5917,
+          "hit_rate_at_5": 0.6667,
+          "precision_at_5": 0.1833
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.4048,
+          "mrr_at_10": 0.5619,
+          "hit_rate_at_5": 0.7143,
+          "precision_at_5": 0.2
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.5333,
+          "mrr_at_10": 0.6333,
+          "hit_rate_at_5": 0.6,
+          "precision_at_5": 0.16
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "rap-original-002",
+            "folk-jb1895-038",
+            "folk-jb1895-030",
+            "folk-jb1895-005"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.25
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-035",
+            "folk-jb1895-022",
+            "folk-jb1895-007",
+            "folk-jb1895-038",
+            "folk-jb1895-006"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "folk-jb1895-024",
+            "rap-original-009",
+            "rap-original-002",
+            "folk-jb1895-030"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-038",
+            "rap-original-002",
+            "folk-jb1895-020",
+            "folk-jb1895-019"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "folk-jb1895-020",
+            "rap-original-002",
+            "folk-jb1895-006",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.1
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "folk-jb1895-004",
+            "rap-original-002",
+            "rap-original-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-009",
+            "rap-original-010",
+            "folk-jb1895-045",
+            "folk-jb1895-010"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "rap-original-002",
+            "rap-original-013",
+            "folk-jb1895-044",
+            "folk-jb1895-045"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-014",
+            "rap-original-021",
+            "folk-jb1895-038",
+            "folk-jb1895-042"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-007",
+            "folk-jb1895-045",
+            "folk-jb1895-009"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-029",
+            "folk-jb1895-015"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-024",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "rap-original-021"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-014",
+            "folk-jb1895-021",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "rap-original-002",
+            "folk-jb1895-015",
+            "folk-jb1895-038",
+            "folk-jb1895-024"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.2
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "rap-original-006",
+            "rap-original-021",
+            "folk-jb1895-039",
+            "rap-original-017",
+            "folk-jb1895-040"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "rap-original-016",
+            "folk-jb1895-015",
+            "rap-original-002",
+            "rap-original-011",
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-006",
+            "folk-jb1895-037",
+            "folk-jb1895-041",
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "folk-jb1895-029",
+            "folk-jb1895-035",
+            "folk-jb1895-036",
+            "folk-jb1895-019",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-003",
+            "folk-jb1895-045",
+            "folk-jb1895-012",
+            "rap-original-018",
+            "rap-original-010"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-018",
+            "folk-jb1895-045",
+            "rap-original-007",
+            "folk-jb1895-008",
+            "folk-jb1895-041"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-002",
+            "rap-original-001",
+            "rap-original-016"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "bm25": {
+      "config": {
+        "method": "bm25",
+        "filter": false,
+        "rerank": false
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.4563,
+          "mrr_at_10": 0.5317,
+          "hit_rate_at_5": 0.619,
+          "precision_at_5": 0.1905
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.7037,
+          "mrr_at_10": 0.7222,
+          "hit_rate_at_5": 0.7778,
+          "precision_at_5": 0.2222
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.2708,
+          "mrr_at_10": 0.3889,
+          "hit_rate_at_5": 0.5,
+          "precision_at_5": 0.1667
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.3333,
+          "mrr_at_10": 0.381,
+          "hit_rate_at_5": 0.5714,
+          "precision_at_5": 0.2
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.1833,
+          "mrr_at_10": 0.4,
+          "hit_rate_at_5": 0.4,
+          "precision_at_5": 0.12
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "folk-jb1895-001",
+            "rap-original-021",
+            "folk-jb1895-022"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-018",
+            "folk-jb1895-035",
+            "folk-jb1895-038",
+            "folk-jb1895-019"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-012",
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015",
+            "rap-original-009"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-042",
+            "folk-jb1895-015",
+            "rap-original-011",
+            "folk-jb1895-014",
+            "folk-jb1895-030"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-009",
+            "rap-original-011",
+            "folk-jb1895-026"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-001",
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "rap-original-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-015",
+            "rap-original-008",
+            "rap-original-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "rap-original-008",
+            "rap-original-014",
+            "folk-jb1895-037"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-045",
+            "folk-jb1895-003",
+            "folk-jb1895-024",
+            "rap-original-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "rap-original-011"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033",
+            "folk-jb1895-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "folk-jb1895-037",
+            "rap-original-011",
+            "folk-jb1895-015",
+            "rap-original-015"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "dense+filter": {
+      "config": {
+        "method": "dense",
+        "filter": true,
+        "rerank": false
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.6429,
+          "mrr_at_10": 0.6592,
+          "hit_rate_at_5": 0.8571,
+          "precision_at_5": 0.2381
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.75,
+          "mrr_at_10": 0.6296,
+          "hit_rate_at_5": 0.8889,
+          "precision_at_5": 0.2667
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.5625,
+          "mrr_at_10": 0.6813,
+          "hit_rate_at_5": 0.8333,
+          "precision_at_5": 0.2167
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.4048,
+          "mrr_at_10": 0.6633,
+          "hit_rate_at_5": 0.7143,
+          "precision_at_5": 0.2
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.7833,
+          "mrr_at_10": 0.7067,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.24
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "folk-jb1895-038",
+            "folk-jb1895-030",
+            "folk-jb1895-005",
+            "folk-jb1895-027",
+            "folk-jb1895-044"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.6,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-035",
+            "folk-jb1895-022",
+            "folk-jb1895-007",
+            "folk-jb1895-038",
+            "folk-jb1895-006"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-030",
+            "folk-jb1895-040",
+            "folk-jb1895-026",
+            "folk-jb1895-039"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-038",
+            "folk-jb1895-020",
+            "folk-jb1895-019",
+            "folk-jb1895-006"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-006",
+            "folk-jb1895-036",
+            "folk-jb1895-035",
+            "folk-jb1895-040"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.14285714285714285
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "folk-jb1895-004",
+            "folk-jb1895-020",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "rap-original-002",
+            "rap-original-004",
+            "rap-original-018",
+            "rap-original-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.2
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-002",
+            "rap-original-013",
+            "rap-original-019",
+            "rap-original-021",
+            "rap-original-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-014",
+            "folk-jb1895-038",
+            "folk-jb1895-042",
+            "folk-jb1895-001"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-007",
+            "folk-jb1895-045",
+            "folk-jb1895-009"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-029",
+            "folk-jb1895-015"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-024",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-017"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-014",
+            "folk-jb1895-021",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-038",
+            "folk-jb1895-024",
+            "folk-jb1895-019",
+            "folk-jb1895-040"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-039",
+            "folk-jb1895-040",
+            "folk-jb1895-007",
+            "folk-jb1895-023",
+            "folk-jb1895-011"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-020",
+            "folk-jb1895-041",
+            "folk-jb1895-019",
+            "folk-jb1895-035"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-006",
+            "folk-jb1895-037",
+            "folk-jb1895-041",
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "folk-jb1895-029",
+            "folk-jb1895-035",
+            "folk-jb1895-036",
+            "folk-jb1895-019",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-003",
+            "rap-original-018",
+            "rap-original-010",
+            "rap-original-014",
+            "rap-original-008"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-018",
+            "rap-original-007",
+            "rap-original-013",
+            "rap-original-014",
+            "rap-original-001"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-002",
+            "rap-original-001",
+            "rap-original-016"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "hybrid": {
+      "config": {
+        "method": "hybrid",
+        "filter": false,
+        "rerank": false
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.6706,
+          "mrr_at_10": 0.7151,
+          "hit_rate_at_5": 0.9048,
+          "precision_at_5": 0.2476
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.8426,
+          "mrr_at_10": 0.7963,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.2667
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.5417,
+          "mrr_at_10": 0.6542,
+          "hit_rate_at_5": 0.8333,
+          "precision_at_5": 0.2333
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.5119,
+          "mrr_at_10": 0.7143,
+          "hit_rate_at_5": 0.8571,
+          "precision_at_5": 0.2571
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.5833,
+          "mrr_at_10": 0.57,
+          "hit_rate_at_5": 0.8,
+          "precision_at_5": 0.2
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "folk-jb1895-022",
+            "folk-jb1895-001",
+            "rap-original-002",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-035",
+            "folk-jb1895-038",
+            "folk-jb1895-022",
+            "folk-jb1895-018",
+            "folk-jb1895-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "rap-original-009",
+            "rap-original-010",
+            "folk-jb1895-012",
+            "rap-original-021"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-042",
+            "folk-jb1895-030",
+            "folk-jb1895-038",
+            "rap-original-002"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-026",
+            "folk-jb1895-009",
+            "folk-jb1895-014",
+            "rap-original-021",
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "rap-original-014",
+            "folk-jb1895-001"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "folk-jb1895-012",
+            "folk-jb1895-009",
+            "rap-original-010",
+            "folk-jb1895-045"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "rap-original-010",
+            "folk-jb1895-004",
+            "rap-original-002",
+            "rap-original-011"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.1
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-014",
+            "rap-original-021",
+            "folk-jb1895-038",
+            "folk-jb1895-042"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-007",
+            "folk-jb1895-015",
+            "folk-jb1895-045"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-029",
+            "folk-jb1895-015"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-024",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "rap-original-021"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-014",
+            "rap-original-008",
+            "folk-jb1895-021"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-003",
+            "folk-jb1895-045",
+            "rap-original-021",
+            "rap-original-002"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "rap-original-006",
+            "rap-original-021",
+            "folk-jb1895-039",
+            "rap-original-017"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-016",
+            "folk-jb1895-015",
+            "rap-original-002"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-012",
+            "folk-jb1895-037",
+            "folk-jb1895-033",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "folk-jb1895-029",
+            "rap-original-011",
+            "folk-jb1895-035",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "rap-original-004",
+            "rap-original-011",
+            "rap-original-003",
+            "folk-jb1895-037"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.25
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-018",
+            "folk-jb1895-045",
+            "rap-original-010",
+            "rap-original-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-002",
+            "rap-original-011",
+            "rap-original-001"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "hybrid+filter": {
+      "config": {
+        "method": "hybrid",
+        "filter": true,
+        "rerank": false
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.6984,
+          "mrr_at_10": 0.7584,
+          "hit_rate_at_5": 0.9048,
+          "precision_at_5": 0.2762
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.8796,
+          "mrr_at_10": 0.8519,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.3111
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.5625,
+          "mrr_at_10": 0.6883,
+          "hit_rate_at_5": 0.8333,
+          "precision_at_5": 0.25
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.5476,
+          "mrr_at_10": 0.8095,
+          "hit_rate_at_5": 0.8571,
+          "precision_at_5": 0.2857
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.5833,
+          "mrr_at_10": 0.5186,
+          "hit_rate_at_5": 0.8,
+          "precision_at_5": 0.2
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-001",
+            "folk-jb1895-038",
+            "folk-jb1895-030",
+            "folk-jb1895-005"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.8,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-035",
+            "folk-jb1895-038",
+            "folk-jb1895-022",
+            "folk-jb1895-018",
+            "folk-jb1895-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-030",
+            "folk-jb1895-040"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-030",
+            "folk-jb1895-042",
+            "folk-jb1895-014",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-026",
+            "folk-jb1895-009",
+            "folk-jb1895-014",
+            "folk-jb1895-020",
+            "folk-jb1895-006"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "folk-jb1895-001",
+            "folk-jb1895-020"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-002",
+            "rap-original-004",
+            "rap-original-018"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.25,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-021",
+            "rap-original-010",
+            "rap-original-011",
+            "rap-original-015",
+            "rap-original-002"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.14285714285714285
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-014",
+            "folk-jb1895-038",
+            "folk-jb1895-042",
+            "folk-jb1895-001"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-015",
+            "folk-jb1895-007",
+            "folk-jb1895-045"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-029",
+            "folk-jb1895-015"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-025",
+            "folk-jb1895-024",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-017"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-014",
+            "folk-jb1895-037",
+            "folk-jb1895-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-003",
+            "folk-jb1895-045",
+            "folk-jb1895-015",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-039",
+            "folk-jb1895-040",
+            "folk-jb1895-007",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-020",
+            "folk-jb1895-041",
+            "folk-jb1895-019",
+            "folk-jb1895-035"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-012",
+            "folk-jb1895-037",
+            "folk-jb1895-033",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "folk-jb1895-029",
+            "folk-jb1895-035",
+            "folk-jb1895-036",
+            "folk-jb1895-019",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-010",
+            "rap-original-004",
+            "rap-original-011",
+            "rap-original-015",
+            "rap-original-003"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.2
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-015",
+            "rap-original-018",
+            "rap-original-007"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.25
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-010",
+            "rap-original-015",
+            "rap-original-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "dense+filter+rerank": {
+      "config": {
+        "method": "dense",
+        "filter": true,
+        "rerank": true
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.7381,
+          "mrr_at_10": 0.8532,
+          "hit_rate_at_5": 0.9048,
+          "precision_at_5": 0.3048
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.8148,
+          "mrr_at_10": 0.8333,
+          "hit_rate_at_5": 0.8889,
+          "precision_at_5": 0.3333
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.6806,
+          "mrr_at_10": 0.8681,
+          "hit_rate_at_5": 0.9167,
+          "precision_at_5": 0.2833
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.6429,
+          "mrr_at_10": 0.8929,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.3429
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.7333,
+          "mrr_at_10": 0.8333,
+          "hit_rate_at_5": 0.8,
+          "precision_at_5": 0.2
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-001",
+            "folk-jb1895-027",
+            "folk-jb1895-005",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.8333333333333334,
+          "precision_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-017",
+            "folk-jb1895-022",
+            "folk-jb1895-028",
+            "folk-jb1895-011",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-030",
+            "folk-jb1895-024",
+            "folk-jb1895-033",
+            "folk-jb1895-040",
+            "folk-jb1895-026"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-042",
+            "folk-jb1895-030",
+            "folk-jb1895-019",
+            "folk-jb1895-031"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-009",
+            "folk-jb1895-026",
+            "folk-jb1895-036",
+            "folk-jb1895-006",
+            "folk-jb1895-033"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "folk-jb1895-022",
+            "folk-jb1895-004",
+            "folk-jb1895-031"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.25
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-014",
+            "rap-original-007",
+            "rap-original-019",
+            "rap-original-013",
+            "rap-original-004"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-013",
+            "rap-original-021",
+            "rap-original-002",
+            "rap-original-016"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025",
+            "folk-jb1895-042",
+            "folk-jb1895-001",
+            "folk-jb1895-034"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-007",
+            "folk-jb1895-015",
+            "folk-jb1895-033"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-040",
+            "folk-jb1895-022",
+            "folk-jb1895-014",
+            "folk-jb1895-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-005",
+            "folk-jb1895-023",
+            "folk-jb1895-015",
+            "folk-jb1895-025",
+            "folk-jb1895-034"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-006",
+            "folk-jb1895-009",
+            "folk-jb1895-032"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-017",
+            "folk-jb1895-014",
+            "folk-jb1895-040",
+            "folk-jb1895-025"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-023",
+            "folk-jb1895-034"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-040",
+            "folk-jb1895-032",
+            "folk-jb1895-039",
+            "folk-jb1895-019"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-012",
+            "folk-jb1895-037",
+            "folk-jb1895-033",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "folk-jb1895-029",
+            "folk-jb1895-035",
+            "folk-jb1895-036",
+            "folk-jb1895-006",
+            "folk-jb1895-037"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-003",
+            "rap-original-019",
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-018",
+            "rap-original-011",
+            "rap-original-012",
+            "rap-original-013",
+            "rap-original-019"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-021",
+            "rap-original-002",
+            "rap-original-013"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    },
+    "hybrid+filter+rerank": {
+      "config": {
+        "method": "hybrid",
+        "filter": true,
+        "rerank": true
+      },
+      "summary": {
+        "all": {
+          "query_count": 21,
+          "recall_at_5": 0.7857,
+          "mrr_at_10": 0.9048,
+          "hit_rate_at_5": 0.9524,
+          "precision_at_5": 0.3143
+        },
+        "dialect_qa": {
+          "query_count": 9,
+          "recall_at_5": 0.9259,
+          "mrr_at_10": 0.9444,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.3556
+        },
+        "retrieval": {
+          "query_count": 12,
+          "recall_at_5": 0.6806,
+          "mrr_at_10": 0.875,
+          "hit_rate_at_5": 0.9167,
+          "precision_at_5": 0.2833
+        },
+        "retrieval/folk": {
+          "query_count": 7,
+          "recall_at_5": 0.6429,
+          "mrr_at_10": 0.9048,
+          "hit_rate_at_5": 1.0,
+          "precision_at_5": 0.3429
+        },
+        "retrieval/rap": {
+          "query_count": 5,
+          "recall_at_5": 0.7333,
+          "mrr_at_10": 0.8333,
+          "hit_rate_at_5": 0.8,
+          "precision_at_5": 0.2
+        }
+      },
+      "queries": [
+        {
+          "id": "g-001",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-001",
+            "folk-jb1895-005",
+            "folk-jb1895-022",
+            "folk-jb1895-027",
+            "folk-jb1895-030",
+            "folk-jb1895-036"
+          ],
+          "top_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-001",
+            "folk-jb1895-027",
+            "folk-jb1895-005",
+            "folk-jb1895-036"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.8333333333333334,
+          "precision_at_5": 1.0,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-013",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-011",
+            "folk-jb1895-016",
+            "folk-jb1895-022"
+          ],
+          "top_ids": [
+            "folk-jb1895-017",
+            "folk-jb1895-022",
+            "folk-jb1895-028",
+            "folk-jb1895-011",
+            "folk-jb1895-038"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 0.5
+        },
+        {
+          "id": "g-014",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-029",
+            "folk-jb1895-030",
+            "folk-jb1895-041"
+          ],
+          "top_ids": [
+            "folk-jb1895-030",
+            "folk-jb1895-024",
+            "folk-jb1895-033",
+            "folk-jb1895-040",
+            "folk-jb1895-026"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.5,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-015",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-019",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-015",
+            "folk-jb1895-042",
+            "folk-jb1895-030",
+            "folk-jb1895-019",
+            "folk-jb1895-031"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-016",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-002",
+            "folk-jb1895-009",
+            "folk-jb1895-030"
+          ],
+          "top_ids": [
+            "folk-jb1895-009",
+            "folk-jb1895-026",
+            "folk-jb1895-036",
+            "folk-jb1895-006",
+            "folk-jb1895-033"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-017",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-008",
+            "folk-jb1895-012"
+          ],
+          "top_ids": [
+            "folk-jb1895-045",
+            "folk-jb1895-044",
+            "folk-jb1895-004",
+            "folk-jb1895-031",
+            "folk-jb1895-040"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 0.3333333333333333
+        },
+        {
+          "id": "g-019",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-001",
+            "rap-original-003",
+            "rap-original-008",
+            "rap-original-011"
+          ],
+          "top_ids": [
+            "rap-original-014",
+            "rap-original-007",
+            "rap-original-019",
+            "rap-original-013",
+            "rap-original-004"
+          ],
+          "hit_at_5": 0,
+          "recall_at_5": 0.0,
+          "precision_at_5": 0.0,
+          "rr_at_10": 0.16666666666666666
+        },
+        {
+          "id": "g-022",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-019"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-013",
+            "rap-original-021",
+            "rap-original-002",
+            "rap-original-016"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-081",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025"
+          ],
+          "top_ids": [
+            "folk-jb1895-014",
+            "folk-jb1895-025",
+            "folk-jb1895-042",
+            "folk-jb1895-001",
+            "folk-jb1895-034"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-083",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-004"
+          ],
+          "top_ids": [
+            "folk-jb1895-004",
+            "folk-jb1895-010",
+            "folk-jb1895-007",
+            "folk-jb1895-015",
+            "folk-jb1895-033"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-084",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-020"
+          ],
+          "top_ids": [
+            "folk-jb1895-020",
+            "folk-jb1895-040",
+            "folk-jb1895-022",
+            "folk-jb1895-014",
+            "folk-jb1895-011"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-085",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-005"
+          ],
+          "top_ids": [
+            "folk-jb1895-005",
+            "folk-jb1895-023",
+            "folk-jb1895-015",
+            "folk-jb1895-025",
+            "folk-jb1895-034"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-087",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-033",
+            "folk-jb1895-012",
+            "folk-jb1895-007",
+            "folk-jb1895-006",
+            "folk-jb1895-009"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-088",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-017",
+            "folk-jb1895-014",
+            "folk-jb1895-040",
+            "folk-jb1895-025"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-089",
+          "task": "dialect_qa",
+          "mode": null,
+          "expected_ids": [
+            "folk-jb1895-024"
+          ],
+          "top_ids": [
+            "folk-jb1895-024",
+            "folk-jb1895-022",
+            "folk-jb1895-011",
+            "folk-jb1895-040",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-092",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-022",
+            "folk-jb1895-023",
+            "folk-jb1895-031"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-040",
+            "folk-jb1895-032",
+            "folk-jb1895-039",
+            "folk-jb1895-019"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.3333333333333333,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-093",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-012",
+            "folk-jb1895-031",
+            "folk-jb1895-033"
+          ],
+          "top_ids": [
+            "folk-jb1895-031",
+            "folk-jb1895-012",
+            "folk-jb1895-037",
+            "folk-jb1895-033",
+            "folk-jb1895-023"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-094",
+          "task": "retrieval",
+          "mode": "folk",
+          "expected_ids": [
+            "folk-jb1895-029"
+          ],
+          "top_ids": [
+            "folk-jb1895-029",
+            "folk-jb1895-035",
+            "folk-jb1895-036",
+            "folk-jb1895-006",
+            "folk-jb1895-037"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-096",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-003"
+          ],
+          "top_ids": [
+            "rap-original-003",
+            "rap-original-019",
+            "rap-original-011",
+            "rap-original-010",
+            "rap-original-014"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-098",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-018"
+          ],
+          "top_ids": [
+            "rap-original-018",
+            "rap-original-011",
+            "rap-original-012",
+            "rap-original-013",
+            "rap-original-019"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "rr_at_10": 1.0
+        },
+        {
+          "id": "g-099",
+          "task": "retrieval",
+          "mode": "rap",
+          "expected_ids": [
+            "rap-original-006",
+            "rap-original-019",
+            "rap-original-020"
+          ],
+          "top_ids": [
+            "rap-original-019",
+            "rap-original-006",
+            "rap-original-021",
+            "rap-original-002",
+            "rap-original-013"
+          ],
+          "hit_at_5": 1,
+          "recall_at_5": 0.6666666666666666,
+          "precision_at_5": 0.4,
+          "rr_at_10": 1.0
+        }
+      ]
+    }
+  }
+}
