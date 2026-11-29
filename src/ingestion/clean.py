@@ -12,6 +12,20 @@ from pathlib import Path
 
 DIACRITICS = str.maketrans({'ş': 'ș', 'Ş': 'Ș', 'ţ': 'ț', 'Ţ': 'Ț'})
 REVIEWED = {'verified', 'manually_verified', 'reviewed', 'approved'}
+THEME_GROUPS = {
+    'dragoste', 'dor', 'familie și casă', 'viața satului și a orașului',
+    'muncă și studiu', 'identitate și sine', 'drum', 'artă',
+}
+# Every output record has exactly these fields, in this order (None when unknown).
+FIELDS = (
+    'id', 'mode', 'source', 'text', 'text_original', 'title', 'theme', 'theme_group',
+    'rhyme_scheme', 'region', 'authorship', 'license', 'source_license', 'source_url',
+    'source_note', 'section', 'poem_number', 'pdf_page', 'printed_page', 'excerpt_scope',
+    'scan_verified', 'transcription_policy', 'transcription_status',
+    'editorial_corrections_applied', 'editorial_revision', 'intended_use',
+    'theme_needs_review', 'rhyme_scheme_needs_review', 'dialect_evidence',
+    'quality_checked', 'review_notes', 'final_approved', 'dataset_status',
+)
 
 
 def normalize(value):
@@ -51,8 +65,20 @@ def prepare(record):
         if not re.fullmatch(r'[A-Z]+', scheme) or len(scheme) != len(record['text'].splitlines()):
             raise ValueError('Rhyme scheme must have one letter per verse line')
 
+    if record.get('theme_group') not in THEME_GROUPS:
+        raise ValueError('Missing or unknown theme_group')
+    if type(record.get('dialect_evidence')) is not bool:
+        raise ValueError('dialect_evidence must be true or false')
+
     approved = record['final_approved'] and record['transcription_status'] in REVIEWED
     record['dataset_status'] = 'approved' if approved else 'provisional_unapproved'
+
+    unknown = set(record) - set(FIELDS)
+    if unknown:
+        raise ValueError(f'Unknown fields: {sorted(unknown)}')
+    ordered = {field: record.get(field) for field in FIELDS}
+    record.clear()
+    record.update(ordered)
 
 
 def clean(raw_dir, output, approved_only=False):
