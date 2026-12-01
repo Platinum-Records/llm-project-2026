@@ -12,21 +12,15 @@ the re-ranker (BAAI/bge-reranker-v2-m3, about 2.3 GB).
 import argparse
 import hashlib
 import json
-import math
-import re
-import unicodedata
-from collections import Counter
 from pathlib import Path
 
 from qdrant_client import models
 
 from src.rag.baseline import DEFAULT_DATA, MODEL_ID, MODEL_REVISION, BaselineRetriever
+from src.rag.hybrid import BM25, POOL, RERANKER_ID, RRF_K, rrf, tokens  # noqa: F401 (shared with the agent)
 
 GOLDEN = DEFAULT_DATA.parents[1] / "eval/golden_v1.jsonl"
-RERANKER_ID = "BAAI/bge-reranker-v2-m3"
-POOL = 20      # candidates taken from each ranker before fusion / re-ranking
 TOP_K = 5
-RRF_K = 60     # reciprocal rank fusion constant
 CONFIGS = {
     "dense": {"method": "dense", "filter": False, "rerank": False},
     "bm25": {"method": "bm25", "filter": False, "rerank": False},
@@ -36,9 +30,6 @@ CONFIGS = {
     "dense+filter+rerank": {"method": "dense", "filter": True, "rerank": True},
     "hybrid+filter+rerank": {"method": "hybrid", "filter": True, "rerank": True},
 }
-FOLD = str.maketrans("ăâîșțşţ", "aaistst")
-
-
 def read_jsonl(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()
             if line.strip()]
@@ -53,49 +44,6 @@ def load_queries(chunk_ids, golden=GOLDEN):
     if not rows or missing:
         raise ValueError(f"Expected labelled dev queries whose chunks exist; missing: {sorted(missing)}")
     return rows
-
-
-def tokens(text):
-    """Lowercase, fold Romanian diacritics, keep words of 3+ letters cut to 5 letters
-    (a light stemmer, so that pădure / pădurea / pădurile match)."""
-    text = unicodedata.normalize("NFC", text.lower()).translate(FOLD)
-    return [word[:5] for word in re.findall(r"[a-z]+", text) if len(word) > 2]
-
-
-class BM25:
-    """Okapi BM25 over the corpus texts (k1=1.5, b=0.75)."""
-
-    def __init__(self, chunks, k1=1.5, b=0.75):
-        self.ids = [c["id"] for c in chunks]
-        self.docs = [Counter(tokens(c["text"])) for c in chunks]
-        self.lengths = [sum(d.values()) for d in self.docs]
-        self.avg = sum(self.lengths) / len(self.lengths)
-        df = Counter(term for d in self.docs for term in d)
-        n = len(self.docs)
-        self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
-        self.k1, self.b = k1, b
-
-    def rank(self, query, allowed=None, limit=POOL):
-        q = tokens(query)
-        scored = []
-        for cid, doc, length in zip(self.ids, self.docs, self.lengths):
-            if allowed is not None and cid not in allowed:
-                continue
-            s = sum(self.idf.get(t, 0) * doc[t] * (self.k1 + 1)
-                    / (doc[t] + self.k1 * (1 - self.b + self.b * length / self.avg))
-                    for t in q if t in doc)
-            if s > 0:
-                scored.append((s, cid))
-        return [cid for _, cid in sorted(scored, key=lambda x: (-x[0], x[1]))[:limit]]
-
-
-def rrf(*rankings, k=RRF_K):
-    """Reciprocal rank fusion: sum of 1 / (k + rank) over the rankings."""
-    scores = Counter()
-    for ranking in rankings:
-        for rank, cid in enumerate(ranking, 1):
-            scores[cid] += 1 / (k + rank)
-    return [cid for cid, _ in sorted(scores.items(), key=lambda x: (-x[1], x[0]))]
 
 
 def filter_for(query):

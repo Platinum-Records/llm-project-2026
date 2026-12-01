@@ -12,12 +12,18 @@ class ContextResult(TypedDict):
 @lru_cache(maxsize=1)
 def _get_retriever():
     # Keep model loading and Qdrant access out of server startup and other tools.
+    # RAG_METHOD=hybrid selects the E3 best setup (dense + BM25 + re-ranking);
+    # the default stays the Week 8 dense baseline.
     from src.rag.baseline import BaselineRetriever, DEFAULT_DATA
 
-    return BaselineRetriever(
+    options = dict(
         data_path=os.environ.get("RAG_DATA_PATH", DEFAULT_DATA),
         url=os.environ.get("QDRANT_URL", "http://localhost:6333"),
     )
+    if os.environ.get("RAG_METHOD", "dense") == "hybrid":
+        from src.rag.hybrid import HybridRetriever
+        return HybridRetriever(**options)
+    return BaselineRetriever(**options)
 
 
 def retrieve_context(
