@@ -45,6 +45,10 @@ def rhyme_checker(text: str, expected_scheme: str | None = None) -> RhymeResult:
             continue
         spelling = normalize("NFC", line).lower().translate(str.maketrans("şţ", "șț"))
         words = re.findall(r"[^\W\d_]+", spelling)
+        # A final clitic without a vowel belongs to the previous word: auzindu-l -> auzindul.
+        while len(words) > 1 and not any(v in words[-1] for v in "aeiouăâî"):
+            clitic = words.pop()
+            words[-1] += clitic
         if not words or not any(v in words[-1] for v in "aeiouăâî"):
             raise ValueError(f"Line {number} must end in a word containing a Romanian vowel.")
         ending = _ending(words[-1])

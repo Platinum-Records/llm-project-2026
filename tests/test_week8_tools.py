@@ -38,6 +38,13 @@ def test_rhyme_normalization_and_expected_scheme():
     assert rhyme_checker("sat")["matches_expected"] is None
 
 
+def test_rhyme_line_ending_in_clitic():
+    # folk-jb1895-039: "Că te-ncântă auzindu-l / Și te farmecă rostindu-l."
+    result = rhyme_checker("Că te-ncântă auzindu-l\nȘi te farmecă rostindu-l.", "AA")
+    assert result["matches_expected"] is True
+    assert [line["word"] for line in result["lines"]] == ["auzindul", "rostindul"]
+
+
 @pytest.mark.parametrize(("text", "scheme"), [
     ("sat", "AB"), ("sat", "1"), ("123", None), ("!!!", None),
 ])

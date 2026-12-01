@@ -1,0 +1,270 @@
+[
+  {
+    "prompt": "Scrie o poezie populară despre mândra care coase o ie la fereastră.",
+    "model": "qwen3-4b",
+    "status": "best_effort",
+    "mode": "folk",
+    "text": "Mândra coase ie la fereastră,\nCu mătase și cingători,\nCă nu-i nime, câtu-i lumea,\nCa flori pe câmpu de iarnă!",
+    "raw_text": "Mândra coase ie la fereastră,  \nCu mătase și cingători,  \nCă nu-i nime, câtu-i lumea,  \nCa flori pe câmpu de iarnă!",
+    "drafts": 4,
+    "chosen_round": 1,
+    "problems": [
+      "Versul 1 are 10 silabe; trebuie 7–8.",
+      "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „cingători”).",
+      "Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „iarnă”)."
+    ],
+    "context_ids": [
+      "folk-jb1895-035",
+      "folk-jb1895-026",
+      "folk-jb1895-041"
+    ],
+    "constraints": {
+      "lines": 4,
+      "syllables": {
+        "min": 7,
+        "max": 8
+      },
+      "scheme": "AABB",
+      "dialect_terms_min": 2
+    },
+    "trace": [
+      {
+        "step": "route",
+        "mode": "folk",
+        "how": "detected"
+      },
+      {
+        "step": "tools",
+        "available": [
+          "retrieve_context",
+          "rhyme_checker",
+          "syllable_counter"
+        ]
+      },
+      {
+        "step": "retrieve",
+        "ids": [
+          "folk-jb1895-035",
+          "folk-jb1895-026",
+          "folk-jb1895-041"
+        ]
+      },
+      {
+        "step": "draft",
+        "round": 0,
+        "text": "Mândra coase ie la fereastră,\nCu mătase și cu cingători,\nCă nu-i nime, câtu-i lumea,\nCa flori pe câmpu de iarnă!",
+        "syllables": [
+          10,
+          9,
+          8,
+          8
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 7–8.",
+          "Versul 2 are 9 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „cingători”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „iarnă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 1,
+        "text": "Mândra coase ie la fereastră,\nCu mătase și cingători,\nCă nu-i nime, câtu-i lumea,\nCa flori pe câmpu de iarnă!",
+        "syllables": [
+          10,
+          8,
+          8,
+          8
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „cingători”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „iarnă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 2,
+        "text": "Mândra coase ie la fereastră,\nCu mătase și tătăișă,\nCă nu-i nime, câtu-i lumea,\nCa flori pe câmpu de iarnă!",
+        "syllables": [
+          10,
+          8,
+          8,
+          8
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „tătăișă”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „iarnă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 3,
+        "text": "Mândra coase ie la fereastră,\nCu mătase și tătăișă,\nCă nu-i nime, câtu-i lumea,\nCa flori pe câmpu de vară!",
+        "syllables": [
+          10,
+          8,
+          8,
+          8
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „tătăișă”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „vară”)."
+        ]
+      },
+      {
+        "step": "final",
+        "status": "best_effort",
+        "chosen_round": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Scrie o strofă de rap despre o seară de vineri în centrul Clujului.",
+    "model": "qwen3-4b",
+    "status": "best_effort",
+    "mode": "rap",
+    "text": "Seara de vineri pe strada udă,\nPloaia cade ca o mărturie de dragoste,\nPăstrăm tăcerea în hanorac,\nCălătorii se întorc cu râs și cu grijă.",
+    "raw_text": "Seara de vineri pe strada udă,  \nPloaia cade ca o mărturie de dragoste,  \nPăstrăm tăcerea în hanorac,  \nCălătorii se întorc cu râs și cu grijă.",
+    "drafts": 4,
+    "chosen_round": 0,
+    "problems": [
+      "Versul 1 are 10 silabe; trebuie 12–16.",
+      "Versul 3 are 9 silabe; trebuie 12–16.",
+      "Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”).",
+      "Versurile 3 și 4 trebuie să rimeze (acum se termină în „hanorac” și „grijă”)."
+    ],
+    "context_ids": [
+      "rap-original-001",
+      "rap-original-019",
+      "rap-original-016"
+    ],
+    "constraints": {
+      "lines": 4,
+      "syllables": {
+        "min": 12,
+        "max": 16
+      },
+      "scheme": "AABB",
+      "dialect_terms_min": 1
+    },
+    "trace": [
+      {
+        "step": "route",
+        "mode": "rap",
+        "how": "detected"
+      },
+      {
+        "step": "tools",
+        "available": [
+          "retrieve_context",
+          "rhyme_checker",
+          "syllable_counter"
+        ]
+      },
+      {
+        "step": "retrieve",
+        "ids": [
+          "rap-original-001",
+          "rap-original-019",
+          "rap-original-016"
+        ]
+      },
+      {
+        "step": "draft",
+        "round": 0,
+        "text": "Seara de vineri pe strada udă,\nPloaia cade ca o mărturie de dragoste,\nPăstrăm tăcerea în hanorac,\nCălătorii se întorc cu râs și cu grijă.",
+        "syllables": [
+          10,
+          14,
+          9,
+          13
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 12–16.",
+          "Versul 3 are 9 silabe; trebuie 12–16.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „hanorac” și „grijă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 1,
+        "text": "Seara de vineri pe strada udă,\nPloaia cade ca o mărturie de dragoste,\nÎn hanorac se ascunde tăcerea,\nCălătorii se întorc cu râs și cu grijă.",
+        "syllables": [
+          10,
+          14,
+          11,
+          13
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 12–16.",
+          "Versul 3 are 11 silabe; trebuie 12–16.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „tăcerea” și „grijă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 2,
+        "text": "Seara de vineri pe strada udă,\nPloaia cade ca o mărturie de dragoste,\nÎn hanorac se ascunde tăcerea,\nCălătorii se întorc cu râs și cu grijă.",
+        "syllables": [
+          10,
+          14,
+          11,
+          13
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 12–16.",
+          "Versul 3 are 11 silabe; trebuie 12–16.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „tăcerea” și „grijă”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 3,
+        "text": "Seara de vineri pe strada udă,\nPloaia cade ca o mărturie de dragoste,\nÎn hanorac se ascunde tăcerea,\nCălătorii se întorc cu râs și cu grijă.",
+        "syllables": [
+          10,
+          14,
+          11,
+          13
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 10 silabe; trebuie 12–16.",
+          "Versul 3 are 11 silabe; trebuie 12–16.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „tăcerea” și „grijă”)."
+        ]
+      },
+      {
+        "step": "final",
+        "status": "best_effort",
+        "chosen_round": 0
+      }
+    ]
+  },
+  {
+    "prompt": "Scrie ceva frumos despre toamnă.",
+    "model": "qwen3-4b",
+    "status": "needs_mode",
+    "question": "Vrei o poezie populară (folk) sau o strofă de rap? Alege folk sau rap.",
+    "trace": [
+      {
+        "step": "clarify",
+        "question": "Vrei o poezie populară (folk) sau o strofă de rap? Alege folk sau rap."
+      }
+    ]
+  }
+]

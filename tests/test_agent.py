@@ -1,0 +1,114 @@
+import asyncio
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from mcp import Client
+
+from src.agent import agent
+from mcp_server.server import server
+
+retrieval = __import__("mcp_server.retrieve_context", fromlist=["retrieve_context"])
+GOOD = "Bate vântul peste sat\nPită caldă s-a-ntâmplat\nBadea vine de la deal\nCu curechi pân-la Ardeal"
+BAD = "Un vers foarte lung care nu respectă deloc numărul de silabe\nUn sat\nUn dor"
+
+
+class ScriptedLLM:
+    """Returns the given drafts in order and records every prompt it receives."""
+    def __init__(self, *drafts):
+        self.drafts, self.prompts = list(drafts), []
+
+    def __call__(self, messages, max_new_tokens):
+        self.prompts.append(messages[-1]["content"])
+        return self.drafts.pop(0) if len(self.drafts) > 1 else self.drafts[0], 20
+
+
+class FakeRetriever:
+    def retrieve(self, query, mode=None, limit=5):
+        return [{"id": f"{mode}-1", "text": "Frunză verde de pe deal", "mode": mode, "score": 1.0}][:limit]
+
+
+@pytest.fixture
+def fake_retrieval(monkeypatch):
+    monkeypatch.setattr(retrieval, "_get_retriever", lambda: FakeRetriever())
+
+
+def run(prompt, llm, **kwargs):
+    async def go():
+        async with Client(server) as client:
+            return await agent.run_agent(prompt, llm, client, **kwargs)
+    return asyncio.run(asyncio.wait_for(go(), 30))
+
+
+@pytest.mark.parametrize(("prompt", "mode"), [
+    ("Scrie o poezie populară despre mama.", "folk"), ("Fă-mi o doină despre dor.", "folk"),
+    ("Scrie o strofă de rap despre Cluj.", "rap"), ("Un freestyle despre bloc.", "rap"),
+    ("Scrie ceva frumos despre toamnă.", None), ("Scrie o strofă rapidă despre mare.", None),
+    ("Un rap în stil popular", None),
+])
+def test_detect_mode(prompt, mode):
+    assert agent.detect_mode(prompt) == mode
+
+
+def test_revises_until_checks_pass(fake_retrieval):
+    llm = ScriptedLLM(BAD, GOOD)
+    result = run("Scrie o poezie populară despre pâine.", llm)
+    assert result["status"] == "passed" and result["drafts"] == 2 and result["chosen_round"] == 1
+    assert result["text"] == GOOD and result["context_ids"] == ["folk-1"]
+    assert [s["step"] for s in result["trace"]] == ["route", "tools", "retrieve", "draft", "revision", "final"]
+    first_problems = result["trace"][3]["problems"]
+    assert any("versuri" in p for p in first_problems)
+    revision_prompt = llm.prompts[1]
+    assert "Varianta ta anterioară" in revision_prompt and "Probleme găsite" in revision_prompt
+    assert "[1] Frunză verde de pe deal" in revision_prompt
+
+
+def test_stops_after_three_revisions_and_keeps_best(fake_retrieval):
+    almost = GOOD.replace("Ardeal", "Ardeal și mai departe")   # rhyme broken in line 4
+    llm = ScriptedLLM(BAD, almost, BAD)
+    result = run("Scrie o poezie populară despre pâine.", llm)
+    assert result["status"] == "best_effort" and result["drafts"] == 4
+    assert result["chosen_round"] == 1 and result["problems"]
+
+
+def test_rhyme_feedback_names_the_lines(fake_retrieval):
+    almost = GOOD.replace("Ardeal", "Ardeal și mai departe")
+    async def go():
+        async with Client(server) as client:
+            return await agent.check_draft(client, almost, agent.DEFAULTS["folk"])
+    report = asyncio.run(go())
+    assert any(p.startswith("Versurile 3 și 4 trebuie să rimeze") for p in report["problems"])
+
+
+def test_unclear_mode_asks_instead_of_writing(fake_retrieval):
+    llm = ScriptedLLM(GOOD)
+    result = run("Scrie ceva frumos despre toamnă.", llm)
+    assert result["status"] == "needs_mode" and llm.prompts == []
+
+
+def test_works_without_retrieval(monkeypatch):
+    def broken():
+        raise RuntimeError("Qdrant is not running")
+    monkeypatch.setattr(retrieval, "_get_retriever", broken)
+    result = run("Scrie o poezie populară despre pâine.", ScriptedLLM(GOOD))
+    step = next(s for s in result["trace"] if s["step"] == "retrieve")
+    assert step["ids"] == [] and "retrieve_context" in step["error"] and result["context_ids"] == []
+    assert result["status"] == "passed"  # still writes a checked verse without context
+
+
+def test_cli_dry_run_over_stdio(tmp_path):
+    """End to end: CLI -> MCP server over stdio -> tools. No Qdrant here, so no context."""
+    out = tmp_path / "trace.json"
+    proc = subprocess.run([sys.executable, "-m", "src.agent.run", "Scrie o poezie populară despre pâine.",
+                           "--dry-run", "--retrieval", "dense", "--json", str(out),
+                           "--server-log", str(tmp_path / "server.log")],
+                          cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
+                          encoding="utf-8", timeout=120)
+    assert proc.returncode == 0, proc.stderr[-2000:]
+    assert "[Mode router] folk (detected)" in proc.stdout and "[MCP tools]" in proc.stdout
+    assert "INFO" not in proc.stdout and "INFO" not in proc.stderr  # server logs go to the file
+    assert (tmp_path / "server.log").exists()
+    result = json.loads(out.read_text(encoding="utf-8"))[0]
+    assert result["mode"] == "folk" and result["status"] in ("passed", "best_effort")
