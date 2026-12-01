@@ -102,10 +102,13 @@ def test_cli_dry_run_over_stdio(tmp_path):
     """End to end: CLI -> MCP server over stdio -> tools. No Qdrant here, so no context."""
     out = tmp_path / "trace.json"
     proc = subprocess.run([sys.executable, "-m", "src.agent.run", "Scrie o poezie populară despre pâine.",
-                           "--dry-run", "--retrieval", "dense", "--json", str(out)],
+                           "--dry-run", "--retrieval", "dense", "--json", str(out),
+                           "--server-log", str(tmp_path / "server.log")],
                           cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
                           encoding="utf-8", timeout=120)
     assert proc.returncode == 0, proc.stderr[-2000:]
     assert "[Mode router] folk (detected)" in proc.stdout and "[MCP tools]" in proc.stdout
+    assert "INFO" not in proc.stdout and "INFO" not in proc.stderr  # server logs go to the file
+    assert (tmp_path / "server.log").exists()
     result = json.loads(out.read_text(encoding="utf-8"))[0]
     assert result["mode"] == "folk" and result["status"] in ("passed", "best_effort")

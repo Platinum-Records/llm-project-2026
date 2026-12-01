@@ -28,7 +28,7 @@ flowchart TD
 | Checks | Line count, syllables per line (`syllable_counter`), rhyme scheme (`rhyme_checker`). Notes and preambles are removed before checking. |
 | Revision | Failed checks become Romanian feedback naming the lines (e.g. *Versurile 3 și 4 trebuie să rimeze (acum se termină în „sat” și „deal”).*), sent with the previous draft. At most 3 revisions; the best draft is kept (line count, then rhyme, then syllable accuracy). |
 | Language model | `--model qwen3-4b` (default, the project's SLM), `gemma3-4b`, or `gemini` (commercial baseline, backup only). The fine-tuned model replaces Qwen in Week 10–11. |
-| Trace | Every step (mode, retrieved IDs, each draft with its checks and feedback, result) is printed and can be saved with `--json`. |
+| Trace | Every step (mode, retrieved IDs, each draft with its checks and feedback, result) is printed and can be saved with `--json` (written after each request). The MCP server's own log goes to a file (`--server-log`, default `mcp_server.log`), so it does not mix with the agent's output. `--no-ask` skips the interactive question for unclear requests. |
 
 Code: `src/agent/agent.py` (loop), `src/agent/run.py` (command line), `src/rag/hybrid.py` (retrieval), notebook `notebooks/week9_agent_demo.ipynb`. Tests: `tests/test_agent.py` (router, revision loop through the real MCP server, clarification, missing retrieval, command line over stdio) and `tests/test_hybrid.py`.
 
