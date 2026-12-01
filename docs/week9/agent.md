@@ -48,7 +48,64 @@ Without a GPU, use `--model gemini` (commercial baseline, needs `GEMINI_API_KEY`
 
 ## Demo results
 
-*Pending the Colab run of `notebooks/week9_agent_demo.ipynb`.* Record here, per request: the mode, the retrieved IDs, the number of drafts, whether the checks passed, and the final verse.
+Run on 2026-12-01 on Google Colab (Tesla T4), with the untuned SLM `Qwen/Qwen3-4B-Instruct-2507`, hybrid retrieval, at most 3 revisions. Traces: `eval/week9/agent_demo/agent_demo.json` and `agent_demo_mode.json`.
+
+| Request | Mode | Context (top 3) | Drafts | Result | Syllables per line: first draft → kept draft |
+|---|---|---|---:|---|---|
+| Scrie o poezie populară despre mândra care coase o ie la fereastră. | folk (detected) | folk-jb1895-035, folk-jb1895-026, folk-jb1895-041 | 4 | best_effort, kept round 1 | [10, 9, 8, 8] → [10, 8, 8, 8] |
+| Scrie o strofă de rap despre o seară de vineri în centrul Clujului. | rap (detected) | rap-original-001, rap-original-019, rap-original-016 | 4 | best_effort, kept round 0 | [10, 14, 9, 13] → [10, 14, 9, 13] |
+| Scrie ceva frumos despre toamnă. | unclear → question asked | – | 0 | needs_mode (*Vrei o poezie populară (folk) sau o strofă de rap? Alege folk sau rap.*) | – |
+| Scrie ceva frumos despre toamnă. (`--mode folk`) | folk (given) | folk-jb1895-006, folk-jb1895-035, folk-jb1895-045 | 4 | best_effort, kept round 1 | [11, 9, 12, 12] → [8, 9, 12, 12] |
+
+Final verses (the best draft of each run):
+
+**Scrie o poezie populară despre mândra care coase o ie la fereastră.**
+
+```text
+Mândra coase ie la fereastră,
+Cu mătase și cingători,
+Că nu-i nime, câtu-i lumea,
+Ca flori pe câmpu de iarnă!
+```
+
+Remaining problems: Versul 1 are 10 silabe; trebuie 7–8 · Versurile 1 și 2 trebuie să rimeze (acum se termină în „fereastră” și „cingători”) · Versurile 3 și 4 trebuie să rimeze (acum se termină în „lumea” și „iarnă”).
+
+**Scrie o strofă de rap despre o seară de vineri în centrul Clujului.**
+
+```text
+Seara de vineri pe strada udă,
+Ploaia cade ca o mărturie de dragoste,
+Păstrăm tăcerea în hanorac,
+Călătorii se întorc cu râs și cu grijă.
+```
+
+Remaining problems: Versul 1 are 10 silabe; trebuie 12–16 · Versul 3 are 9 silabe; trebuie 12–16 · Versurile 1 și 2 trebuie să rimeze (acum se termină în „udă” și „dragoste”) · Versurile 3 și 4 trebuie să rimeze (acum se termină în „hanorac” și „grijă”).
+
+**Scrie ceva frumos despre toamnă. (`--mode folk`)**
+
+```text
+Toamna vine cu fum de câmp,
+Pădurea zice: „Ia-i pălăria!”
+Fragă se desface, vântul zice: „Păsări!”,
+Câmpul e gol, dar în suflet e plin de dor!
+```
+
+Remaining problems: Versul 2 are 9 silabe; trebuie 7–8 · Versul 3 are 12 silabe; trebuie 7–8 · Versul 4 are 12 silabe; trebuie 7–8 · Versurile 1 și 2 trebuie să rimeze (acum se termină în „câmp” și „pălăria”) · Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”).
+
+**What the demo shows**
+
+1. **The full loop works with the project's SLM:** mode routing, tool discovery over MCP, retrieval, drafting, checking with `syllable_counter` and `rhyme_checker`, feedback and revision, and keeping the best draft.
+2. **The mode router** detected folk and rap correctly and asked a question for the unclear request instead of guessing; `--mode folk` answers it.
+3. **Retrieval fits the requests:** the *ie* / *mândra* request got the matching folk songs (folk-jb1895-035, -026), the Cluj request got rap drafts set in Cluj (rap-original-001).
+4. **The feedback reaches the model, but the untuned SLM fixes little.** It shortened some lines (folk line 2: 9 → 8 syllables; autumn line 1: 11 → 8) and borrowed a word from the retrieved folk text (*tătăișă*, folk-jb1895-026), but it never fixed a rhyme, and no request passed all checks.
+5. **Revisions stall:** with greedy decoding, the same feedback produces the same draft, so later rounds often repeat the previous one exactly (rap rounds 1–3, autumn rounds 1–3).
+
+**Next steps for the agent**
+
+- Stop the loop as soon as a revision repeats the previous draft, and vary the revision (for example sampling, or feedback that suggests rhyme words), so that the three rounds are used.
+- Measure the loop on the dev split once the fine-tuned model is available (E6, Week 12).
+
+**Running notes.** The standard Qdrant Linux build needs a newer system library than Colab has; the notebook uses the static "musl" build. Qdrant was stopped once while the models were loading; the notebook checks it before running the agent, and it can be restarted without loading the corpus again. The MCP server's log is written to a file so that it does not freeze the notebook output.
 
 ## Limitations and next steps
 

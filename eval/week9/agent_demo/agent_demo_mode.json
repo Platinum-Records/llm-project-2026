@@ -1,0 +1,138 @@
+[
+  {
+    "prompt": "Scrie ceva frumos despre toamnă.",
+    "model": "qwen3-4b",
+    "status": "best_effort",
+    "mode": "folk",
+    "text": "Toamna vine cu fum de câmp,\nPădurea zice: „Ia-i pălăria!”\nFragă se desface, vântul zice: „Păsări!”,\nCâmpul e gol, dar în suflet e plin de dor!",
+    "raw_text": "Toamna vine cu fum de câmp,  \nPădurea zice: „Ia-i pălăria!”  \nFragă se desface, vântul zice: „Păsări!”,  \nCâmpul e gol, dar în suflet e plin de dor!",
+    "drafts": 4,
+    "chosen_round": 1,
+    "problems": [
+      "Versul 2 are 9 silabe; trebuie 7–8.",
+      "Versul 3 are 12 silabe; trebuie 7–8.",
+      "Versul 4 are 12 silabe; trebuie 7–8.",
+      "Versurile 1 și 2 trebuie să rimeze (acum se termină în „câmp” și „pălăria”).",
+      "Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”)."
+    ],
+    "context_ids": [
+      "folk-jb1895-006",
+      "folk-jb1895-035",
+      "folk-jb1895-045"
+    ],
+    "constraints": {
+      "lines": 4,
+      "syllables": {
+        "min": 7,
+        "max": 8
+      },
+      "scheme": "AABB",
+      "dialect_terms_min": 2
+    },
+    "trace": [
+      {
+        "step": "route",
+        "mode": "folk",
+        "how": "given"
+      },
+      {
+        "step": "tools",
+        "available": [
+          "retrieve_context",
+          "rhyme_checker",
+          "syllable_counter"
+        ]
+      },
+      {
+        "step": "retrieve",
+        "ids": [
+          "folk-jb1895-006",
+          "folk-jb1895-035",
+          "folk-jb1895-045"
+        ]
+      },
+      {
+        "step": "draft",
+        "round": 0,
+        "text": "Toamna vine cu răsăritul de fum,\nPădurea zice: „Ia-i pălăria!”\nFragă se desface, vântul zice: „Păsări!”,\nCâmpul e gol, dar în suflet e plin de dor!",
+        "syllables": [
+          11,
+          9,
+          12,
+          12
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 1 are 11 silabe; trebuie 7–8.",
+          "Versul 2 are 9 silabe; trebuie 7–8.",
+          "Versul 3 are 12 silabe; trebuie 7–8.",
+          "Versul 4 are 12 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „fum” și „pălăria”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 1,
+        "text": "Toamna vine cu fum de câmp,\nPădurea zice: „Ia-i pălăria!”\nFragă se desface, vântul zice: „Păsări!”,\nCâmpul e gol, dar în suflet e plin de dor!",
+        "syllables": [
+          8,
+          9,
+          12,
+          12
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 2 are 9 silabe; trebuie 7–8.",
+          "Versul 3 are 12 silabe; trebuie 7–8.",
+          "Versul 4 are 12 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „câmp” și „pălăria”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 2,
+        "text": "Toamna vine cu fum de câmp,\nPădurea zice: „Ia-i pălăria!”\nFragă se desface, vântul zice: „Păsări!”,\nCâmpul e gol, dar în suflet e plin de dor!",
+        "syllables": [
+          8,
+          9,
+          12,
+          12
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 2 are 9 silabe; trebuie 7–8.",
+          "Versul 3 are 12 silabe; trebuie 7–8.",
+          "Versul 4 are 12 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „câmp” și „pălăria”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”)."
+        ]
+      },
+      {
+        "step": "revision",
+        "round": 3,
+        "text": "Toamna vine cu fum de câmp,\nPădurea zice: „Ia-i pălăria!”\nFragă se desface, vântul zice: „Păsări!”,\nCâmpul e gol, dar în suflet e plin de dor!",
+        "syllables": [
+          8,
+          9,
+          12,
+          12
+        ],
+        "rhyme_scheme": "ABCD",
+        "problems": [
+          "Versul 2 are 9 silabe; trebuie 7–8.",
+          "Versul 3 are 12 silabe; trebuie 7–8.",
+          "Versul 4 are 12 silabe; trebuie 7–8.",
+          "Versurile 1 și 2 trebuie să rimeze (acum se termină în „câmp” și „pălăria”).",
+          "Versurile 3 și 4 trebuie să rimeze (acum se termină în „păsări” și „dor”)."
+        ]
+      },
+      {
+        "step": "final",
+        "status": "best_effort",
+        "chosen_round": 1
+      }
+    ]
+  }
+]
