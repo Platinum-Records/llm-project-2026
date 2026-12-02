@@ -47,33 +47,35 @@ Run on 2026-11-26 on a Tesla T4 (torch 2.14.1, transformers 5.22.1). Model revis
 
 ### Generation (21 folk and 21 rap items per row)
 
-| Model | Condition | Mode | Structural pass | Line count OK | Syllable acc. | Rhyme match | Regional OK | Mean regional terms |
-|---|---|---|---:|---:|---:|---:|---:|---:|
-| Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 5% | 0% | 0.00 |
-| Qwen3-4B | rag | folk | 0% | 90% | 17% | 0% | 5% | 0.38 |
-| Gemma 3 4B | no_rag | folk | 0% | 90% | 13% | 0% | 0% | 0.05 |
-| Gemma 3 4B | rag | folk | 0% | 95% | 22% | 5% | 0% | 0.10 |
-| Qwen3-4B | no_rag | rap | 0% | 100% | 60% | 5% | 5% | 0.05 |
-| Qwen3-4B | rag | rap | 0% | 100% | 64% | 0% | 24% | 0.52 |
-| Gemma 3 4B | no_rag | rap | 0% | 100% | 63% | 5% | 5% | 0.05 |
-| Gemma 3 4B | rag | rap | 0% | 100% | 76% | 0% | 14% | 0.14 |
+| Model | Condition | Mode | Structural pass | Line count OK | Syllable acc. | Rhyme match | Exact rhyme | Regional OK | Mean regional terms |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 5% | 5% | 0% | 0.00 |
+| Qwen3-4B | rag | folk | 0% | 90% | 17% | 5% | 0% | 5% | 0.38 |
+| Gemma 3 4B | no_rag | folk | 0% | 90% | 13% | 14% | 0% | 0% | 0.05 |
+| Gemma 3 4B | rag | folk | 0% | 95% | 22% | 19% | 5% | 0% | 0.10 |
+| Qwen3-4B | no_rag | rap | 0% | 100% | 60% | 5% | 5% | 5% | 0.05 |
+| Qwen3-4B | rag | rap | 0% | 100% | 64% | 0% | 0% | 24% | 0.52 |
+| Gemma 3 4B | no_rag | rap | 0% | 100% | 63% | 19% | 5% | 5% | 0.05 |
+| Gemma 3 4B | rag | rap | 0% | 100% | 76% | 10% | 0% | 14% | 0.14 |
+
+*Rescored on 2026-12-02 from the saved outputs: approximate rhyme now counts as rhyme (team decision, criteria §2); **Exact rhyme** gives the previous rhyme numbers.*
 
 ### Dialect questions (14 items per row)
 
-| Model | Condition | Correct (preliminary) | Grounding hit | Token-F1 (proxy) | Hit token limit |
+| Model | Condition | Correct (AI-assisted, preliminary) | Grounding hit | Token-F1 (proxy) | Hit token limit |
 |---|---|---:|---:|---:|---:|
 | Qwen3-4B | no_rag | 2 / 14 | – | 9% | 0 |
 | Qwen3-4B | rag | 3 / 14 | 67% | 9% | 0 |
 | Gemma 3 4B | no_rag | 4.5 / 14 | – | 9% | 0 |
 | Gemma 3 4B | rag | 4 / 14 | 67% | 8% | 2 |
 
-*Correct (preliminary)*: one reviewer's reading against the reference answers (1 = correct, 0.5 = partly correct, 0 = wrong), not yet confirmed by two native speakers as the criteria require. Grounding hit: share of items with `expected_chunks` where at least one expected chunk was among the 3 retrieved (6 of 9 items; identical for both models because they receive the same context).
+*Correct (AI-assisted, preliminary)*: an AI-assisted reading against the reference answers (1 = correct, 0.5 = partly correct, 0 = wrong), not a human evaluation. Native-speaker ratings (Luiza and Taisia, blind) are planned with E4 in Week 10, where the base and fine-tuned answers are rated together. Grounding hit: share of items with `expected_chunks` where at least one expected chunk was among the 3 retrieved (6 of 9 items; identical for both models because they receive the same context).
 
 Mean generation time per item: 5.6–7.2 s for verses, 6.2–11.0 s for dialect answers (longer with context).
 
 ### Findings
 
-1. **Neither model meets the structural constraints.** No output passes the structural check. Both models almost always write 4 lines, but rhymes are practically absent (0–5%), and folk lines are far too long (typically 10–13 syllables instead of 7–8). Rap lines fit the 12–16 range more often (60–76%).
+1. **Neither model meets the structural constraints.** No output passes the structural check. Both models almost always write 4 lines, but rhymes are rare (0–5% exact, 0–19% counting approximate rhyme), and folk lines are far too long (typically 10–13 syllables instead of 7–8). Rap lines fit the 12–16 range more often (60–76%).
 2. **Retrieved context helps a little, mainly with regional vocabulary.** With context, rap outputs use more validated regional words (Qwen 5% → 24% meeting the minimum, Gemma 5% → 14%) and folk syllable accuracy rises slightly (Qwen 6% → 17%, Gemma 13% → 22%). Context does not improve rhyme.
 3. **Dialect answers are mostly wrong, and confidently so.** Both models invent meanings (e.g. *curechi* as "ears", *ibovnic* as "someone pretending to be sick", *rujă* as a cosmetic). Only *fain* is answered correctly by all four runs. Gemma is slightly better without context (4.5 vs 2 of 14).
 4. **Retrieving the right verse is not enough for dialect meaning.** In 6 of 9 grounded items the expected folk excerpt was in the context, yet the answers stayed wrong (e.g. *ibovnic*, *rujă*, *șurț*): a verse uses the word but does not define it. Dictionary or glossary entries would be needed, which the corpus does not have yet.

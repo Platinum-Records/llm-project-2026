@@ -38,6 +38,25 @@ def test_rhyme_normalization_and_expected_scheme():
     assert rhyme_checker("sat")["matches_expected"] is None
 
 
+@pytest.mark.parametrize(("text", "exact", "approximate"), [
+    ("Rele-s, bade, frigurile\nDa-s mai rele dragostele.", False, True),          # same last syllable
+    ("Autobuzul urcă, e frig și seara vine,\nÎn telefon am mesaje de la dragi mie.", False, True),  # assonance
+    ("Cafeaua scoate abur,\nUn nor desenează un cadru.", False, True),            # assonance
+    ("Am văzut un sat\nPe cărare am plecat", True, True),                         # exact
+    ("Mândra coase ie la fereastră,\nCu mătase și cingători,", False, False),     # no rhyme
+])
+def test_approximate_rhyme(text, exact, approximate):
+    result = rhyme_checker(text, "AA")
+    assert result["matches_expected"] is exact and result["approximate_match"] is approximate
+    assert result["pairs"][0]["lines"] == [1, 2]
+    assert result["pairs"][0]["rhyme"] == ("exact" if exact else "approximate" if approximate else "none")
+
+
+def test_approximate_fields_without_expected_scheme():
+    result = rhyme_checker("Un sat\nUn dor")
+    assert result["approximate_match"] is None and result["pairs"] == []
+
+
 def test_rhyme_line_ending_in_clitic():
     # folk-jb1895-039: "Că te-ncântă auzindu-l / Și te farmecă rostindu-l."
     result = rhyme_checker("Că te-ncântă auzindu-l\nȘi te farmecă rostindu-l.", "AA")

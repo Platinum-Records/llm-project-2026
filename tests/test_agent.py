@@ -18,10 +18,11 @@ BAD = "Un vers foarte lung care nu respectă deloc numărul de silabe\nUn sat\nU
 class ScriptedLLM:
     """Returns the given drafts in order and records every prompt it receives."""
     def __init__(self, *drafts):
-        self.drafts, self.prompts = list(drafts), []
+        self.drafts, self.prompts, self.sampled = list(drafts), [], []
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, sample=False):
         self.prompts.append(messages[-1]["content"])
+        self.sampled.append(sample)
         return self.drafts.pop(0) if len(self.drafts) > 1 else self.drafts[0], 20
 
 
@@ -112,3 +113,36 @@ def test_cli_dry_run_over_stdio(tmp_path):
     assert (tmp_path / "server.log").exists()
     result = json.loads(out.read_text(encoding="utf-8"))[0]
     assert result["mode"] == "folk" and result["status"] in ("passed", "best_effort")
+
+
+APPROX = ("Bate vântul peste sat\nPită caldă s-a-ntâmplat\n"
+          "Rele-s, bade, frigurile\nDa-s mai rele dragostele")   # lines 3-4 rhyme approximately
+
+
+def test_approximate_rhyme_passes(fake_retrieval):
+    result = run("Scrie o poezie populară despre dor.", ScriptedLLM(APPROX))
+    assert result["status"] == "passed" and result["drafts"] == 1
+
+
+def test_rhyme_feedback_suggests_an_ending(fake_retrieval):
+    almost = GOOD.replace("Ardeal", "Ardeal și mai departe")
+    async def go():
+        async with Client(server) as client:
+            return await agent.check_draft(client, almost, agent.DEFAULTS["folk"])
+    problem = next(p for p in asyncio.run(go())["problems"] if p.startswith("Versurile 3 și 4"))
+    assert "versul 4 se poate termina cu un cuvânt în „-" in problem and "ca „deal”" in problem
+
+
+def test_repeated_draft_is_varied_then_stopped(fake_retrieval):
+    llm = ScriptedLLM(BAD)            # always returns the same draft
+    result = run("Scrie o poezie populară despre pâine.", llm)
+    assert llm.sampled == [False, False, True]          # greedy, greedy (repeat), varied (repeat again)
+    assert result["stopped_early"] and result["drafts"] == 3
+    assert [s["step"] for s in result["trace"]][-2:] == ["stop", "final"]
+    assert [s.get("repeated") for s in result["trace"] if s["step"] in ("draft", "revision")] == [False, True, True]
+
+
+def test_varied_revision_can_recover(fake_retrieval):
+    llm = ScriptedLLM(BAD, BAD, GOOD)   # stalls once, then the varied revision passes
+    result = run("Scrie o poezie populară despre pâine.", llm)
+    assert result["status"] == "passed" and llm.sampled == [False, False, True] and not result["stopped_early"]

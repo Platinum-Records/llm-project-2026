@@ -60,7 +60,7 @@ Based on the Week 7 corpus (heuristic count per line): folk median 8 (p10–p90:
 These rules are approved (see `docs/evaluation-criteria.md`).
 
 - A generation item passes the structural check only if it meets all four conditions together. The output has the required line count, syllable accuracy is at least 0.75 (at least 3 of 4 lines within range), the rhyme scheme matches, and the regional-term minimum is met.
-- Recall@5 is the primary retrieval metric. Average the scores per eligible item, use the same eligible set for all systems in a comparison, and report by split and mode with the number of items scored and the IDs excluded. Items with empty `expected_chunks` are excluded. The current exclusions are g-002 and g-021, as described under Known gaps. Excluded items receive no score.
+- Recall@5 is the primary retrieval metric. Average the scores per eligible item, use the same eligible set for all systems in a comparison, and report by split and mode with the number of items scored and the IDs excluded. Items with empty `expected_chunks` are excluded. The current exclusion is g-002, as described under Known gaps. Excluded items receive no score.
 - In `dialect_qa` comparisons, cap responses at 300 newly generated tokens (`max_new_tokens=300` or equivalent) and record the effective cap for each system. For `generation`, set and record a separate common cap before the run. Retrieval scored on returned chunk IDs uses no generation token cap.
 
 ## Validation
@@ -110,9 +110,11 @@ Week 8 answers from the JSONL:
 |---|---|---|
 | 2026-11-20 | Golden Dataset v1 frozen (PR #8, merged by the Data Lead) | all |
 | 2026-11-26 | `status` set to `validated` for the reviewed generation prompts and retrieval labels, so they are included in scored runs. Content unchanged. g-021 stays `draft` until `rap-original-021` is approved. | 60 generation, 19 retrieval |
+| 2026-12-02 | g-021 set to `validated`: its chunk `rap-original-021` was approved by the team for retrieval (not for training). Content unchanged. | g-021 |
+| 2026-12-02 | `expected_chunks` filled with the new dialect-glossary chunks (`gloss-*`, retrieval only). Prompts and answers unchanged. | g-005 – g-012 |
 
 ## Known gaps
 
-- **Corpus coverage.** g-002 has an empty `expected_chunks` list because the corpus has no directly relevant folk excerpt about homesickness. g-021 retains `rap-original-021` as a candidate reference and is excluded from official scoring until the chunk is approved and included in the retrieval index. The chunk provides no grounding for `dialect_qa` answers.
+- **Corpus coverage.** g-002 has an empty `expected_chunks` list because the corpus has no directly relevant folk excerpt about homesickness. g-021 uses `rap-original-021`, which the team approved for retrieval (not for training) on 2026-12-02; g-021 is scored from that date. The chunk provides no grounding for `dialect_qa` answers.
 - **References:** generation items have no human-written reference verses (`reference: null`); constraints and judged scores are used instead.
-- **Chunk references** point to the current corpus (66 records, all `provisional_unapproved`).
+- **Chunk references** point to the current corpus (74 records: 45 folk, 21 rap, 8 dialect-glossary entries; 65 approved for training; `rap-original-021` and the glossary are retrieval only).

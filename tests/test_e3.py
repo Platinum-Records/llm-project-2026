@@ -76,4 +76,6 @@ def test_load_queries_uses_only_validated_dev_items():
     chunks = e3.read_jsonl(baseline.DEFAULT_DATA)
     queries = e3.load_queries([c["id"] for c in chunks])
     assert all(q["split"] == "dev" and q["status"] == "validated" and q["expected_chunks"] for q in queries)
-    assert {"g-002", "g-021"}.isdisjoint(q["id"] for q in queries)
+    ids = {q["id"] for q in queries}
+    assert "g-002" not in ids  # no expected chunks
+    assert "g-021" in ids      # validated on 2026-12-02 (rap-original-021 approved for retrieval)

@@ -1,0 +1,2 @@
+item_id,system,condition,rating,raters,date,source_file
+g-001,gemini-3.5-flash-lite,no_rag,1,Luiza Mocan; Taisia,2026-12-02,eval/week9/system_a/gemini__no_rag.jsonl

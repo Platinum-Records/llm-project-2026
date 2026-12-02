@@ -70,20 +70,19 @@ async def check_draft(client, text, constraints):
             rhyme = await call_tool(client, "rhyme_checker", {"text": "\n".join(lines), "expected_scheme": scheme})
         except ToolError as error:
             problems.append(f"Rima nu a putut fi verificată ({error}).")
-        if rhyme and not rhyme["matches_expected"]:
-            words = [row["word"] for row in rhyme["lines"]]
-            groups = [row["group"] for row in rhyme["lines"]]
-            for letter in dict.fromkeys(scheme):
-                positions = [i for i, c in enumerate(scheme) if c == letter]
-                for a, b in zip(positions, positions[1:]):
-                    if groups[a] != groups[b]:
-                        problems.append(f"Versurile {a + 1} și {b + 1} trebuie să rimeze "
-                                        f"(acum se termină în „{words[a]}” și „{words[b]}”).")
-            if not any(p.startswith("Versurile") for p in problems):
-                problems.append(f"Schema rimei este {rhyme['scheme']}; trebuie {scheme}.")
+        if rhyme and not rhyme["approximate_match"]:
+            # Approximate rhyme is accepted (criteria §2); only pairs without any rhyme get feedback.
+            endings = {row["line_number"]: row["ending"] for row in rhyme["lines"]}
+            for pair in rhyme["pairs"]:
+                if pair["rhyme"] == "none":
+                    a, b = pair["lines"]
+                    first, second = pair["words"]
+                    problems.append(f"Versurile {a} și {b} trebuie să rimeze (acum se termină în „{first}” și "
+                                    f"„{second}”); de exemplu, versul {b} se poate termina cu un cuvânt "
+                                    f"în „-{endings[a]}”, ca „{first}”.")
     in_range = [low <= c <= high for c in counts]
     accuracy = sum(in_range) / len(in_range) if in_range else 0.0
-    rhyme_ok = bool(rhyme and rhyme["matches_expected"])
+    rhyme_ok = bool(rhyme and rhyme["approximate_match"])
     return {"verse": "\n".join(lines), "syllables": counts, "rhyme_scheme": rhyme and rhyme["scheme"],
             "problems": problems, "score": (len(lines) == wanted, rhyme_ok, round(accuracy, 4))}
 
@@ -131,19 +130,31 @@ async def run_agent(prompt, llm, client, mode=None, constraints=None,
     item = {"task": "generation", "prompt": prompt, "constraints": rules}
     messages = build_message(item, context)
     best = None
+    seen = []          # verses already produced, to detect a stalled revision
+    sample = False     # after a repeated draft, revisions are sampled instead of greedy
+    stopped = False
     for round_ in range(max_revisions + 1):
-        text, _ = llm(messages, MAX_NEW_TOKENS)
+        text, _ = llm(messages, MAX_NEW_TOKENS, sample=sample)
         report = await check_draft(client, text, rules)
+        repeated = report["verse"] in seen
+        seen.append(report["verse"])
         step("draft" if round_ == 0 else "revision", round=round_, text=report["verse"] or text,
-             syllables=report["syllables"], rhyme_scheme=report["rhyme_scheme"], problems=report["problems"])
+             syllables=report["syllables"], rhyme_scheme=report["rhyme_scheme"], problems=report["problems"],
+             repeated=repeated, sampled=sample)
         if best is None or report["score"] > best[1]["score"]:
             best = (text, report, round_)
         if not report["problems"] or round_ == max_revisions:
             break
+        if repeated:
+            if sample:  # a varied revision repeated too: no progress, stop early
+                stopped = True
+                step("stop", reason="no_progress", round=round_)
+                break
+            sample = True
         messages = revision_message(item, context, report["verse"] or text, report["problems"])
     text, report, chosen = best
     status = "passed" if not report["problems"] else "best_effort"
     step("final", status=status, chosen_round=chosen)
     return {"status": status, "mode": mode, "text": report["verse"] or text, "raw_text": text,
-            "drafts": round_ + 1, "chosen_round": chosen, "problems": report["problems"],
+            "drafts": round_ + 1, "chosen_round": chosen, "stopped_early": stopped, "problems": report["problems"],
             "context_ids": [c["id"] for c in context], "constraints": rules, "trace": trace}

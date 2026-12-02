@@ -28,7 +28,7 @@ All 21 changed text lines are listed in the commit diff of `data/raw/folk_first_
 | `quality_checked` | `2026-11-29` | Text, spelling and fields checked in this review |
 | `review_notes` | text or `null` | Open questions per record (currently folk-jb1895-013) |
 
-Status: all records remain `provisional_unapproved`. This review checked text, spelling and metadata; it did **not** compare folk transcriptions against the scanned pages or clear the digitization rights, so `transcription_status` and `final_approved` are unchanged.
+Status: all records remain `provisional_unapproved`. *Update 2026-12-02: 65 of 66 corpus records approved by the team for retrieval and training on 2026-12-02 (45 folk, 20 rap); `rap-original-021` is retrieval only; see `sources.csv` and the approval checklist.* This review checked text, spelling and metadata; it did **not** compare folk transcriptions against the scanned pages or clear the digitization rights, so `transcription_status` and `final_approved` are unchanged.
 
 ## 3. Coverage
 
@@ -68,7 +68,7 @@ Status: all records remain `provisional_unapproved`. This review checked text, s
 ## 5. Open items and next steps
 
 1. **Corpus expansion (priority).** Add folk texts outside love songs: work, seasons, customs, family, shepherd and soldier songs (Jarník & Bârseanu has further sections; Pop-Reteganul is the second candidate source).
-2. **Dialect glossary.** Needed for g-005 – g-012 and for grounding dialect answers. It must come from an independent, licensed source: entries written from the Golden Dataset answers would leak evaluation data into the retrieval corpus.
+2. **Dialect glossary.** *Resolved 2026-12-02: `data/raw/dialect_glossary.jsonl` adds 8 entries (7 from public-domain dictionaries: Șăineanu 1929, Scriban 1939, CADE 1926–1931; „a sta la povești” written by the team because no public-domain source was found). Approved by Luiza Mocan and Taisia for retrieval only, not for training.* Needed for g-005 – g-012 and for grounding dialect answers. It must come from an independent, licensed source: entries written from the Golden Dataset answers would leak evaluation data into the retrieval corpus.
 3. **Rhyme labels.** 28 labels still need a native-speaker review.
-4. **Approval.** Folk digitization rights (BCU Cluj) and the editorial review of the rap drafts are still open; no record is approved for training, which Week 10 fine-tuning needs.
+4. **Approval.** Folk digitization rights (BCU Cluj) and the editorial review of the rap drafts are still open; no record is approved for training, which Week 10 fine-tuning needs. *Resolved 2026-12-02: 65 of 66 corpus records approved by the team for retrieval and training on 2026-12-02 (45 folk, 20 rap); `rap-original-021` is retrieval only.*
 5. **„rĕvare”** in folk-jb1895-013: determine the modern form.

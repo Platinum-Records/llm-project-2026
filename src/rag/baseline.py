@@ -11,7 +11,7 @@ from qdrant_client import QdrantClient, models
 
 
 DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data/processed/chunks.jsonl"
-MODES = ("folk", "rap")
+MODES = ("folk", "rap", "glossary")  # glossary: dialect definitions; generation filters to folk/rap
 MODEL_ID = "BAAI/bge-m3"
 MODEL_REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
 VECTOR_SIZE = 1024

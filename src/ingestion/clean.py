@@ -12,6 +12,8 @@ from pathlib import Path
 
 DIACRITICS = str.maketrans({'ş': 'ș', 'Ş': 'Ș', 'ţ': 'ț', 'Ţ': 'Ț'})
 REVIEWED = {'verified', 'manually_verified', 'reviewed', 'approved'}
+# glossary: dialect definitions, retrieved for dialect questions only (no theme, no rhyme).
+MODES = {'folk', 'rap', 'glossary'}
 THEME_GROUPS = {
     'dragoste', 'dor', 'familie și casă', 'viața satului și a orașului',
     'muncă și studiu', 'identitate și sine', 'drum', 'artă',
@@ -41,7 +43,7 @@ def prepare(record):
     for field in ('id', 'mode', 'source', 'license'):
         record[field] = record[field].strip()
     record['mode'] = record['mode'].lower()
-    if record['mode'] not in {'folk', 'rap'}:
+    if record['mode'] not in MODES:
         raise ValueError('Unknown mode')
 
     for field in ('authorship', 'region', 'theme', 'rhyme_scheme', 'transcription_status'):
@@ -65,7 +67,7 @@ def prepare(record):
         if not re.fullmatch(r'[A-Z]+', scheme) or len(scheme) != len(record['text'].splitlines()):
             raise ValueError('Rhyme scheme must have one letter per verse line')
 
-    if record.get('theme_group') not in THEME_GROUPS:
+    if record['mode'] != 'glossary' and record.get('theme_group') not in THEME_GROUPS:
         raise ValueError('Missing or unknown theme_group')
     if type(record.get('dialect_evidence')) is not bool:
         raise ValueError('dialect_evidence must be true or false')

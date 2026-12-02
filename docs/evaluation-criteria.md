@@ -35,7 +35,7 @@ Give the system the Romanian prompt and the item constraints for generation. Eve
 |---|---|---|---|
 | Line count | Number of non-empty lines = `constraints.lines` | script | 0/1 |
 | Syllable accuracy | Share of lines whose syllable count is within `constraints.syllables` (`min`–`max`) | MCP `syllable_counter` | 0–1 |
-| Rhyme scheme | Rhyme scheme of the output matches `constraints.scheme` | MCP `rhyme_checker` (Week 8) | 0/1 |
+| Rhyme scheme | The lines that `constraints.scheme` pairs rhyme, exactly or approximately (same last two vowels, e.g. *vine / mie*, or the same last syllable, e.g. *frigurile / dragostele*); exact rhyme is also reported separately | MCP `rhyme_checker` (`approximate_match`; `matches_expected` = exact) | 0/1 |
 | Regional vocabulary | Number of distinct regional terms ≥ `constraints.dialect_terms_min`; a term counts only if it is in the validated dialect list (see §5) | MCP `dialect_lookup` (Week 11); manual until then | 0/1, plus count |
 | Invented regional terms | Words presented as regional that are not real regional words (e.g. explanations invented by the model) | human / judge | count (lower is better) |
 | Theme adherence | Output addresses `constraints.theme` and the prompt | LLM judge, 1–5 | 1–5 |
@@ -75,9 +75,9 @@ The query is `prompt`; relevant results are `expected_chunks`, defined **before*
 | MRR@10 | 1 / rank of the first relevant result in the top 10 (0 if none) |
 | Precision@5 | Share of the top 5 results that are in `expected_chunks` (kept for comparability with E1) |
 
-- Only retrieval items with `status = validated` are scored. All retrieval labels were checked against the current corpus and marked `validated` on 2026-11-26, except g-021, which stays `draft` until `rap-original-021` is approved.
+- Only retrieval items with `status = validated` are scored. All retrieval labels were checked against the current corpus and marked `validated` on 2026-11-26, except g-021, which was validated on 2026-12-02 after the team approved `rap-original-021` for retrieval.
 - Mode filtering (E3) uses the item's `mode`.
-- Exclude items with empty `expected_chunks` from scoring. The current exclusions are g-002 (no directly relevant folk excerpt about homesickness) and g-021 (its reference, rap-original-021, is pending approval and must be included in the retrieval index before scoring). Excluded items receive no score.
+- Exclude items with empty `expected_chunks` from scoring. The current exclusion is g-002 (no directly relevant folk excerpt about homesickness). Excluded items receive no score.
 - If chunk IDs change (e.g. stanza-based chunking in E2), `expected_chunks` must be remapped before comparing runs; runs on different chunkings are compared on Recall@5 and MRR@10 only.
 
 **Primary metric: Recall@5.** Average the per-item Recall@5 scores over eligible items. Use the same eligible set for all systems in a comparison. Report results by split and mode, including the number of eligible items scored and the IDs of excluded items.
@@ -86,7 +86,7 @@ The query is `prompt`; relevant results are `expected_chunks`, defined **before*
 
 ## 5. Validated dialect list
 
-Regional-term counting and dialect correctness use one shared list: the terms of all `dialect_qa` items with `status = validated`, plus the Data Lead's dialect glossary once it is approved. A term outside this list is not counted as regional, even if a model claims it is.
+Regional-term counting and dialect correctness use one shared list: the terms of all `dialect_qa` items with `status = validated`, plus the dialect glossary (`data/raw/dialect_glossary.jsonl`, approved 2026-12-02). A term outside this list is not counted as regional, even if a model claims it is.
 
 ---
 

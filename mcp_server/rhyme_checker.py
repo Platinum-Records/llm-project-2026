@@ -12,11 +12,36 @@ class RhymeLine(TypedDict):
     group: str
 
 
+class RhymePair(TypedDict):
+    lines: list[int]
+    words: list[str]
+    rhyme: str
+
+
 class RhymeResult(TypedDict):
     lines: list[RhymeLine]
     scheme: str
     matches_expected: bool | None
+    approximate_match: bool | None
+    pairs: list[RhymePair]
     quality: str
+
+
+_VOWELS = "aeiouăâî"
+
+
+def _approximate(a: str, b: str) -> bool:
+    """Approximate rhyme, common in folk poetry and rap: the same last two vowels
+    (assonance: vine / mie, abur / cadru) or the same last syllable
+    (frigurile / dragostele)."""
+    def vowels(word):
+        return re.sub(f"[^{_VOWELS}]", "", word)
+
+    def last_syllable(word):
+        match = re.search(f"[^{_VOWELS}]?[{_VOWELS}]+[^{_VOWELS}]*$", word)
+        return match.group(0) if match else word
+
+    return vowels(a)[-2:] == vowels(b)[-2:] or last_syllable(a) == last_syllable(b)
 
 
 def _ending(word: str) -> str:
@@ -34,6 +59,10 @@ def _ending(word: str) -> str:
 
 def rhyme_checker(text: str, expected_scheme: str | None = None) -> RhymeResult:
     """Estimate end-rhyme groups; optionally compare an AABB/ABAB-style scheme.
+
+    With an expected scheme, matches_expected is the exact comparison, and
+    approximate_match also accepts approximate rhymes (same last two vowels or the
+    same last syllable) between the lines the scheme pairs; pairs lists them.
 
     Blank lines are skipped. Quality is an orthographic estimate: repeated
     end words are marked separately. Stress, dialect and performance need review.
@@ -60,6 +89,8 @@ def rhyme_checker(text: str, expected_scheme: str | None = None) -> RhymeResult:
                       "ending": ending, "group": groups[ending]})
     scheme = "".join(line["group"] for line in lines)
     matches = None
+    approximate = None
+    pairs: list[RhymePair] = []
     if expected_scheme is not None:
         expected = "".join(expected_scheme.upper().split())
         if len(expected) != len(lines) or not re.fullmatch(r"[A-Z]*", expected):
@@ -67,6 +98,16 @@ def rhyme_checker(text: str, expected_scheme: str | None = None) -> RhymeResult:
         labels: dict[str, str] = {}
         canonical = "".join(labels.setdefault(c, chr(65 + len(labels))) for c in expected)
         matches = scheme == canonical
+        # Lines that the expected scheme pairs: exact, approximate or no rhyme.
+        for letter in dict.fromkeys(expected):
+            positions = [i for i, c in enumerate(expected) if c == letter]
+            for a, b in zip(positions, positions[1:]):
+                first, second = lines[a], lines[b]
+                kind = ("exact" if first["group"] == second["group"]
+                        else "approximate" if _approximate(first["word"], second["word"]) else "none")
+                pairs.append({"lines": [first["line_number"], second["line_number"]],
+                              "words": [first["word"], second["word"]], "rhyme": kind})
+        approximate = all(pair["rhyme"] != "none" for pair in pairs)
     repeated_groups = [g for g in groups.values() if scheme.count(g) > 1]
     quality = "no_rhyme"
     if repeated_groups:
@@ -74,5 +115,5 @@ def rhyme_checker(text: str, expected_scheme: str | None = None) -> RhymeResult:
         if any(len({line["word"] for line in lines if line["group"] == g}) == 1
                for g in repeated_groups):
             quality = "repeated_end_word"
-    return {"lines": lines, "scheme": scheme,
-            "matches_expected": matches, "quality": quality}
+    return {"lines": lines, "scheme": scheme, "matches_expected": matches,
+            "approximate_match": approximate, "pairs": pairs, "quality": quality}
