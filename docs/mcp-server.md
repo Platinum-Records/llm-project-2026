@@ -32,3 +32,7 @@ A final clitic without a vowel is joined to its word (`auzindu-l` → `auzindul`
 Accepts `query`, optional `mode` (`folk`, `rap`, or omitted), and `limit` (1–20, default 5). It calls the Week 8 `BaselineRetriever` and returns `{"chunks": [...]}` with ranked payloads, provenance and scores. An empty list means no matches; backend failures are MCP tool errors. One retriever is created lazily and reused for the server process.
 
 Follow the [Week 8 RAG setup](week8/rag.md) to install the embedding dependencies, start Qdrant and ingest the corpus before retrieving. The tool never ingests. Set `RAG_METHOD=hybrid` to use the E3 best setup (dense + BM25 + re-ranking, `src/rag/hybrid.py`); the default is the dense Week 8 baseline. Optional environment variables `QDRANT_URL` and `RAG_DATA_PATH` select the server and corpus snapshot; ingest that same snapshot using the baseline CLI's `--url` and `--data` options. Restart the MCP server after changing the corpus or config.
+
+## Update 2026-12-02: approximate rhyme
+
+With `expected_scheme`, `rhyme_checker` also returns `approximate_match` and `pairs` (each pair of lines the scheme links, with `rhyme` = `exact`, `approximate` or `none`). Approximate rhyme = same last two vowels (*vine / mie*) or same last syllable (*frigurile / dragostele*). `matches_expected` keeps its meaning (exact rhyme only).

@@ -112,3 +112,9 @@ Remaining problems: Versul 2 are 9 silabe; trebuie 7–8 · Versul 3 are 12 sila
 - The untuned SLM writes weak verses (Week 8: no draft passed all checks), so the loop often ends with its best attempt rather than a passing verse. Fine-tuning (Week 10) and the loop together are expected to raise the pass rate; E6 (Week 12) measures the loop's effect.
 - `rhyme_checker` is strict: folk poetry often rhymes approximately, which it counts as no rhyme.
 - Not yet checked: regional vocabulary and dialect claims (`dialect_lookup`, Week 11), meaning preservation (`meaning_check`, Week 11), toxicity (Week 10). The mode router is keyword based; refusing unsafe requests is planned with the toxicity filter.
+
+## Update 2026-12-02
+
+- **Approximate rhyme accepted.** `check_draft` uses `approximate_match` from `rhyme_checker`; only line pairs with no rhyme at all get feedback.
+- **Rhyme hints.** The feedback now suggests an ending, e.g. "versul 4 se poate termina cu un cuvânt în „-eal”, ca „deal”".
+- **Stalled revisions.** If a revision repeats an earlier draft, the next one is sampled (varied) instead of greedy; if that repeats too, the agent stops early (`stopped_early`, trace step `stop`) and returns the best draft.

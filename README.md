@@ -24,7 +24,7 @@ Tasks per role and week: **[docs/timeline.md](docs/timeline.md)**
 
 ```text
 data/
-  raw/                 provisional source samples (folk transcriptions, rap drafts)
+  raw/                 source texts (folk transcriptions, rap drafts, dialect glossary)
   processed/           chunks.jsonl, the cleaned retrieval corpus
   eval/                Golden Dataset v1 (100 items, dev / locked test)
 docs/                  RFC, architecture, timeline, evaluation criteria, MCP server
@@ -37,7 +37,9 @@ tests/                 pytest suite
 sources.csv            source inventory with provenance and licensing
 ```
 
-All corpus data is a provisional sample (`provisional_unapproved`): for prototyping and evaluation only, not approved for training or public deployment.
+65 of the 66 corpus texts are approved by the team for retrieval and training (45 folk, 20 rap); `rap-original-021` is for retrieval only, because it contains dialect terms tested by the Golden Dataset. The corpus also holds an 8-entry dialect glossary (`data/raw/dialect_glossary.jsonl`; 7 definitions from public-domain dictionaries, 1 written by the team), used for retrieval only so that dialect questions are grounded; it is never used for training. Each record's approval is in its `final_approved` field. The corpus is not cleared for public deployment.
+
+**Rap corpus limitation:** for now the rap texts are AI-generated drafts, reviewed and approved by the team, because there is not enough openly licensed Transylvanian rap. They show the target style but are not authentic regional rap; this limits how far the rap results can be read as regional authenticity.
 
 ## Quick start
 

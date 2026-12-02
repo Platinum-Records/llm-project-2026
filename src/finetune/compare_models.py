@@ -123,9 +123,11 @@ def score_generation(item, text):
     syllable_accuracy = sum(in_range) / len(in_range) if in_range else 0.0
     try:
         rhyme = rhyme_checker("\n".join(lines), c["scheme"])
-        rhyme_match, found_scheme = bool(rhyme["matches_expected"]), rhyme["scheme"]
+        # Approximate rhyme counts (criteria §2, decided 2026-12-02); exact rhyme is kept separately.
+        rhyme_match, found_scheme = bool(rhyme["approximate_match"]), rhyme["scheme"]
+        rhyme_exact = bool(rhyme["matches_expected"])
     except ValueError:  # wrong number of lines for the scheme, or no final vowel
-        rhyme_match, found_scheme = False, None
+        rhyme_match, rhyme_exact, found_scheme = False, False, None
     terms = regional_terms("\n".join(lines))
     line_count_ok = len(lines) == c["lines"]
     regional_ok = len(terms) >= c["dialect_terms_min"]
@@ -136,6 +138,7 @@ def score_generation(item, text):
         "syllable_accuracy": round(syllable_accuracy, 4),
         "rhyme_scheme_found": found_scheme,
         "rhyme_match": rhyme_match,
+        "rhyme_exact": rhyme_exact,
         "regional_terms": terms,
         "regional_ok": regional_ok,
         "structural_pass": line_count_ok and syllable_accuracy >= 0.75 and rhyme_match and regional_ok,
@@ -231,14 +234,15 @@ class HFGenerator:
             self.model = AutoModelForImageTextToText.from_pretrained(model_id, **options)
         self.model.eval()
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, sample=False):
+        """Greedy by default; sample=True varies the output (used by the agent after a repeat)."""
         inputs = self.tokenizer.apply_chat_template(
             messages, add_generation_prompt=True, return_tensors="pt", return_dict=True,
         ).to(self.model.device)
         pad = self.tokenizer.pad_token_id or self.tokenizer.eos_token_id
         with self.torch.inference_mode():
-            output = self.model.generate(**inputs, max_new_tokens=max_new_tokens,
-                                         do_sample=False, pad_token_id=pad)
+            options = {"do_sample": True, "temperature": 0.8, "top_p": 0.95} if sample else {"do_sample": False}
+            output = self.model.generate(**inputs, max_new_tokens=max_new_tokens, pad_token_id=pad, **options)
         new_tokens = output[0, inputs["input_ids"].shape[1]:]
         return self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip(), len(new_tokens)
 
@@ -272,14 +276,15 @@ class GeminiGenerator:
         self.thinking_level = "low"   # set to None if the model rejects it
         self._last = 0.0
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, sample=False):
         prompt = messages[-1]["content"]
         for attempt in range(8):
             wait = self.min_interval - (time.monotonic() - self._last)
             if wait > 0:
                 time.sleep(wait)
             self._last = time.monotonic()
-            options = {"temperature": 0.0, "max_output_tokens": max_new_tokens + self.THINKING_ROOM}
+            options = {"temperature": 1.0 if sample else 0.0,
+                       "max_output_tokens": max_new_tokens + self.THINKING_ROOM}
             if self.thinking_level:
                 options["thinking_config"] = self.types.ThinkingConfig(thinking_level=self.thinking_level)
             try:
@@ -321,7 +326,7 @@ class DryRunGenerator:
     """Stand-in for a model: returns a fixed verse or answer, to test the pipeline."""
     revision = "dry-run"
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, sample=False):
         if "Cerințe:" in messages[-1]["content"]:
             return "Bate vântul peste sat\nLuna urcă peste deal\nPe cărare s-a-nnoptat\nPită caldă pe-un tăiat", 20
         return "Înseamnă pâine.", 4
@@ -362,6 +367,7 @@ def summarize(rows):
                 "line_count_ok_rate": mean([float(x["line_count_ok"]) for x in s]),
                 "mean_syllable_accuracy": mean([x["syllable_accuracy"] for x in s]),
                 "rhyme_match_rate": mean([float(x["rhyme_match"]) for x in s]),
+                "rhyme_exact_rate": mean([float(x.get("rhyme_exact", x["rhyme_match"])) for x in s]),
                 "regional_ok_rate": mean([float(x["regional_ok"]) for x in s]),
                 "mean_regional_terms": mean([float(len(x["regional_terms"])) for x in s]),
             })
@@ -378,8 +384,8 @@ def summarize(rows):
 
 def markdown_table(summary):
     lines = ["| Model | Condition | Group | Items | Structural pass | Syllable acc. | Rhyme match | "
-             "Regional OK | Token-F1 (proxy) | Grounding hit | Hit token limit |",
-             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+             "Exact rhyme | Regional OK | Token-F1 (proxy) | Grounding hit | Hit token limit |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     fmt = lambda v: "–" if v is None else (f"{v:.0%}" if isinstance(v, float) and v <= 1 else str(v))
     for key, groups in summary.items():
         model, condition = key.split("__")
@@ -387,7 +393,7 @@ def markdown_table(summary):
             lines.append("| " + " | ".join([
                 model, condition, group, str(s["items"]),
                 fmt(s.get("structural_pass_rate")), fmt(s.get("mean_syllable_accuracy")),
-                fmt(s.get("rhyme_match_rate")), fmt(s.get("regional_ok_rate")),
+                fmt(s.get("rhyme_match_rate")), fmt(s.get("rhyme_exact_rate")), fmt(s.get("regional_ok_rate")),
                 fmt(s.get("mean_token_f1_proxy")), fmt(s.get("grounding_hit_rate")),
                 str(s["hit_token_limit"])]) + " |")
     return "\n".join(lines)

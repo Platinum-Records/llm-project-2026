@@ -22,7 +22,7 @@
     "context_k": 3,
     "golden_sha256": "68af73d7672315f2b03c180902007b4551ef49f986d38ecbbb80328fee66fd8d",
     "corpus_sha256": "7ac2f7c7d76e688415172e0817e2e2fa5724e5ab93064c5e40aea56d14a21de9",
-    "rescored": "2026-11-29T12:58:02+00:00"
+    "rescored": "2026-12-02T15:40:24+00:00"
   },
   "results": {
     "gemini__no_rag": {
@@ -41,7 +41,8 @@
         "structural_pass_rate": 0.0,
         "line_count_ok_rate": 0.9048,
         "mean_syllable_accuracy": 0.7738,
-        "rhyme_match_rate": 0.2381,
+        "rhyme_match_rate": 0.4762,
+        "rhyme_exact_rate": 0.2381,
         "regional_ok_rate": 0.0952,
         "mean_regional_terms": 0.6667
       },
@@ -49,10 +50,11 @@
         "items": 21,
         "hit_token_limit": 0,
         "mean_generation_seconds": 5.6171,
-        "structural_pass_rate": 0.1905,
+        "structural_pass_rate": 0.2381,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.7738,
-        "rhyme_match_rate": 0.381,
+        "rhyme_match_rate": 0.5714,
+        "rhyme_exact_rate": 0.381,
         "regional_ok_rate": 0.381,
         "mean_regional_terms": 0.381
       }
@@ -70,10 +72,11 @@
         "items": 21,
         "hit_token_limit": 0,
         "mean_generation_seconds": 5.4752,
-        "structural_pass_rate": 0.0,
+        "structural_pass_rate": 0.0476,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.881,
-        "rhyme_match_rate": 0.2857,
+        "rhyme_match_rate": 0.619,
+        "rhyme_exact_rate": 0.2857,
         "regional_ok_rate": 0.1429,
         "mean_regional_terms": 0.8571
       },
@@ -81,10 +84,11 @@
         "items": 21,
         "hit_token_limit": 0,
         "mean_generation_seconds": 4.8171,
-        "structural_pass_rate": 0.0952,
+        "structural_pass_rate": 0.1905,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.8452,
-        "rhyme_match_rate": 0.5714,
+        "rhyme_match_rate": 0.8571,
+        "rhyme_exact_rate": 0.5714,
         "regional_ok_rate": 0.1905,
         "mean_regional_terms": 0.2857
       }

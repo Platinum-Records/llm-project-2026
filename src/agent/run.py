@@ -22,7 +22,7 @@ from src.finetune.compare_models import API_MODELS, MODELS, make_generator
 
 ROOT = Path(__file__).resolve().parents[2]
 LABELS = {"route": "Mode router", "tools": "MCP tools", "retrieve": "retrieve_context", "draft": "Draft",
-          "revision": "Revision", "final": "Result", "clarify": "Mode router"}
+          "revision": "Revision", "final": "Result", "clarify": "Mode router", "stop": "Stop"}
 
 
 def server_command(log_path):
@@ -40,6 +40,8 @@ def server_command(log_path):
 def show(kind, data):
     """Print each step as it happens, for the demo."""
     title = LABELS[kind] + (f" {data['round']}" if kind == "revision" else "")
+    if kind in ("draft", "revision") and data.get("sampled"):
+        title += ", varied"
     if kind == "route":
         print(f"[{title}] {data['mode']} ({data['how']})")
     elif kind == "tools":
@@ -51,8 +53,12 @@ def show(kind, data):
         print(f"[{title}]\n" + textwrap.indent(data["text"], "    "))
         print(f"    syllables {data['syllables']}, rhyme {data['rhyme_scheme']}")
         print("    " + ("✓ all checks passed" if not data["problems"] else "✗ " + "\n    ✗ ".join(data["problems"])))
+        if data.get("repeated"):
+            print("    (same verse as an earlier draft)")
     elif kind == "final":
         print(f"[{title}] {data['status']} (draft from round {data['chosen_round']})\n")
+    elif kind == "stop":
+        print(f"[{title}] no progress: the varied revision repeated an earlier draft")
     elif kind == "clarify":
         print(f"[{title}] {data['question']}")
 
