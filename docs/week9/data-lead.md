@@ -55,7 +55,7 @@ Status: all records remain `provisional_unapproved`. *Update 2026-12-02: 65 of 6
 
 **Against the Golden Dataset**
 
-- Retrieval: 19 of 20 items have correct chunks in the corpus (missing: g-002, homesickness folk). 38 of 66 records are referenced by at least one golden item.
+- Retrieval: 19 of 20 items have correct chunks in the corpus (missing: g-002, homesickness folk). *Update 2026-12-03: all 20 now have expected chunks; 5 folk items gained labels from the second pass.* 38 of 66 records are referenced by at least one golden item.
 - Dialect: 12 of the 20 validated dialect terms occur in the folk texts. Missing: pită, no bine, curechi, cocon, a se hodini, fain, oleacă, a sta la povești (g-005 – g-012).
 - Generation: the 30 folk prompts ask for village life, work and seasons (harvest, haymaking, shepherds, weddings, lullabies, Easter, winter, the Mureș). The folk corpus covers these with only 4 records outside love and longing, which matches the weak effect of retrieved context on folk generation in Week 8.
 
@@ -67,8 +67,8 @@ Status: all records remain `provisional_unapproved`. *Update 2026-12-02: 65 of 6
 
 ## 5. Open items and next steps
 
-1. **Corpus expansion (priority).** Add folk texts outside love songs: work, seasons, customs, family, shepherd and soldier songs (Jarník & Bârseanu has further sections; Pop-Reteganul is the second candidate source).
+1. **Corpus expansion (priority).** *Update 2026-12-03: second pass `data/raw/folk_second_pass.jsonl`, 35 fragments transcribed from the 1895 scan (Luiza Mocan 15, Taisia 20), approved by both. Folk corpus 80 texts; love songs 40% (was 71%). Taisia's texts keep the 1895 spelling; Luiza's were converted to it by Claude (ḑ not restored).* Add folk texts outside love songs: work, seasons, customs, family, shepherd and soldier songs (Jarník & Bârseanu has further sections; Pop-Reteganul is the second candidate source).
 2. **Dialect glossary.** *Resolved 2026-12-02: `data/raw/dialect_glossary.jsonl` adds 8 entries (7 from public-domain dictionaries: Șăineanu 1929, Scriban 1939, CADE 1926–1931; „a sta la povești” written by the team because no public-domain source was found). Approved by Luiza Mocan and Taisia for retrieval only, not for training.* Needed for g-005 – g-012 and for grounding dialect answers. It must come from an independent, licensed source: entries written from the Golden Dataset answers would leak evaluation data into the retrieval corpus.
-3. **Rhyme labels.** 28 labels still need a native-speaker review.
+3. **Rhyme labels.** 28 labels still need a native-speaker review. *Update 2026-12-03: all 63 flagged labels (incl. the 35 new folk texts) relabelled with the approximate-rhyme rule (criteria §2); the 3 unclear cases (folk-jb1895-017, -024, -054) were confirmed by Luiza Mocan and Taisia. No rhyme label is flagged for review any more.*
 4. **Approval.** Folk digitization rights (BCU Cluj) and the editorial review of the rap drafts are still open; no record is approved for training, which Week 10 fine-tuning needs. *Resolved 2026-12-02: 65 of 66 corpus records approved by the team for retrieval and training on 2026-12-02 (45 folk, 20 rap); `rap-original-021` is retrieval only.*
 5. **„rĕvare”** in folk-jb1895-013: determine the modern form.
