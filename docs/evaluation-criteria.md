@@ -77,7 +77,7 @@ The query is `prompt`; relevant results are `expected_chunks`, defined **before*
 
 - Only retrieval items with `status = validated` are scored. All retrieval labels were checked against the current corpus and marked `validated` on 2026-11-26, except g-021, which was validated on 2026-12-02 after the team approved `rap-original-021` for retrieval.
 - Mode filtering (E3) uses the item's `mode`.
-- Exclude items with empty `expected_chunks` from scoring. The current exclusion is g-002 (no directly relevant folk excerpt about homesickness). Excluded items receive no score.
+- Exclude items with empty `expected_chunks` from scoring. Since 2026-12-03 no retrieval item is excluded (g-002 received expected chunks from the second folk pass). Excluded items receive no score.
 - If chunk IDs change (e.g. stanza-based chunking in E2), `expected_chunks` must be remapped before comparing runs; runs on different chunkings are compared on Recall@5 and MRR@10 only.
 
 **Primary metric: Recall@5.** Average the per-item Recall@5 scores over eligible items. Use the same eligible set for all systems in a comparison. Report results by split and mode, including the number of eligible items scored and the IDs of excluded items.

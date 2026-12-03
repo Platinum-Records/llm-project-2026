@@ -73,7 +73,7 @@ The default command selects `data/eval/golden_v1.jsonl`. To specify both inputs 
 
     python eval/validate_golden.py data/eval/golden_v1.jsonl data/processed/chunks.jsonl
 
-The validator checks JSON, schema, generation constraints, chunk ID existence, and exposed items' splits. The warning for g-002 is expected. Passing these checks establishes technical validity only; it does not run any model.
+The validator checks JSON, schema, generation constraints, chunk ID existence, and exposed items' splits. Passing these checks establishes technical validity only; it does not run any model.
 
 ## Dialect validation
 
@@ -111,10 +111,11 @@ Week 8 answers from the JSONL:
 | 2026-11-20 | Golden Dataset v1 frozen (PR #8, merged by the Data Lead) | all |
 | 2026-11-26 | `status` set to `validated` for the reviewed generation prompts and retrieval labels, so they are included in scored runs. Content unchanged. g-021 stays `draft` until `rap-original-021` is approved. | 60 generation, 19 retrieval |
 | 2026-12-02 | g-021 set to `validated`: its chunk `rap-original-021` was approved by the team for retrieval (not for training). Content unchanged. | g-021 |
+| 2026-12-03 | Corpus grows to 109 records (35 new folk fragments, `folk-jb1895-046` – `080`). New chunks added to `expected_chunks` where clearly relevant (labels extended, none removed); g-002 now has expected chunks and is scored. | g-002, g-014, g-015, g-016, g-018 |
 | 2026-12-02 | `expected_chunks` filled with the new dialect-glossary chunks (`gloss-*`, retrieval only). Prompts and answers unchanged. | g-005 – g-012 |
 
 ## Known gaps
 
-- **Corpus coverage.** g-002 has an empty `expected_chunks` list because the corpus has no directly relevant folk excerpt about homesickness. g-021 uses `rap-original-021`, which the team approved for retrieval (not for training) on 2026-12-02; g-021 is scored from that date. The chunk provides no grounding for `dialect_qa` answers.
+- **Corpus coverage.** Since 2026-12-03 every retrieval item has expected chunks (g-002 was empty until the second folk pass added homesickness songs). g-021 uses `rap-original-021`, which the team approved for retrieval (not for training) on 2026-12-02; g-021 is scored from that date. The chunk provides no grounding for `dialect_qa` answers.
 - **References:** generation items have no human-written reference verses (`reference: null`); constraints and judged scores are used instead.
-- **Chunk references** point to the current corpus (74 records: 45 folk, 21 rap, 8 dialect-glossary entries; 65 approved for training; `rap-original-021` and the glossary are retrieval only).
+- **Chunk references** point to the current corpus (109 records: 80 folk, 21 rap, 8 dialect-glossary entries; 100 approved for training; `rap-original-021` and the glossary are retrieval only).
