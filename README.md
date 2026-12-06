@@ -12,7 +12,7 @@ An agent that turns ordinary prompts into **Transylvanian folk poetry** or **reg
 | 7 | Data preparation and initial infrastructure | ✅ Done | [Data](docs/week7/data-lead/README.md) · [RAG](docs/week7/rag-report.md) · [Fine-tuning](docs/week7/finetuning-lead.md) · [MCP](docs/mcp-server.md) |
 | 8 | Baseline RAG and dataset finalisation | ✅ Done | [RAG](docs/week8/rag.md) · [Model comparison](docs/week8/finetuning-lead.md) · [Golden Dataset](data/eval/README.md) · [Evaluation criteria](docs/evaluation-criteria.md) |
 | 9 | Progress check: agent loop with RAG and three tools | ✅ Done | [Progress report](docs/week9/progress-report.md) · [Data](docs/week9/data-lead.md) · [RAG / E3](docs/week9/rag.md) · [System A vs B](docs/week9/finetuning-lead.md) · [Agent](docs/week9/agent.md) |
-| 10 | Fine-tuning and ingestion | In progress | [Data Lead dataset and validation](docs/week10/data-lead.md) |
+| 10 | Fine-tuning and ingestion | In progress | [Data Lead dataset and validation](docs/week10/data-lead.md) · [First QLoRA run (system C)](docs/week10/finetuning-lead.md) |
 | 11 | Full toolset and model comparison | Planned | |
 | 12 | GitHub progress review | Planned | |
 | 13 | Final evaluation and improvements | Planned | |
@@ -32,7 +32,7 @@ docs/                  RFC, architecture, timeline, evaluation criteria, MCP ser
   week7/, week8/       weekly reports per role
 eval/                  dataset validator and experiment results per week
 mcp_server/            MCP tools: syllable_counter, rhyme_checker, retrieve_context
-notebooks/             experiment notebooks (RAG retrieval, model comparison)
+notebooks/             experiment notebooks (RAG retrieval, model comparison, agent demo, QLoRA)
 src/                   ingestion, rag, finetune, agent
 tests/                 pytest suite
 sources.csv            source inventory with provenance and licensing
@@ -56,7 +56,7 @@ python eval/validate_golden.py    # check the Golden Dataset
 python -m pytest -q               # run the tests
 ```
 
-Retrieval needs a running Qdrant instance: see [docs/week8/rag.md](docs/week8/rag.md). The model comparison needs a GPU: see [docs/week8/finetuning-lead.md](docs/week8/finetuning-lead.md).
+Retrieval needs a running Qdrant instance: see [docs/week8/rag.md](docs/week8/rag.md). The model comparison needs a GPU: see [docs/week8/finetuning-lead.md](docs/week8/finetuning-lead.md). QLoRA fine-tuning runs on a Colab T4: see [docs/week10/finetuning-lead.md](docs/week10/finetuning-lead.md).
 
 ## Documentation
 
