@@ -73,6 +73,22 @@ def test_trainer_args_are_accepted_by_trl(tmp_path):
     assert config.optim == "paged_adamw_8bit" and config.lr_scheduler_type == "cosine"
 
 
+def test_adapter_weights_go_back_to_fp32_for_fp16_training():
+    torch = pytest.importorskip("torch")
+    model = torch.nn.Sequential(torch.nn.Linear(2, 2), torch.nn.Linear(2, 2)).to(torch.bfloat16)
+    model[0].requires_grad_(False)                       # frozen base weights stay as they are
+    assert tq.adapter_to_fp32(model, bf16=True) == 0     # native bf16: nothing to do
+    assert tq.adapter_to_fp32(model, bf16=False) == 2    # weight and bias of the trainable layer
+    assert {p.dtype for p in model[1].parameters()} == {torch.float32}
+    assert {p.dtype for p in model[0].parameters()} == {torch.bfloat16}
+
+
+def test_text_hash_ignores_line_endings(tmp_path):
+    (tmp_path / "lf.jsonl").write_bytes(b'{"a": 1}\n{"b": 2}\n')
+    (tmp_path / "crlf.jsonl").write_bytes(b'{"a": 1}\r\n{"b": 2}\r\n')
+    assert tq.text_sha256(tmp_path / "lf.jsonl") == tq.text_sha256(tmp_path / "crlf.jsonl")
+
+
 def test_dry_run_prints_split_without_gpu(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["train_qlora", "--dry-run", "--tasks", "folk_generation"])
     tq.main()

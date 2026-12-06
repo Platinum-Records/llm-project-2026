@@ -129,6 +129,12 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def text_sha256(path):
+    """Hash of a text file with LF line endings, the same on a Windows (CRLF) and a Linux checkout."""
+    text = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(text).hexdigest()
+
+
 def shown(path):
     """Repository-relative path when possible, for reports that are committed."""
     path = Path(path).resolve()
@@ -176,6 +182,26 @@ def trainer_args(config, output_dir, bf16, has_val):
     }
 
 
+def adapter_to_fp32(model, bf16):
+    """Keep the trainable LoRA weights in float32 when training with fp16 mixed precision.
+
+    For quantized models, SFTTrainer casts the trainable adapter weights to bf16 (trl 1.x,
+    sft_trainer.py). The fp16 gradient scaler used on a T4 cannot unscale bf16 gradients
+    ("_amp_foreach_non_finite_check_and_unscale_cuda not implemented for 'BFloat16'"), so
+    without native bf16 the adapter goes back to float32, the usual QLoRA setting.
+    Returns the number of parameter tensors cast.
+    """
+    if bf16:
+        return 0
+    import torch
+    cast = 0
+    for param in model.parameters():
+        if param.requires_grad and param.dtype != torch.float32:
+            param.data = param.data.float()
+            cast += 1
+    return cast
+
+
 def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
     """Load the 4-bit base, attach LoRA, train, evaluate before / after, save the adapter."""
     import torch
@@ -215,6 +241,7 @@ def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
     args = SFTConfig(**trainer_args(config, adapter_dir / "trainer", bf16, val_data is not None))
     trainer = SFTTrainer(model=model, args=args, train_dataset=train_data, eval_dataset=val_data,
                          processing_class=tokenizer)
+    upcast = adapter_to_fp32(trainer.model, bf16)
 
     # Before training the LoRA update is zero, so this is the 4-bit base model.
     base_eval = trainer.evaluate() if val_data is not None else {}
@@ -228,7 +255,8 @@ def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
     tokenizer.save_pretrained(adapter_dir)
     return {
         "base_model": {"id": model_id, "revision": revision},
-        "precision": "bf16" if bf16 else "fp16",
+        "precision": "bf16" if bf16 else "fp16 mixed precision, adapter weights in fp32",
+        "adapter_tensors_upcast_to_fp32": upcast,
         "trainable_parameters": trainable, "total_parameters": total,
         "train_minutes": minutes,
         "train_loss": round(result.training_loss, 4),
@@ -271,13 +299,13 @@ def main():
     report = {
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "experiment": "Week 10 QLoRA run 1 (system C)",
-        "data": {"path": shown(args.data), "sha256": sha256(args.data),
+        "data": {"path": shown(args.data), "sha256_lf": text_sha256(args.data),
                  "tasks": list(args.tasks), "train": count(train_rows), "val": count(val_rows),
                  "train_ids": [r["id"] for r in train_rows], "val_ids": [r["id"] for r in val_rows]},
         "prompt_format": "INSTRUCTION + blank line + Data Lead prompt + task suffix (see TASK_SUFFIX); "
                          "loss on the assistant answer only",
         "config": config,
-        "golden_sha256": sha256(GOLDEN),
+        "golden_sha256_lf": text_sha256(GOLDEN),
         "dry_run": args.dry_run,
     }
     print(json.dumps({k: report[k] for k in ("data", "config")}, ensure_ascii=False, indent=2))
