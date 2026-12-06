@@ -22,10 +22,14 @@ class FakeReranker:
 @pytest.fixture
 def corpus(tmp_path, monkeypatch):
     chunks = [
-        {"id": "folk-1", "text": "Frunză verde, mare dor", "mode": "folk"},
-        {"id": "folk-2", "text": "Mi-e dor și dor de mândra mea", "mode": "folk"},
-        {"id": "folk-3", "text": "Plugul ară câmpul", "mode": "folk"},
-        {"id": "rap-1", "text": "Mi-e dor de cartier", "mode": "rap"},
+        {"id": "folk-1", "text": "Frunză verde, mare dor", "mode": "folk",
+         "rhyme_scheme": "AABB", "rhyme_scheme_needs_review": False},
+        {"id": "folk-2", "text": "Mi-e dor și dor de mândra mea", "mode": "folk",
+         "rhyme_scheme": "ABAB", "rhyme_scheme_needs_review": False},
+        {"id": "folk-3", "text": "Plugul ară câmpul", "mode": "folk",
+         "rhyme_scheme": "AABB", "rhyme_scheme_needs_review": True},
+        {"id": "rap-1", "text": "Mi-e dor de cartier", "mode": "rap",
+         "rhyme_scheme": "AABB", "rhyme_scheme_needs_review": False},
     ]
     path = tmp_path / "chunks.jsonl"
     path.write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in chunks), encoding="utf-8")
@@ -56,6 +60,25 @@ def test_hybrid_without_reranker_uses_fusion_order(corpus):
 def test_hybrid_requires_ingest(corpus):
     with pytest.raises(RuntimeError, match="Ingest"):
         hybrid.HybridRetriever(corpus, reranker=FakeReranker()).retrieve("dor")
+
+
+def test_hybrid_rhyme_filter_intersects_mode_and_review_status(corpus):
+    retriever = hybrid.HybridRetriever(corpus, reranker=FakeReranker())
+    retriever.ingest()
+    query = "Găsește un exemplu de dor cu rimă (aabb)."
+    assert [hit["id"] for hit in retriever.retrieve(query, mode="folk")] == ["folk-1"]
+    assert [hit["id"] for hit in retriever.retrieve(query, mode="rap")] == ["rap-1"]
+    assert retriever.retrieve("Caut o rimă ABBA.", mode="folk") == []
+
+
+@pytest.mark.parametrize(("query", "expected"), [
+    ("Find an ABAB rhyme scheme.", "ABAB"),
+    ("Caut o schemă aaaa.", "AAAA"),
+    ("Ce înseamnă AABB?", None),
+    ("Caut rimă AABB sau ABAB.", None),
+])
+def test_requested_rhyme_scheme(query, expected):
+    assert hybrid.requested_rhyme_scheme(query) == expected
 
 
 def test_retrieve_context_selects_hybrid_by_environment(corpus, monkeypatch):
