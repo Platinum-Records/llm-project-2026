@@ -67,7 +67,7 @@ The tuned model is also available to the agent for Week 11: `python -m src.agent
 | `eval/week10/system_c/` | Outputs and automatic scores of system C on the 56 dev items, `no_rag` and `rag` | yes |
 | `eval/week10/system_b_rescored/` | System B's Week 8 outputs (unchanged), rescored with the current Golden labels so that B and C are scored the same way | yes |
 | `eval/week10/e4_b_vs_c.md` | B (rescored) and C in one table | yes |
-| `models/qwen3-4b-qlora-w10/` | LoRA adapter and tokenizer | no (Drive) |
+| `models/qwen3-4b-qlora-w10/` | LoRA adapter and tokenizer | no: run 1 is in the Fine-Tuning Lead's Google Drive, `MyDrive/platinum-records/qwen3-4b-qlora-w10/` (adapter 132 MB, SHA-256 in the run report); shared with the team on request |
 
 ## Results
 
