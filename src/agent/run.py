@@ -18,7 +18,7 @@ from pathlib import Path
 from mcp import Client, StdioServerParameters
 
 from src.agent.agent import MAX_REVISIONS, run_agent
-from src.finetune.compare_models import API_MODELS, MODELS, make_generator
+from src.finetune.compare_models import ADAPTERS, API_MODELS, MODELS, make_generator
 
 ROOT = Path(__file__).resolve().parents[2]
 LABELS = {"route": "Mode router", "tools": "MCP tools", "retrieve": "retrieve_context", "draft": "Draft",
@@ -96,8 +96,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("prompts", nargs="+", help="One or more requests, in Romanian.")
     parser.add_argument("--mode", choices=["folk", "rap"], help="Skip the mode router.")
-    parser.add_argument("--model", choices=sorted(MODELS) + sorted(API_MODELS), default="qwen3-4b",
-                        help="qwen3-4b (default, the project's SLM), gemma3-4b, or gemini (commercial baseline).")
+    parser.add_argument("--model", choices=sorted(MODELS) + sorted(ADAPTERS) + sorted(API_MODELS),
+                        default="qwen3-4b",
+                        help="qwen3-4b (default, the project's SLM), qwen3-4b-qlora (Week 10 fine-tuned, "
+                             "adapter in models/qwen3-4b-qlora-w10), gemma3-4b, or gemini (commercial baseline).")
     parser.add_argument("--gemini-model", default=API_MODELS["gemini"])
     parser.add_argument("--min-interval", type=float, default=5.0, help="Seconds between Gemini calls.")
     parser.add_argument("--retrieval", choices=["hybrid", "dense"], default="hybrid",

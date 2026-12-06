@@ -19,6 +19,14 @@ gets exactly the same input as the untuned models:
 
     python -m src.finetune.compare_models --models gemini \
         --contexts eval/week8/model_comparison/contexts.json --output eval/week9/system_a
+
+System C (fine-tuned SLM, Week 10) is the base Qwen3-4B with the QLoRA adapter from
+src/finetune/train_qlora.py, on the same contexts (experiment E4: C against B):
+
+    python -m src.finetune.compare_models --models qwen3-4b-qlora \
+        --contexts eval/week8/model_comparison/contexts.json --output eval/week10/system_c
+    python -m src.finetune.compare_models --table eval/week8/model_comparison eval/week10/system_c \
+        --models qwen3-4b qwen3-4b-qlora
 """
 import argparse
 import datetime as dt
@@ -40,6 +48,8 @@ MODELS = {
     "gemma3-4b": "google/gemma-3-4b-it",
 }
 API_MODELS = {"gemini": "gemini-3.8-flash"}  # system A; override with --gemini-model
+# System C: base model name and default adapter folder (written by train_qlora.py); --adapter overrides.
+ADAPTERS = {"qwen3-4b-qlora": ("qwen3-4b", ROOT / "models/qwen3-4b-qlora-w10")}
 CONDITIONS = ("no_rag", "rag")
 TASKS = ("generation", "dialect_qa")
 CONTEXT_K = 3
@@ -215,10 +225,23 @@ def make_retriever():
     return retriever
 
 
-class HFGenerator:
-    """Greedy decoding with a Hugging Face chat model in BF16 on the GPU."""
+def adapter_path(adapter):
+    """Folder of a saved LoRA adapter, checked before any model is downloaded."""
+    adapter = Path(adapter)
+    if not (adapter / "adapter_config.json").exists():
+        raise FileNotFoundError(f"No LoRA adapter in {adapter}: run src/finetune/train_qlora.py first "
+                                f"or pass --adapter.")
+    return adapter
 
-    def __init__(self, model_id):
+
+class HFGenerator:
+    """Greedy decoding with a Hugging Face chat model in BF16 on the GPU.
+
+    With an adapter (system C), the LoRA weights trained on the 4-bit base are merged
+    into the same BF16 base that system B uses, so B and C differ only by the adapter.
+    """
+
+    def __init__(self, model_id, adapter=None):
         import torch
         from huggingface_hub import model_info
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -232,6 +255,12 @@ class HFGenerator:
         except ValueError:  # Gemma 3 4B is registered as an image-text-to-text model
             from transformers import AutoModelForImageTextToText
             self.model = AutoModelForImageTextToText.from_pretrained(model_id, **options)
+        if adapter is not None:
+            from peft import PeftModel
+            adapter = adapter_path(adapter)
+            self.model = PeftModel.from_pretrained(self.model, str(adapter)).merge_and_unload()
+            weights = hashlib.sha256((adapter / "adapter_model.safetensors").read_bytes()).hexdigest()
+            self.revision = f"{self.revision}+adapter:{weights[:12]}"
         self.model.eval()
 
     def __call__(self, messages, max_new_tokens, sample=False):
@@ -399,16 +428,42 @@ def markdown_table(summary):
     return "\n".join(lines)
 
 
-def make_generator(name, dry_run=False, gemini_model=None, min_interval=6.0):
+def make_generator(name, dry_run=False, gemini_model=None, min_interval=6.0, adapter=None):
     if dry_run:
         return DryRunGenerator()
     if name == "gemini":
         return GeminiGenerator(gemini_model or API_MODELS["gemini"], min_interval)
+    if name in ADAPTERS:
+        base, default = ADAPTERS[name]
+        return HFGenerator(MODELS[base], adapter or default)
     return HFGenerator(MODELS[name])
 
 
+def model_settings(name, gemini_model=None, adapter=None):
+    """Model ID (and adapter folder for system C) recorded in summary.json."""
+    if name == "gemini":
+        return {"id": gemini_model or API_MODELS["gemini"]}
+    if name in ADAPTERS:
+        base, default = ADAPTERS[name]
+        path = Path(adapter or default).resolve()
+        shown = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+        return {"id": MODELS[base], "adapter": shown}
+    return {"id": MODELS[name]}
+
+
+def merged_table(directories, models=None):
+    """One markdown table from several result folders, e.g. system B (Week 8) and C (Week 10)."""
+    results = {}
+    for directory in directories:
+        report = json.loads((Path(directory) / "summary.json").read_text(encoding="utf-8"))
+        for key, groups in report["results"].items():
+            if models is None or key.split("__")[0] in models:
+                results[key] = groups
+    return markdown_table(results)
+
+
 def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
-        gemini_model=None, min_interval=6.0):
+        gemini_model=None, min_interval=6.0, adapter=None):
     output.mkdir(parents=True, exist_ok=True)
     items = load_items(limit=limit)
     if contexts_path:
@@ -426,9 +481,9 @@ def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
                                           encoding="utf-8")
     summary, settings = {}, {"models": {}}
     for name in models:
-        generator = make_generator(name, dry_run, gemini_model, min_interval)
-        model_id = (gemini_model or API_MODELS["gemini"]) if name == "gemini" else MODELS[name]
-        settings["models"][name] = {"id": model_id, "revision": generator.revision}
+        generator = make_generator(name, dry_run, gemini_model, min_interval, adapter)
+        settings["models"][name] = {**model_settings(name, gemini_model, adapter),
+                                    "revision": generator.revision}
         for condition in CONDITIONS:
             rows = []
             for item in items:
@@ -453,7 +508,7 @@ def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
             print(f"{name} / {condition}: {len(rows)} items done", flush=True)
         generator.close()
 
-    settings.update(_environment(dry_run or not any(name in MODELS for name in models)))
+    settings.update(_environment(dry_run or not any(name in MODELS or name in ADAPTERS for name in models)))
     if contexts_path:
         settings["contexts_from"] = str(contexts_path)
     settings.update({
@@ -512,8 +567,12 @@ def _environment(dry_run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--models", nargs="+", choices=sorted(MODELS) + sorted(API_MODELS),
+    parser.add_argument("--models", nargs="+", choices=sorted(MODELS) + sorted(ADAPTERS) + sorted(API_MODELS),
                         default=list(MODELS))
+    parser.add_argument("--adapter", type=Path,
+                        help="LoRA adapter folder for qwen3-4b-qlora (default: models/qwen3-4b-qlora-w10).")
+    parser.add_argument("--table", type=Path, nargs="+", metavar="DIR",
+                        help="Only print one table from these result folders, for the models in --models.")
     parser.add_argument("--limit", type=int, help="Run only the first N items per task.")
     parser.add_argument("--dry-run", action="store_true", help="No models; checks the pipeline.")
     parser.add_argument("--output", type=Path, default=OUTPUT)
@@ -527,8 +586,11 @@ def main():
     if args.rescore:
         print(markdown_table(rescore(args.rescore)))
         return
+    if args.table:
+        print(merged_table(args.table, args.models))
+        return
     run(args.models, args.limit, args.dry_run, args.output, args.contexts,
-        args.gemini_model, args.min_interval)
+        args.gemini_model, args.min_interval, args.adapter)
 
 
 if __name__ == "__main__":
