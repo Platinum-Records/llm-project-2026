@@ -1,7 +1,7 @@
 # Week 10 — Fine-Tuning Lead: First QLoRA Run (System C)
 
 **Task (timeline, Week 10):** configure QLoRA with 4-bit quantisation and rank r = 16; run the first fine-tuning experiment on the prepared instruction pairs. **Deliverable:** first QLoRA training run and model checkpoint.
-**Status:** Code, notebook and tests ready. **Training run and E4 outputs pending** (Colab T4); the results sections below are filled in from `eval/week10/` after the run.
+**Status:** First run complete on 2026-12-06 (Colab, Tesla T4): adapter trained, E4 outputs on the dev split scored. Results in `eval/week10/`. Blind human rating of the dialect answers (E4) pending.
 **Prepared by:** Fine-Tuning Lead (Răzvan).
 
 ## Setup
@@ -65,48 +65,68 @@ The tuned model is also available to the agent for Week 11: `python -m src.agent
 | `eval/week10/qlora/train_report.json` | Data hash and split IDs, config, base and tuned validation loss / perplexity, loss per step, time, peak GPU memory, library versions, adapter SHA-256 | yes |
 | `eval/week10/qlora/loss.png` | Training and validation loss curve | yes |
 | `eval/week10/system_c/` | Outputs and automatic scores of system C on the 56 dev items, `no_rag` and `rag` | yes |
-| `eval/week10/e4_b_vs_c.md` | B (Week 8 outputs, rescored 2026-12-02) and C in one table | yes |
+| `eval/week10/system_b_rescored/` | System B's Week 8 outputs (unchanged), rescored with the current Golden labels so that B and C are scored the same way | yes |
+| `eval/week10/e4_b_vs_c.md` | B (rescored) and C in one table | yes |
 | `models/qwen3-4b-qlora-w10/` | LoRA adapter and tokenizer | no (Drive) |
 
 ## Results
 
-*To be filled in after the Colab run, from `eval/week10/qlora/train_report.json` and `eval/week10/e4_b_vs_c.md`.*
+Run on 2026-12-06 on Google Colab (Tesla T4), commit `0d05407`. All 53 pairs were used (47 train, 6 validation), **including the 9 dialect pairs whose editorial sign-off was still pending** (see Open points).
 
 ### Training
 
 | | Value |
 |---|---|
-| GPU, precision | – |
-| Steps, training time | – |
-| Final training loss | – |
-| Validation loss / perplexity: base → tuned | – |
-| Peak GPU memory | – |
+| GPU, precision | Tesla T4; fp16 mixed precision, adapter weights in fp32 |
+| Steps, training time | 18 steps (3 epochs), 1.2 minutes |
+| Trainable parameters | 33,030,144 (LoRA, r = 16) |
+| Final training loss | 2.45 (mean over the run; 3.52 at step 1, 1.9–2.1 in epoch 3) |
+| Validation loss / perplexity: base → tuned | 3.30 / 27.1 → **2.40 / 11.0** (epoch 1: 2.49, epoch 2: 2.42) |
+| Peak GPU memory | 4.2 GiB |
+| Versions | torch 2.14.1, transformers 5.26.0, trl 1.19.0, peft 0.22.0, bitsandbytes 0.50.2 |
+| Adapter SHA-256 | `8aa1edc755bc…` (full hash in the run report) |
+
+The validation loss falls in every epoch and flattens in epoch 3, so the run did not overfit the 6 validation answers. Loss curve: `eval/week10/qlora/loss.png`.
+
+**First attempt failed and was fixed:** for quantized models, `SFTTrainer` (trl 1.x) casts the trainable LoRA weights to bf16, and fp16 training on a T4 cannot unscale bf16 gradients. `train_qlora.adapter_to_fp32` returns the adapter to fp32 when the GPU has no native bf16 (504 tensors in this run).
 
 ### E4: system B (untuned) vs system C (QLoRA), dev split
 
-Same 56 dev items, prompts and top-3 contexts as Week 8; greedy decoding, BF16.
+Same 56 dev items (21 folk, 21 rap, 14 dialect), prompts and top-3 contexts as Week 8 (`contexts.json` identical); greedy decoding, BF16. Full table: `eval/week10/e4_b_vs_c.md`.
 
-| System | Condition | Folk syllable acc. | Rap syllable acc. | Rhyme match (folk / rap) | Structural pass (folk / rap) | Dialect correct* |
-|---|---|---:|---:|---:|---:|---:|
-| B: Qwen3-4B | no_rag | 6% | 60% | 5% / 5% | 0% / 0% | 2 / 14 |
-| B: Qwen3-4B | rag | 17% | 64% | 5% / 0% | 0% / 0% | 3 / 14 |
-| C: Qwen3-4B + QLoRA | no_rag | – | – | – | – | – |
-| C: Qwen3-4B + QLoRA | rag | – | – | – | – | – |
+| System | Condition | Folk syllable acc. | Rap syllable acc. | Rhyme match (folk / rap) | Exact rhyme (folk / rap) | Regional OK (folk / rap) | Structural pass (folk / rap) | Dialect token-F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| B: Qwen3-4B | no_rag | 6% | 60% | 5% / 5% | 5% / 5% | 0% / 5% | 0% / 0% | 9% |
+| B: Qwen3-4B | rag | 17% | 64% | 5% / 0% | 0% / 0% | 5% / 24% | 0% / 0% | 9% |
+| C: Qwen3-4B + QLoRA | no_rag | **46%** | 42% | 33% / 19% † | 14% / 0% † | 0% / 0% | 0% / 0% | 11% |
+| C: Qwen3-4B + QLoRA | rag | **55%** | 52% | 29% / 38% † | 14% / 14% † | 0% / 14% | 0% / 5% | 14% |
 
-*Dialect correctness: blind rating of the B and C answers by the Evaluation and Data Leads (E4); the B values above are the preliminary AI-assisted reading from Week 8.
+† Inflated by repeated lines, see finding 2. Grounding hit (dialect, rag) is 43% for both systems: they get the same context.
+
+**B was rescored.** The Week 8 summary reports a grounding hit of 67% for B, scored with the Golden labels of 2026-12-02. The retrieval labels changed on 2026-12-03 (`2a9b228`). Rescored with the current labels (`eval/week10/system_b_rescored/`, outputs unchanged), B's grounding hit is 43%, the same as C's; all other B scores are unchanged.
+
+### Findings
+
+1. **The adapter learned the meter of the folk targets.** The line count was already right for B and stays so (C: 81 of 84 generation items, B: 82). Folk lines are now close to the target meter: median 8 syllables per line against 11 for B, and folk syllable accuracy rises from 6–17% to 46–55%. Rap lines got shorter (mean 12.6 syllables against 14.4), so more of them fall under the 12-syllable minimum: rap syllable accuracy drops from 60–64% to 42–52%.
+2. **C often repeats a line, and this inflates the rhyme scores.** 11–15 of the 21 verses per group contain the same line twice or more (B: 0–2), for example the same line four times for g-031. A repeated line "rhymes" with itself, so the scorer counts it as a match. Without these verses, C has 0–1 matching rhyme per group, as B does: **there is no real rhyme gain yet.** The training targets do not explain it (1 of 44 has a repeated line); it is the usual degeneration of a short fine-tune on few examples under greedy decoding.
+3. **No gain in regional words.** Regional OK stays at 0% for folk and falls from 24% to 14% for rap with context.
+4. **Dialect knowledge is not fixed.** Token-F1 rises slightly (9% → 11–14%), but a first reading of the answers shows invented meanings (e.g. *bade* explained as "băgați", *curechi* as a corn object). This is expected: the 9 dialect training pairs use other headwords than the Golden items, by design, to avoid leakage. The blind human rating (E4) gives the actual correctness.
+5. **Conclusion for run 1:** the training pipeline works and the deliverable (first QLoRA run and checkpoint) is met. C is clearly better than B on folk meter, but worse on rap line length, and its rhyme gain is an artefact and it is not ready to replace B in the agent. Run 2 should address the repetition before the three-system comparison (E5).
 
 ## Open points
 
 | Point | Owner | Action |
 |---|---|---|
-| The 9 dialect pairs have technical and source checks but no team editorial sign-off yet | Data + team | Sign off before the run, or train with `--tasks folk_generation rap_generation` |
-| 47 training pairs, folk-heavy (31 folk, 8 rap): little signal for rap and dialect | Data + Fine-tuning | Read E4 per task; more rap and dialect pairs for run 2 if C does not improve there |
-| The training prompts do not state the evaluation constraints | Fine-tuning | Run 2 (Week 11): constraint-aware prompts measured by the MCP tools |
-| E4 dialect correctness needs a blind human rating | Evaluation | Rate B and C answers together |
+| Run 1 used the 9 dialect pairs before their editorial sign-off | Data + team | Sign off the pairs, or retrain without them (`--tasks folk_generation rap_generation`, about 3 minutes on a T4) |
+| C repeats lines in over half of its verses | Fine-tuning | Run 2 (Week 11): fewer steps or a lower learning rate, more varied targets; compare with a repetition penalty applied to **all** systems, so that decoding stays identical for A, B and C |
+| A repeated line counts as a rhyme in the automatic score | Evaluation + MCP | Proposal: identical line endings from identical lines do not count as rhyme; report distinct lines per verse. Team decision, since it changes the scores of all systems |
+| Rap lines got shorter; regional words did not improve | Data + Fine-tuning | More rap and regional-word targets (8 rap pairs in run 1); constraint-aware prompts for run 2 |
+| E4 dialect correctness needs a blind human rating | Evaluation | Rate the B and C answers together (`eval/week10/system_b_rescored/`, `eval/week10/system_c/`, dialect_qa rows) |
 
 ## Limitations
 
-- A first run with fixed, commonly used settings; no hyperparameter search.
+- A first run with fixed, commonly used settings; no hyperparameter search, one seed.
+- 21 items per mode and 14 dialect items: one item moves a rate by 5–7 points.
 - The 6 validation pairs give a noisy loss; the Golden dev split is the main comparison.
 - The rap targets are AI-generated drafts reviewed by the team, so gains on rap show the target style, not authentic regional rap.
 - Tests (`tests/test_train_qlora.py`) cover the data preparation, the split, the leakage guard, the TRL settings and system C in the comparison pipeline without a GPU. The training path (SFTTrainer with these settings, answer-only loss mask, evaluation before / after, adapter saving and merging) was also run on a CPU with a tiny random Qwen3 model and the real tokenizer and data (transformers 5.26, trl 1.19, peft 0.22). The 4-bit quantization, the paged 8-bit optimizer and fp16 need CUDA and are exercised only by the Colab run.
