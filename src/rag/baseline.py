@@ -24,7 +24,7 @@ class BaselineRetriever:
         self.data = Path(data_path).read_bytes()
         digest = hashlib.sha256(self.data).hexdigest()
         self.collection = f"week8_bge_m3_{digest[:16]}"
-        self.client = QdrantClient(url=url)
+        self.client = QdrantClient(location=url) if url == ":memory:" else QdrantClient(url=url)
         self.model = None
 
     def _encode(self, texts):
@@ -85,12 +85,13 @@ class BaselineRetriever:
 
         return self._search(self._encode(query).tolist(), mode=mode, limit=limit)
 
-    def _search(self, vector, *, mode, limit):
-        query_filter = None
+    def _search(self, vector, *, mode, limit, conditions=()):
         if mode is not None:
-            query_filter = models.Filter(
-                must=[models.FieldCondition(key="mode", match=models.MatchValue(value=mode))]
-            )
+            conditions = (("mode", mode), *conditions)
+        query_filter = models.Filter(must=[
+            models.FieldCondition(key=key, match=models.MatchValue(value=value))
+            for key, value in conditions
+        ]) if conditions else None
         hits = self.client.query_points(
             self.collection,
             query=vector,

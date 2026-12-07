@@ -18,6 +18,17 @@ POOL = 20      # candidates taken from each ranker before fusion / re-ranking
 RRF_K = 60     # reciprocal rank fusion constant
 FOLD = str.maketrans("ăâîșțşţ", "aaistst")
 
+RHYME_WORD = re.compile(r"\b(?:rim[aăe]|rhyme|scheme|schem[aă])\b", re.IGNORECASE)
+RHYME_SCHEME = re.compile(r"\b(?:AABB|ABAB|ABBA|AAAA)\b", re.IGNORECASE)
+
+
+def requested_rhyme_scheme(query):
+    """Recognize one explicit quatrain scheme in a rhyme-related request."""
+    schemes = {match.upper() for match in RHYME_SCHEME.findall(query)}
+    if len(schemes) == 1 and RHYME_WORD.search(query):
+        return schemes.pop()
+    return None
+
 
 def tokens(text):
     """Lowercase, fold Romanian diacritics, keep words of 3+ letters cut to 5 letters
@@ -95,14 +106,24 @@ class HybridRetriever(BaselineRetriever):
         if not self.client.collection_exists(self.collection):
             raise RuntimeError("Ingest this corpus before running retrieval.")
         vector = self._encode(query)
+        return self.rank(query, vector, mode=mode)[:limit]
+
+    def rank(self, query, vector, *, mode=None, dialect_only=False, rhyme_filter=True):
+        """Rank candidates from a precomputed embedding, with shared metadata filters."""
         vector = vector.tolist() if hasattr(vector, "tolist") else list(vector)
-        dense = [hit["id"] for hit in self._search(vector, mode=mode, limit=POOL)]
-        allowed = None if mode is None else {cid for cid, c in self.chunks.items() if c["mode"] == mode}
+        conditions = (("dialect_evidence", True),) if dialect_only else ()
+        scheme = requested_rhyme_scheme(query) if rhyme_filter and not dialect_only else None
+        if scheme:
+            conditions += (("rhyme_scheme", scheme), ("rhyme_scheme_needs_review", False))
+        lexical_conditions = conditions if mode is None else (("mode", mode), *conditions)
+        allowed = {cid for cid, chunk in self.chunks.items()
+                   if all(chunk.get(key) == value for key, value in lexical_conditions)}
+        dense = [hit["id"] for hit in self._search(vector, mode=mode, limit=POOL, conditions=conditions)]
         ranking = rrf(dense, self.bm25.rank(query, allowed))[:POOL]
         if self.rerank and ranking:
             if self.reranker is None:
                 self.reranker = load_reranker()
             scores = self.reranker.predict([(query, self.chunks[cid]["text"]) for cid in ranking])
             ordered = sorted(zip(scores, ranking), key=lambda x: -x[0])
-            return [{**self.chunks[cid], "score": float(score)} for score, cid in ordered[:limit]]
-        return [{**self.chunks[cid], "score": None} for cid in ranking[:limit]]
+            return [{**self.chunks[cid], "score": float(score)} for score, cid in ordered]
+        return [{**self.chunks[cid], "score": None} for cid in ranking]
