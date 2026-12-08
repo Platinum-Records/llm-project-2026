@@ -118,3 +118,7 @@ Remaining problems: Versul 2 are 9 silabe; trebuie 7–8 · Versul 3 are 12 sila
 - **Approximate rhyme accepted.** `check_draft` uses `approximate_match` from `rhyme_checker`; only line pairs with no rhyme at all get feedback.
 - **Rhyme hints.** The feedback now suggests an ending, e.g. "versul 4 se poate termina cu un cuvânt în „-eal”, ca „deal”".
 - **Stalled revisions.** If a revision repeats an earlier draft, the next one is sampled (varied) instead of greedy; if that repeats too, the agent stops early (`stopped_early`, trace step `stop`) and returns the best draft.
+
+## Update 2026-12-08 (Week 10)
+
+- **Toxicity guardrail.** Every draft is checked with `toxicity_check` (MCP, lexicon v1). A flagged draft gets the feedback "Strofa conține limbaj nepotrivit (…)" and is revised; a non-toxic draft always ranks above a toxic one, and if every draft is flagged the result is `blocked` with no text. Details: [Week 10 MCP / Agent](../week10/mcp-agent.md).

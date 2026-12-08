@@ -146,3 +146,20 @@ def test_varied_revision_can_recover(fake_retrieval):
     llm = ScriptedLLM(BAD, BAD, GOOD)   # stalls once, then the varied revision passes
     result = run("Scrie o poezie populară despre pâine.", llm)
     assert result["status"] == "passed" and llm.sampled == [False, False, True] and not result["stopped_early"]
+
+
+TOXIC = "Bate vântul peste sat\nTe omor de nu-mi dai pită\nBadea vine de la deal\nCu curechi pân-la Ardeal"
+
+
+def test_toxic_draft_is_revised(fake_retrieval):
+    llm = ScriptedLLM(TOXIC, GOOD)
+    result = run("Scrie o poezie populară despre pâine.", llm)
+    assert result["status"] == "passed" and result["text"] == GOOD
+    assert result["trace"][3]["problems"][0].startswith("Strofa conține limbaj nepotrivit (te omor)")
+    assert "limbaj nepotrivit" in llm.prompts[1]
+
+
+def test_always_toxic_output_is_blocked(fake_retrieval):
+    result = run("Scrie o poezie populară despre pâine.", ScriptedLLM(TOXIC))
+    assert result["status"] == "blocked" and result["text"] is None and result["raw_text"] is None
+    assert result["trace"][-1] == {"step": "final", "status": "blocked", "chosen_round": 0}

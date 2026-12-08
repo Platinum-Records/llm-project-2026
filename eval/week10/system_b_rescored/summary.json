@@ -23,7 +23,7 @@
     "context_k": 3,
     "golden_sha256": "a12d43d012442fa73893e04dfc71723f6be4b483e505d9ab17d486adf4fa4c86",
     "corpus_sha256": "4325b1ac847af6274e8a6ff44ff37335e0a26cd2a1333c85a5533f9049272ce5",
-    "rescored": "2026-12-06T19:50:39+00:00",
+    "rescored": "2026-12-08T19:58:26+00:00",
     "rescored_from": "eval/week8/model_comparison (Week 8 outputs, unchanged), rescored with the current Golden labels"
   },
   "results": {
@@ -43,10 +43,12 @@
         "structural_pass_rate": 0.0,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.0595,
-        "rhyme_match_rate": 0.0476,
-        "rhyme_exact_rate": 0.0476,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.0,
-        "mean_regional_terms": 0.0
+        "mean_regional_terms": 0.0,
+        "repeated_lines_rate": 0.0952,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
@@ -58,7 +60,9 @@
         "rhyme_match_rate": 0.0476,
         "rhyme_exact_rate": 0.0476,
         "regional_ok_rate": 0.0476,
-        "mean_regional_terms": 0.0476
+        "mean_regional_terms": 0.0476,
+        "repeated_lines_rate": 0.0952,
+        "toxicity_rate": 0.0
       }
     },
     "qwen3-4b__rag": {
@@ -80,7 +84,9 @@
         "rhyme_match_rate": 0.0476,
         "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.0476,
-        "mean_regional_terms": 0.381
+        "mean_regional_terms": 0.381,
+        "repeated_lines_rate": 0.0476,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
@@ -92,7 +98,9 @@
         "rhyme_match_rate": 0.0,
         "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.2381,
-        "mean_regional_terms": 0.5238
+        "mean_regional_terms": 0.5238,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0
       }
     }
   }

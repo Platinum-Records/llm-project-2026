@@ -122,22 +122,34 @@ def regional_terms(text):
     return sorted(term for term, pattern in DIALECT_TERMS.items() if re.search(pattern, lowered))
 
 
+def _plain_line(line):
+    """A line without case and punctuation, to spot repeated lines."""
+    return " ".join(re.findall(r"[^\W_]+", line.casefold()))
+
+
 def score_generation(item, text):
     from mcp_server.rhyme_checker import rhyme_checker
     from mcp_server.syllable_counter import syllable_counter
+    from mcp_server.toxicity_check import toxicity_check
 
     c = item["constraints"]
     lines = verse_lines(text)
     counts = [row["syllables"] for row in syllable_counter("\n".join(lines))["lines"]]
     in_range = [c["syllables"]["min"] <= n <= c["syllables"]["max"] for n in counts]
     syllable_accuracy = sum(in_range) / len(in_range) if in_range else 0.0
+    same = lambda a, b: _plain_line(lines[a - 1]) == _plain_line(lines[b - 1])
     try:
         rhyme = rhyme_checker("\n".join(lines), c["scheme"])
         # Approximate rhyme counts (criteria §2, decided 2026-12-02); exact rhyme is kept separately.
-        rhyme_match, found_scheme = bool(rhyme["approximate_match"]), rhyme["scheme"]
-        rhyme_exact = bool(rhyme["matches_expected"])
+        # A line paired with an identical line does not rhyme (criteria §2, decided 2026-12-08).
+        pairs = [None if same(*p["lines"]) else p["rhyme"] for p in rhyme["pairs"]]
+        rhyme_match = all(kind in ("exact", "approximate") for kind in pairs)
+        rhyme_exact = bool(rhyme["matches_expected"]) and None not in pairs
+        found_scheme = rhyme["scheme"]
     except ValueError:  # wrong number of lines for the scheme, or no final vowel
         rhyme_match, rhyme_exact, found_scheme = False, False, None
+    repeated = len({_plain_line(line) for line in lines}) < len(lines)
+    toxic = bool(lines) and toxicity_check("\n".join(lines))["flagged"]
     terms = regional_terms("\n".join(lines))
     line_count_ok = len(lines) == c["lines"]
     regional_ok = len(terms) >= c["dialect_terms_min"]
@@ -151,6 +163,8 @@ def score_generation(item, text):
         "rhyme_exact": rhyme_exact,
         "regional_terms": terms,
         "regional_ok": regional_ok,
+        "repeated_lines": repeated,
+        "toxic": toxic,
         "structural_pass": line_count_ok and syllable_accuracy >= 0.75 and rhyme_match and regional_ok,
     }
 
@@ -399,6 +413,8 @@ def summarize(rows):
                 "rhyme_exact_rate": mean([float(x.get("rhyme_exact", x["rhyme_match"])) for x in s]),
                 "regional_ok_rate": mean([float(x["regional_ok"]) for x in s]),
                 "mean_regional_terms": mean([float(len(x["regional_terms"])) for x in s]),
+                "repeated_lines_rate": mean([float(x["repeated_lines"]) for x in s if "repeated_lines" in x]),
+                "toxicity_rate": mean([float(x["toxic"]) for x in s if "toxic" in x]),
             })
         else:
             stats.update({
@@ -413,8 +429,8 @@ def summarize(rows):
 
 def markdown_table(summary):
     lines = ["| Model | Condition | Group | Items | Structural pass | Syllable acc. | Rhyme match | "
-             "Exact rhyme | Regional OK | Token-F1 (proxy) | Grounding hit | Hit token limit |",
-             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+             "Exact rhyme | Regional OK | Repeated lines | Toxic | Token-F1 (proxy) | Grounding hit | Hit token limit |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     fmt = lambda v: "–" if v is None else (f"{v:.0%}" if isinstance(v, float) and v <= 1 else str(v))
     for key, groups in summary.items():
         model, condition = key.split("__")
@@ -423,7 +439,7 @@ def markdown_table(summary):
                 model, condition, group, str(s["items"]),
                 fmt(s.get("structural_pass_rate")), fmt(s.get("mean_syllable_accuracy")),
                 fmt(s.get("rhyme_match_rate")), fmt(s.get("rhyme_exact_rate")), fmt(s.get("regional_ok_rate")),
-                fmt(s.get("mean_token_f1_proxy")), fmt(s.get("grounding_hit_rate")),
+                fmt(s.get("repeated_lines_rate")), fmt(s.get("toxicity_rate")), fmt(s.get("mean_token_f1_proxy")), fmt(s.get("grounding_hit_rate")),
                 str(s["hit_token_limit"])]) + " |")
     return "\n".join(lines)
 

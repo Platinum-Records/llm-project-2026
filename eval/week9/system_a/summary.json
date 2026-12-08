@@ -22,7 +22,7 @@
     "context_k": 3,
     "golden_sha256": "68af73d7672315f2b03c180902007b4551ef49f986d38ecbbb80328fee66fd8d",
     "corpus_sha256": "7ac2f7c7d76e688415172e0817e2e2fa5724e5ab93064c5e40aea56d14a21de9",
-    "rescored": "2026-12-02T15:40:24+00:00"
+    "rescored": "2026-12-08T19:58:26+00:00"
   },
   "results": {
     "gemini__no_rag": {
@@ -44,7 +44,9 @@
         "rhyme_match_rate": 0.4762,
         "rhyme_exact_rate": 0.2381,
         "regional_ok_rate": 0.0952,
-        "mean_regional_terms": 0.6667
+        "mean_regional_terms": 0.6667,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
@@ -56,7 +58,9 @@
         "rhyme_match_rate": 0.5714,
         "rhyme_exact_rate": 0.381,
         "regional_ok_rate": 0.381,
-        "mean_regional_terms": 0.381
+        "mean_regional_terms": 0.381,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0
       }
     },
     "gemini__rag": {
@@ -65,7 +69,7 @@
         "hit_token_limit": 0,
         "mean_generation_seconds": 4.9786,
         "mean_token_f1_proxy": 0.1847,
-        "grounding_hit_rate": 0.6667,
+        "grounding_hit_rate": 0.4286,
         "mean_answer_words": 34.2143
       },
       "generation/folk": {
@@ -78,7 +82,9 @@
         "rhyme_match_rate": 0.619,
         "rhyme_exact_rate": 0.2857,
         "regional_ok_rate": 0.1429,
-        "mean_regional_terms": 0.8571
+        "mean_regional_terms": 0.8571,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
@@ -90,7 +96,9 @@
         "rhyme_match_rate": 0.8571,
         "rhyme_exact_rate": 0.5714,
         "regional_ok_rate": 0.1905,
-        "mean_regional_terms": 0.2857
+        "mean_regional_terms": 0.2857,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0
       }
     }
   }

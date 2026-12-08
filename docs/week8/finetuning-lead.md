@@ -49,7 +49,7 @@ Run on 2026-11-26 on a Tesla T4 (torch 2.14.1, transformers 5.22.1). Model revis
 
 | Model | Condition | Mode | Structural pass | Line count OK | Syllable acc. | Rhyme match | Exact rhyme | Regional OK | Mean regional terms |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 5% | 5% | 0% | 0.00 |
+| Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 0% | 0% | 0% | 0.00 |
 | Qwen3-4B | rag | folk | 0% | 90% | 17% | 5% | 0% | 5% | 0.38 |
 | Gemma 3 4B | no_rag | folk | 0% | 90% | 13% | 14% | 0% | 0% | 0.05 |
 | Gemma 3 4B | rag | folk | 0% | 95% | 22% | 19% | 5% | 0% | 0.10 |
@@ -59,6 +59,8 @@ Run on 2026-11-26 on a Tesla T4 (torch 2.14.1, transformers 5.22.1). Model revis
 | Gemma 3 4B | rag | rap | 0% | 100% | 76% | 10% | 0% | 14% | 0.14 |
 
 *Rescored on 2026-12-02 from the saved outputs: approximate rhyme now counts as rhyme (team decision, criteria §2); **Exact rhyme** gives the previous rhyme numbers.*
+
+*Rescored on 2026-12-08: a line paired with an identical line no longer counts as rhyme (criteria §2). Only Qwen3-4B no_rag folk changes (rhyme and exact rhyme 5% → 0%).*
 
 ### Dialect questions (14 items per row)
 

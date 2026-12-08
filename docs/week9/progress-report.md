@@ -53,11 +53,13 @@ All results use the **dev split** of `data/eval/golden_v1.jsonl` (100 items: 70 
 | A: Gemini 3.5 Flash-Lite, with context | 88% | 85% | 62% / 86% | 29% / 57% | 5% / 19% | 14 / 14 |
 | A: Gemini 3.5 Flash-Lite, no context | 77% | 77% | 48% / 57% | 24% / 38% | 0% / 24% | 14 / 14 |
 | B: Qwen3-4B, with context | 17% | 64% | 5% / 0% | 0% / 0% | 0% / 0% | 3 / 14 |
-| B: Qwen3-4B, no context | 6% | 60% | 5% / 5% | 5% / 5% | 0% / 0% | 2 / 14 |
+| B: Qwen3-4B, no context | 6% | 60% | 0% / 5% | 0% / 5% | 0% / 0% | 2 / 14 |
 | B: Gemma 3 4B, with context | 22% | 76% | 19% / 10% | 5% / 0% | 0% / 0% | 4 / 14 |
 | B: Gemma 3 4B, no context | 13% | 63% | 14% / 19% | 0% / 5% | 0% / 0% | 4.5 / 14 |
 
 *Rescored on 2026-12-02 from the saved outputs: approximate rhyme now counts as rhyme (team decision, criteria §2); **Exact rhyme** gives the previous rhyme numbers.*
+
+*Rescored on 2026-12-08: a line paired with an identical line no longer counts as rhyme (criteria §2). Only B (Qwen3-4B) without context, folk changes (rhyme and exact rhyme 5% → 0%).*
 
 21 folk and 21 rap generation items, 14 dialect items, identical prompts and retrieved context for all systems. *AI-assisted preliminary reading, not a human evaluation; blind native-speaker ratings follow with E4 (Week 10).
 
