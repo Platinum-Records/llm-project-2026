@@ -96,12 +96,12 @@ Same 56 dev items (21 folk, 21 rap, 14 dialect), prompts and top-3 contexts as W
 
 | System | Condition | Folk syllable acc. | Rap syllable acc. | Rhyme match (folk / rap) | Exact rhyme (folk / rap) | Regional OK (folk / rap) | Structural pass (folk / rap) | Dialect token-F1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| B: Qwen3-4B | no_rag | 6% | 60% | 5% / 5% | 5% / 5% | 0% / 5% | 0% / 0% | 9% |
+| B: Qwen3-4B | no_rag | 6% | 60% | 0% / 5% | 0% / 5% | 0% / 5% | 0% / 0% | 9% |
 | B: Qwen3-4B | rag | 17% | 64% | 5% / 0% | 0% / 0% | 5% / 24% | 0% / 0% | 9% |
-| C: Qwen3-4B + QLoRA | no_rag | **46%** | 42% | 33% / 19% † | 14% / 0% † | 0% / 0% | 0% / 0% | 11% |
-| C: Qwen3-4B + QLoRA | rag | **55%** | 52% | 29% / 38% † | 14% / 14% † | 0% / 14% | 0% / 5% | 14% |
+| C: Qwen3-4B + QLoRA | no_rag | **46%** | 42% | 0% / 0% | 0% / 0% | 0% / 0% | 0% / 0% | 11% |
+| C: Qwen3-4B + QLoRA | rag | **55%** | 52% | 0% / 10% | 0% / 5% | 0% / 14% | 0% / 0% | 14% |
 
-† Inflated by repeated lines, see finding 2. Grounding hit (dialect, rag) is 43% for both systems: they get the same context.
+*Rescored on 2026-12-08 with the evaluation rule decided after finding 2: a line paired with an identical line does not count as rhyme (criteria §2). Before the rescoring, C showed 29–38% rhyme match, all from repeated lines; see the [Week 10 evaluation report](evaluation.md).* Grounding hit (dialect, rag) is 43% for both systems: they get the same context.
 
 **B was rescored.** The Week 8 summary reports a grounding hit of 67% for B, scored with the Golden labels of 2026-12-02. The retrieval labels changed on 2026-12-03 (`2a9b228`). Rescored with the current labels (`eval/week10/system_b_rescored/`, outputs unchanged), B's grounding hit is 43%, the same as C's; all other B scores are unchanged.
 
@@ -117,9 +117,9 @@ Same 56 dev items (21 folk, 21 rap, 14 dialect), prompts and top-3 contexts as W
 
 | Point | Owner | Action |
 |---|---|---|
-| Run 1 used the 9 dialect pairs before their editorial sign-off | Data + team | Sign off the pairs, or retrain without them (`--tasks folk_generation rap_generation`, about 3 minutes on a T4) |
+| Run 1 used the 9 dialect pairs before their editorial sign-off. *Resolved 2026-12-08: the pairs were approved by Luiza Mocan; no retraining needed, the training file is unchanged.* | Data + team | — |
 | C repeats lines in over half of its verses | Fine-tuning | Run 2 (Week 11): fewer steps or a lower learning rate, more varied targets; compare with a repetition penalty applied to **all** systems, so that decoding stays identical for A, B and C |
-| A repeated line counts as a rhyme in the automatic score | Evaluation + MCP | Proposal: identical line endings from identical lines do not count as rhyme; report distinct lines per verse. Team decision, since it changes the scores of all systems |
+| A repeated line counts as a rhyme in the automatic score. *Resolved 2026-12-08: decided by the Evaluation Lead; identical lines no longer count as rhyme and repeated lines are reported for all systems ([evaluation report](evaluation.md)).* | Evaluation + MCP | — |
 | Rap lines got shorter; regional words did not improve | Data + Fine-tuning | More rap and regional-word targets (8 rap pairs in run 1); constraint-aware prompts for run 2 |
 | E4 dialect correctness needs a blind human rating | Evaluation | Rate the B and C answers together (`eval/week10/system_b_rescored/`, `eval/week10/system_c/`, dialect_qa rows) |
 

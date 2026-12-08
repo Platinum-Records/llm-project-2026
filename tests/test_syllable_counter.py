@@ -60,7 +60,7 @@ def test_tool_can_be_discovered_and_called_over_stdio() -> None:
         )
         async with Client(params) as client:
             tools = {tool.name: tool for tool in (await client.list_tools()).tools}
-            assert set(tools) == {"syllable_counter", "rhyme_checker", "retrieve_context"}
+            assert set(tools) == {"syllable_counter", "rhyme_checker", "retrieve_context", "toxicity_check", "ingest_dataset"}
             tool = tools["syllable_counter"]
             assert tool.input_schema["properties"]["text"]["type"] == "string"
             result = await client.call_tool(tool.name, {"text": "Pomi\nUn râu"})

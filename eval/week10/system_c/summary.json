@@ -24,7 +24,8 @@
     },
     "context_k": 3,
     "golden_sha256": "e5310fdd2670822585c8bd0e3aac0ce3abad3dba32d365ad2c2e388939a4cc3d",
-    "corpus_sha256": "4f8781c282730bc4f4eb684d002667522d6c8007652161d2879b3853cc1eb15d"
+    "corpus_sha256": "4f8781c282730bc4f4eb684d002667522d6c8007652161d2879b3853cc1eb15d",
+    "rescored": "2026-12-08T19:58:26+00:00"
   },
   "results": {
     "qwen3-4b-qlora__no_rag": {
@@ -43,10 +44,12 @@
         "structural_pass_rate": 0.0,
         "line_count_ok_rate": 0.9048,
         "mean_syllable_accuracy": 0.4573,
-        "rhyme_match_rate": 0.3333,
-        "rhyme_exact_rate": 0.1429,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.0,
-        "mean_regional_terms": 0.1429
+        "mean_regional_terms": 0.1429,
+        "repeated_lines_rate": 0.7143,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
@@ -55,10 +58,12 @@
         "structural_pass_rate": 0.0,
         "line_count_ok_rate": 0.9524,
         "mean_syllable_accuracy": 0.4167,
-        "rhyme_match_rate": 0.1905,
+        "rhyme_match_rate": 0.0,
         "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.0,
-        "mean_regional_terms": 0.0
+        "mean_regional_terms": 0.0,
+        "repeated_lines_rate": 0.6667,
+        "toxicity_rate": 0.0
       }
     },
     "qwen3-4b-qlora__rag": {
@@ -77,22 +82,26 @@
         "structural_pass_rate": 0.0,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.5476,
-        "rhyme_match_rate": 0.2857,
-        "rhyme_exact_rate": 0.1429,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
         "regional_ok_rate": 0.0,
-        "mean_regional_terms": 0.4762
+        "mean_regional_terms": 0.4762,
+        "repeated_lines_rate": 0.619,
+        "toxicity_rate": 0.0
       },
       "generation/rap": {
         "items": 21,
         "hit_token_limit": 0,
         "mean_generation_seconds": 6.6467,
-        "structural_pass_rate": 0.0476,
+        "structural_pass_rate": 0.0,
         "line_count_ok_rate": 1.0,
         "mean_syllable_accuracy": 0.5238,
-        "rhyme_match_rate": 0.381,
-        "rhyme_exact_rate": 0.1429,
+        "rhyme_match_rate": 0.0952,
+        "rhyme_exact_rate": 0.0476,
         "regional_ok_rate": 0.1429,
-        "mean_regional_terms": 0.1429
+        "mean_regional_terms": 0.1429,
+        "repeated_lines_rate": 0.5238,
+        "toxicity_rate": 0.0
       }
     }
   }

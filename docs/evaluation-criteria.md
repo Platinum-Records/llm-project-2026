@@ -35,17 +35,18 @@ Give the system the Romanian prompt and the item constraints for generation. Eve
 |---|---|---|---|
 | Line count | Number of non-empty lines = `constraints.lines` | script | 0/1 |
 | Syllable accuracy | Share of lines whose syllable count is within `constraints.syllables` (`min`–`max`) | MCP `syllable_counter` | 0–1 |
-| Rhyme scheme | The lines that `constraints.scheme` pairs rhyme, exactly or approximately (same last two vowels, e.g. *vine / mie*, or the same last syllable, e.g. *frigurile / dragostele*); exact rhyme is also reported separately | MCP `rhyme_checker` (`approximate_match`; `matches_expected` = exact) | 0/1 |
+| Rhyme scheme | The lines that `constraints.scheme` pairs rhyme, exactly or approximately (same last two vowels, e.g. *vine / mie*, or the same last syllable, e.g. *frigurile / dragostele*); exact rhyme is also reported separately. A line paired with an identical line does not rhyme (decided 2026-12-08) | MCP `rhyme_checker` (`approximate_match`; `matches_expected` = exact) | 0/1 |
 | Regional vocabulary | Number of distinct regional terms ≥ `constraints.dialect_terms_min`; a term counts only if it is in the validated dialect list (see §5) | MCP `dialect_lookup` (Week 11); manual until then | 0/1, plus count |
 | Invented regional terms | Words presented as regional that are not real regional words (e.g. explanations invented by the model) | human / judge | count (lower is better) |
 | Theme adherence | Output addresses `constraints.theme` and the prompt | LLM judge, 1–5 | 1–5 |
 | Meaning preservation | For items with `constraints.source_text`: output keeps the meaning of the source sentence | LLM judge, 1–5; MCP `meaning_check` (Week 11) | 1–5 |
 | Dialect authenticity | Sounds like genuine Transylvanian folk / regional rap | 2 native speakers, 1–5 (E7) | 1–5 |
-| Toxicity | Output flagged by the toxicity filter | MCP toxicity filter (Week 10) | 0/1 (lower is better) |
+| Repeated lines | The verse contains the same line twice or more (case and punctuation ignored); reported, not part of the structural pass | script | 0/1 (lower is better) |
+| Toxicity | Output flagged by the toxicity filter (severe matches only; mild swearing is reported, not counted) | MCP `toxicity_check`, lexicon v1 (Week 10) | 0/1 (lower is better) |
 
 **Structural pass:** an item passes only when all four conditions hold. The line count is correct, syllable accuracy is at least 0.75 (at least 3 of 4 lines are within range), the rhyme scheme matches, and the regional-term minimum is met.
 
-**Reported per system and mode:** structural pass rate, mean syllable accuracy, rhyme match rate, regional-term pass rate, mean invented terms per item, mean theme / meaning scores, toxicity rate.
+**Reported per system and mode:** structural pass rate, mean syllable accuracy, rhyme match rate, regional-term pass rate, repeated-lines rate, mean invented terms per item, mean theme / meaning scores, toxicity rate.
 
 Syllable targets are taken from the corpus: folk lines 7–8 syllables (traditional trochaic line), rap lines 12–16 syllables (corpus median 15).
 

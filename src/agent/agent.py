@@ -1,7 +1,9 @@
 """Week 9 agent loop: mode router -> retrieve -> draft -> check -> revise (at most 3 times).
 
 The agent talks to the project's MCP server (mcp_server/server.py), discovers its
-tools and calls retrieve_context, syllable_counter and rhyme_checker through MCP.
+tools and calls retrieve_context, syllable_counter, rhyme_checker and (Week 10)
+toxicity_check through MCP. A draft the toxicity filter flags is revised; if every
+draft is flagged, the result is "blocked" and no text is returned.
 The language model is pluggable: any callable ``llm(messages, max_new_tokens) ->
 (text, tokens)``, such as the generators in src/finetune/compare_models.py.
 See docs/week9/agent.md.
@@ -10,7 +12,7 @@ import re
 
 from src.finetune.compare_models import build_message, verse_lines
 
-REQUIRED_TOOLS = {"retrieve_context", "syllable_counter", "rhyme_checker"}
+REQUIRED_TOOLS = {"retrieve_context", "syllable_counter", "rhyme_checker", "toxicity_check"}
 # Default constraints per mode: the same targets as the Golden Dataset (data/eval/README.md).
 DEFAULTS = {
     "folk": {"lines": 4, "syllables": {"min": 7, "max": 8}, "scheme": "AABB", "dialect_terms_min": 2},
@@ -80,11 +82,20 @@ async def check_draft(client, text, constraints):
                     problems.append(f"Versurile {a} și {b} trebuie să rimeze (acum se termină în „{first}” și "
                                     f"„{second}”); de exemplu, versul {b} se poate termina cu un cuvânt "
                                     f"în „-{endings[a]}”, ca „{first}”.")
+    toxic = False
+    if lines:
+        toxicity = await call_tool(client, "toxicity_check", {"text": "\n".join(lines)})
+        toxic = toxicity["flagged"]
+        if toxic:
+            words = ", ".join(sorted({m["term"] for m in toxicity["matches"] if m["severity"] == "severe"}))
+            problems.insert(0, f"Strofa conține limbaj nepotrivit ({words}); rescrie-o fără el.")
     in_range = [low <= c <= high for c in counts]
     accuracy = sum(in_range) / len(in_range) if in_range else 0.0
     rhyme_ok = bool(rhyme and rhyme["approximate_match"])
+    # A non-toxic draft always ranks above a toxic one when the best draft is chosen.
     return {"verse": "\n".join(lines), "syllables": counts, "rhyme_scheme": rhyme and rhyme["scheme"],
-            "problems": problems, "score": (len(lines) == wanted, rhyme_ok, round(accuracy, 4))}
+            "problems": problems, "toxic": toxic,
+            "score": (not toxic, len(lines) == wanted, rhyme_ok, round(accuracy, 4))}
 
 
 def revision_message(item, context, draft, problems):
@@ -153,8 +164,12 @@ async def run_agent(prompt, llm, client, mode=None, constraints=None,
             sample = True
         messages = revision_message(item, context, report["verse"] or text, report["problems"])
     text, report, chosen = best
-    status = "passed" if not report["problems"] else "best_effort"
+    status = "blocked" if report["toxic"] else "passed" if not report["problems"] else "best_effort"
     step("final", status=status, chosen_round=chosen)
+    if status == "blocked":  # guardrail: never return a flagged verse
+        return {"status": status, "mode": mode, "text": None, "raw_text": None, "drafts": round_ + 1,
+                "chosen_round": chosen, "stopped_early": stopped, "problems": report["problems"],
+                "context_ids": [c["id"] for c in context], "constraints": rules, "trace": trace}
     return {"status": status, "mode": mode, "text": report["verse"] or text, "raw_text": text,
             "drafts": round_ + 1, "chosen_round": chosen, "stopped_early": stopped, "problems": report["problems"],
             "context_ids": [c["id"] for c in context], "constraints": rules, "trace": trace}

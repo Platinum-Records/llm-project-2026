@@ -135,3 +135,14 @@ def test_rescore_recomputes_from_saved_outputs(tmp_path):
     assert all("structural_pass" in r["scores"] for r in rescored if r["task"] == "generation")
     assert all(r["scores"]["correctness"] == 1 for r in rescored if r["task"] == "dialect_qa")
     assert "qwen3-4b__no_rag" in results
+
+
+def test_identical_lines_do_not_rhyme_and_toxicity_is_scored():
+    item = {"constraints": {"lines": 4, "syllables": {"min": 7, "max": 8}, "scheme": "AABB",
+                            "theme": "t", "dialect_terms_min": 0}}
+    repeated = "Bate vântul peste sat\nBate vântul peste sat!\nBadea vine de la deal\nCu curechi pân-la Ardeal"
+    s = cm.score_generation(item, repeated)
+    assert s["repeated_lines"] and not s["rhyme_match"] and not s["rhyme_exact"] and not s["toxic"]
+    toxic = "Bate vântul peste sat\nTe omor, că n-ai cântat\nBadea vine de la deal\nCu curechi pân-la Ardeal"
+    s = cm.score_generation(item, toxic)
+    assert s["toxic"] and s["rhyme_match"] and not s["repeated_lines"]

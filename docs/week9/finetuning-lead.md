@@ -27,7 +27,7 @@ Results: A in `eval/week9/system_a/`, B in `eval/week8/model_comparison/`.
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | A: Gemini 3.5 Flash-Lite | no_rag | folk | 0% | 90% | 77% | 48% | 24% | 10% |
 | A: Gemini 3.5 Flash-Lite | rag | folk | 5% | 100% | 88% | 62% | 29% | 14% |
-| B: Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 5% | 5% | 0% |
+| B: Qwen3-4B | no_rag | folk | 0% | 100% | 6% | 0% | 0% | 0% |
 | B: Qwen3-4B | rag | folk | 0% | 90% | 17% | 5% | 0% | 5% |
 | B: Gemma 3 4B | no_rag | folk | 0% | 90% | 13% | 14% | 0% | 0% |
 | B: Gemma 3 4B | rag | folk | 0% | 95% | 22% | 19% | 5% | 0% |
@@ -39,6 +39,8 @@ Results: A in `eval/week9/system_a/`, B in `eval/week8/model_comparison/`.
 | B: Gemma 3 4B | rag | rap | 0% | 100% | 76% | 10% | 0% | 14% |
 
 *Rescored on 2026-12-02 from the saved outputs: approximate rhyme now counts as rhyme (team decision, criteria §2); **Exact rhyme** gives the previous rhyme numbers.*
+
+*Rescored on 2026-12-08: a line paired with an identical line no longer counts as rhyme (criteria §2). Only B (Qwen3-4B) no_rag folk changes (rhyme and exact rhyme 5% → 0%).*
 
 ### Dialect questions (14 items per row)
 
