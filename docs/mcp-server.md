@@ -1,6 +1,6 @@
 # MCP server
 
-The stdio MCP server exposes five tools: the read-only `syllable_counter` (Week 7), `rhyme_checker` and `retrieve_context` (Week 8) and `toxicity_check` (Week 10), and `ingest_dataset` (Week 10), the only tool that writes. `dialect_lookup` and `meaning_check` follow in Week 11.
+The stdio MCP server exposes all six planned tools: `syllable_counter`, `rhyme_checker`, `retrieve_context`, `dialect_lookup`, `meaning_check`, and `ingest_dataset`, plus the Week 10 `toxicity_check` guardrail (seven endpoints total). Only `ingest_dataset` writes. The generation agent discovers the full toolset but never ingests data automatically.
 
 ## Install, test and run
 
@@ -14,6 +14,58 @@ python -m pytest -q
 Configure an MCP client to launch `python -m mcp_server.server` from the repository root using stdio.
 
 Tests cover all tools, stdio discovery/calls/errors and the retrieval adapter against the real baseline with in-memory Qdrant and deterministic test vectors. They do not measure live BGE-M3 semantic retrieval quality.
+
+## `dialect_lookup` (Week 11)
+
+Input: `{"term": "pită"}`. Returns `term`, `found`, and `entries`, preserving the
+reviewed definition and its ID, source, source note, authorship, license, region,
+and approval/use metadata. Normalization ignores case, diacritics and punctuation;
+headword alternatives such as `noa` and infinitives such as `hodini` are supported.
+Matching is exact after normalization; unknown terms return `found=false`.
+
+Evidence comes from `data/raw/dialect_glossary.jsonl`, independent of Qdrant and
+generated poetry. Only `mode=glossary`, `dialect_evidence=true`,
+`transcription_status=approved` entries with attribution are eligible. The glossary
+is approved for **retrieval only** despite `final_approved=false`; the tool does
+not promote it to training data. `DIALECT_GLOSSARY_PATH` is a server-side override
+for a locally reviewed glossary, not a tool argument. Missing or malformed files
+produce a tool error. The file is read per call so reviewed updates are visible.
+
+## `meaning_check` (Week 11)
+
+Input: `request`, generated `text`, and optional `required_terms` (a list of topic
+concepts). Example: `{"request":"Scrie despre pâine.","text":"Pită caldă pe masă"}`.
+Returns `method=lexical_anchors_v1`, `status` (`passed` or `needs_review`), lexical
+`coverage`, `anchors`, `matched`, `missing`, and `warnings`.
+
+The tool extracts request words after `despre` when present, removes common
+instruction/stop words, applies a small suffix heuristic, and compares them to
+the draft. Reviewed glossary definitions provide synonyms for matched regional
+headwords (e.g. `pită` can cover `pâine`). All anchors must be present for a pass;
+no clear anchors or a possible change in negation requires review. This is a
+deterministic topic-drift baseline, **not semantic entailment, an LLM judge, or
+the final meaning-preservation evaluation**. Rewordings, inflections, irony,
+English requests and multiple senses can produce false results. Missing evidence
+is an error, never a false pass. Human/judge evaluation remains necessary.
+
+## Week 11 agent grounding
+
+Each raw model response is checked, including notes that the verse extractor
+would otherwise discard. Recognized definition constructions (`înseamnă`,
+`se traduce prin`, `are sensul de`, `se referă la`, `means`, and quoted terms
+followed by `este`/`e`/`reprezintă`) are looked up through MCP. A claim passes only
+if its normalized definition is a contiguous excerpt of an approved definition;
+evidence IDs are recorded in the draft/revision trace. Unsupported paraphrases,
+invented words, wrong meanings and lookup failures cause revision. If no suitable
+draft is obtained, output is blocked rather than returning an ungrounded claim.
+
+Ordinary creative use of a regional word is reported as supported/unverified,
+without asserting that its usage is semantically correct. The detector covers
+these explicit constructions, not every possible factual assertion or regional
+attribution. Source metadata does not prove a term is exclusively Transylvanian.
+The CLI JSON trace records meaning and grounding feedback per draft. A lexical
+meaning warning alone can result in `best_effort`; toxicity or unsupported
+detected definitions block the final output. Debug traces retain drafts for audit.
 
 ## `syllable_counter`
 

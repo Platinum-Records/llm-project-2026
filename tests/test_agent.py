@@ -104,13 +104,13 @@ def test_cli_dry_run_over_stdio(tmp_path):
     out = tmp_path / "trace.json"
     proc = subprocess.run([sys.executable, "-m", "src.agent.run", "Scrie o poezie populară despre pâine.",
                            "--dry-run", "--retrieval", "dense", "--json", str(out),
-                           "--server-log", str(tmp_path / "server.log")],
+                           "--server-log", str(tmp_path / "logs/server.log")],
                           cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True,
                           encoding="utf-8", timeout=120)
     assert proc.returncode == 0, proc.stderr[-2000:]
     assert "[Mode router] folk (detected)" in proc.stdout and "[MCP tools]" in proc.stdout
     assert "INFO" not in proc.stdout and "INFO" not in proc.stderr  # server logs go to the file
-    assert (tmp_path / "server.log").exists()
+    assert (tmp_path / "logs/server.log").exists()
     result = json.loads(out.read_text(encoding="utf-8"))[0]
     assert result["mode"] == "folk" and result["status"] in ("passed", "best_effort")
 
@@ -120,7 +120,7 @@ APPROX = ("Bate vântul peste sat\nPită caldă s-a-ntâmplat\n"
 
 
 def test_approximate_rhyme_passes(fake_retrieval):
-    result = run("Scrie o poezie populară despre dor.", ScriptedLLM(APPROX))
+    result = run("Scrie o poezie populară despre pâine.", ScriptedLLM(APPROX))
     assert result["status"] == "passed" and result["drafts"] == 1
 
 
