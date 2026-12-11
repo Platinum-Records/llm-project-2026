@@ -64,6 +64,7 @@ def show(kind, data):
 
 
 async def main_async(args):
+    args.server_log.parent.mkdir(parents=True, exist_ok=True)
     llm = make_generator(args.model, dry_run=args.dry_run, gemini_model=args.gemini_model,
                          min_interval=args.min_interval)
     command = server_command(args.server_log.resolve())
@@ -92,7 +93,7 @@ async def main_async(args):
 
 
 def main():
-    sys.stdout.reconfigure(line_buffering=True)  # show every step at once, also in notebooks
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)  # Romanian output, including Windows pipes
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("prompts", nargs="+", help="One or more requests, in Romanian.")
     parser.add_argument("--mode", choices=["folk", "rap"], help="Skip the mode router.")
