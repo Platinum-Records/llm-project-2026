@@ -1,0 +1,420 @@
+{
+  "split": "dev",
+  "chunk_count": 109,
+  "rerank": false,
+  "dense_model": "BAAI/bge-m3",
+  "dense_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "sha256": {
+    "chunks.jsonl": "4929e418654558ad362aad15fe989ab4473ba5614b91f9d0b4eae3310cff68dd",
+    "golden_v1.jsonl": "94768fd341ab6b1b19ec0b5c865f94c32f7271062d258cc56a64af0ff1cd6ccd"
+  },
+  "results": {
+    "dense": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6486,
+        "mrr_at_10": 0.6872,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2143
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.744,
+        "mrr_at_10": 0.6905,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5532,
+        "mrr_at_10": 0.6839,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2286
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.3536,
+        "mrr_at_10": 0.6927,
+        "hit_rate_at_5": 0.75,
+        "precision_at_5": 0.225
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.8194,
+        "mrr_at_10": 0.6722,
+        "hit_rate_at_5": 1.0,
+        "precision_at_5": 0.2333
+      }
+    },
+    "bm25": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.5287,
+        "mrr_at_10": 0.5357,
+        "hit_rate_at_5": 0.7143,
+        "precision_at_5": 0.2
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8095,
+        "mrr_at_10": 0.6071,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2143
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.2478,
+        "mrr_at_10": 0.4643,
+        "hit_rate_at_5": 0.5714,
+        "precision_at_5": 0.1857
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.319,
+        "mrr_at_10": 0.5625,
+        "hit_rate_at_5": 0.75,
+        "precision_at_5": 0.25
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.1528,
+        "mrr_at_10": 0.3333,
+        "hit_rate_at_5": 0.3333,
+        "precision_at_5": 0.1
+      }
+    },
+    "hybrid-10-1": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6673,
+        "mrr_at_10": 0.7212,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2214
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8155,
+        "mrr_at_10": 0.7452,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2143
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5192,
+        "mrr_at_10": 0.6971,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2286
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.419,
+        "mrr_at_10": 0.8021,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.25
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.5571,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-10-10": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6673,
+        "mrr_at_10": 0.7122,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2214
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8155,
+        "mrr_at_10": 0.7393,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2143
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5192,
+        "mrr_at_10": 0.6852,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2286
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.419,
+        "mrr_at_10": 0.8021,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.25
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.5294,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-10-60": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6673,
+        "mrr_at_10": 0.7122,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2214
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8155,
+        "mrr_at_10": 0.7393,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2143
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5192,
+        "mrr_at_10": 0.6852,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2286
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.419,
+        "mrr_at_10": 0.8021,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.25
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.5294,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-20-1": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.7033,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7095,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.6971,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.8021,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.5571,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-20-10": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.6997,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7452,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.6543,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.7958,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.4655,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-20-60": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.6997,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7452,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.6543,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.7958,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.4655,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-40-1": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.7063,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7095,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.7031,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.8125,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.5571,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-40-10": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.7015,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7452,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.6578,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.8021,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.4655,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    },
+    "hybrid-40-60": {
+      "all": {
+        "query_count": 28,
+        "recall_at_5": 0.6804,
+        "mrr_at_10": 0.7045,
+        "hit_rate_at_5": 0.8929,
+        "precision_at_5": 0.2357
+      },
+      "dialect_qa": {
+        "query_count": 14,
+        "recall_at_5": 0.8274,
+        "mrr_at_10": 0.7452,
+        "hit_rate_at_5": 0.9286,
+        "precision_at_5": 0.2286
+      },
+      "retrieval": {
+        "query_count": 14,
+        "recall_at_5": 0.5335,
+        "mrr_at_10": 0.6638,
+        "hit_rate_at_5": 0.8571,
+        "precision_at_5": 0.2429
+      },
+      "retrieval/folk": {
+        "query_count": 8,
+        "recall_at_5": 0.444,
+        "mrr_at_10": 0.8125,
+        "hit_rate_at_5": 0.875,
+        "precision_at_5": 0.275
+      },
+      "retrieval/rap": {
+        "query_count": 6,
+        "recall_at_5": 0.6528,
+        "mrr_at_10": 0.4655,
+        "hit_rate_at_5": 0.8333,
+        "precision_at_5": 0.2
+      }
+    }
+  }
+}

@@ -90,6 +90,9 @@ def load_reranker():
 class HybridRetriever(BaselineRetriever):
     """Drop-in replacement for BaselineRetriever.retrieve with the E3 best setup."""
 
+    pool = POOL
+    rrf_k = RRF_K
+
     def __init__(self, data_path=DEFAULT_DATA, url="http://localhost:6333", rerank=True, reranker=None):
         super().__init__(data_path, url)
         chunks = [json.loads(line) for line in self.data.decode("utf-8").splitlines() if line.strip()]
@@ -108,8 +111,8 @@ class HybridRetriever(BaselineRetriever):
         vector = self._encode(query)
         return self.rank(query, vector, mode=mode)[:limit]
 
-    def rank(self, query, vector, *, mode=None, dialect_only=False, rhyme_filter=True):
-        """Rank candidates from a precomputed embedding, with shared metadata filters."""
+    def candidates(self, query, vector, *, mode=None, dialect_only=False, rhyme_filter=True, pool=POOL):
+        """Return dense and lexical rankings with identical metadata filters."""
         vector = vector.tolist() if hasattr(vector, "tolist") else list(vector)
         conditions = (("dialect_evidence", True),) if dialect_only else ()
         scheme = requested_rhyme_scheme(query) if rhyme_filter and not dialect_only else None
@@ -118,8 +121,13 @@ class HybridRetriever(BaselineRetriever):
         lexical_conditions = conditions if mode is None else (("mode", mode), *conditions)
         allowed = {cid for cid, chunk in self.chunks.items()
                    if all(chunk.get(key) == value for key, value in lexical_conditions)}
-        dense = [hit["id"] for hit in self._search(vector, mode=mode, limit=POOL, conditions=conditions)]
-        ranking = rrf(dense, self.bm25.rank(query, allowed))[:POOL]
+        dense = [hit["id"] for hit in self._search(vector, mode=mode, limit=pool, conditions=conditions)]
+        return dense, self.bm25.rank(query, allowed, limit=pool)
+
+    def rank(self, query, vector, *, mode=None, dialect_only=False, rhyme_filter=True):
+        dense, lexical = self.candidates(query, vector, mode=mode, dialect_only=dialect_only,
+                                         rhyme_filter=rhyme_filter, pool=self.pool)
+        ranking = rrf(dense, lexical, k=self.rrf_k)[:self.pool]
         if self.rerank and ranking:
             if self.reranker is None:
                 self.reranker = load_reranker()
@@ -127,3 +135,13 @@ class HybridRetriever(BaselineRetriever):
             ordered = sorted(zip(scores, ranking), key=lambda x: -x[0])
             return [{**self.chunks[cid], "score": float(score)} for score, cid in ordered]
         return [{**self.chunks[cid], "score": None} for cid in ranking]
+
+
+class Week11Retriever(HybridRetriever):
+    """Best pre-reranking dev Recall@5, breaking ties by MRR@10."""
+
+    pool = 40
+    rrf_k = 1
+
+    def __init__(self, data_path=DEFAULT_DATA, url="http://localhost:6333"):
+        super().__init__(data_path, url, rerank=False)

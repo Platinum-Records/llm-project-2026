@@ -20,7 +20,11 @@ def _get_retriever():
         data_path=os.environ.get("RAG_DATA_PATH", DEFAULT_DATA),
         url=os.environ.get("QDRANT_URL", "http://localhost:6333"),
     )
-    if os.environ.get("RAG_METHOD", "dense") == "hybrid":
+    method = os.environ.get("RAG_METHOD", "dense")
+    if method == "week11":
+        from src.rag.hybrid import Week11Retriever
+        return Week11Retriever(**options)
+    if method == "hybrid":
         from src.rag.hybrid import HybridRetriever
         return HybridRetriever(**options)
     return BaselineRetriever(**options)
@@ -29,7 +33,7 @@ def _get_retriever():
 def retrieve_context(
     query: str, mode: Literal["folk", "rap"] | None = None, limit: int = 5,
 ) -> ContextResult:
-    """Retrieve ranked corpus chunks with provenance and cosine scores.
+    """Retrieve ranked corpus chunks with provenance and method-dependent scores.
 
     Requires an already ingested Week 8 BGE-M3 collection in Qdrant. Does not
     ingest or write data. Omit mode for unfiltered retrieval; limit is 1-20.
