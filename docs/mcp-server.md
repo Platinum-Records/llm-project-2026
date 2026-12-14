@@ -81,6 +81,8 @@ A final clitic without a vowel is joined to its word (`auzindu-l` → `auzindul`
 
 ## `retrieve_context`
 
+Set `RAG_METHOD=week11` before startup for the [Week 11 selection](week11/rag.md) with 40 candidates per ranker, RRF k = 1 and no cross-encoder. This mode returns ranked chunks with a null score.
+
 Accepts `query`, optional `mode` (`folk`, `rap`, or omitted), and `limit` (1–20, default 5). It calls the Week 8 `BaselineRetriever` and returns `{"chunks": [...]}` with ranked payloads, provenance and scores. An empty list means no matches; backend failures are MCP tool errors. One retriever is created lazily and reused for the server process.
 
 Follow the [Week 8 RAG setup](week8/rag.md) to install the embedding dependencies, start Qdrant and ingest the corpus before retrieving. The tool never ingests. Set `RAG_METHOD=hybrid` to use dense + BM25 + re-ranking and the [Week 10 rhyme filter](week10/rag.md). For example, a query asking for “rimă AABB” in rap mode returns only rap chunks with a reviewed AABB label. The default is the dense Week 8 baseline. Optional environment variables `QDRANT_URL` and `RAG_DATA_PATH` select the server and corpus snapshot; ingest that same snapshot using the baseline CLI's `--url` and `--data` options. Restart the MCP server after changing the corpus or config.

@@ -89,3 +89,17 @@ def test_retrieve_context_selects_hybrid_by_environment(corpus, monkeypatch):
         assert isinstance(retrieval._get_retriever(), hybrid.HybridRetriever)
     finally:
         retrieval._get_retriever.cache_clear()
+
+def test_week11_mcp_selection(corpus, monkeypatch):
+    retrieval._get_retriever.cache_clear()
+    monkeypatch.setenv("RAG_METHOD", "week11")
+    monkeypatch.setenv("RAG_DATA_PATH", str(corpus))
+    try:
+        retriever = retrieval._get_retriever()
+        assert (retriever.pool, retriever.rrf_k, retriever.rerank) == (40, 1, False)
+        retriever.ingest()
+        hits = retrieval.retrieve_context("dor rhyme AABB", mode="folk")["chunks"]
+        assert [hit["id"] for hit in hits] == ["folk-1"]
+        assert hits[0]["score"] is None
+    finally:
+        retrieval._get_retriever.cache_clear()
