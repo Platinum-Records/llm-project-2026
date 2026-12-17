@@ -1,26 +1,34 @@
-"""Week 10 QLoRA: first fine-tuning run of the project's SLM (system C).
+"""QLoRA fine-tuning of the project's SLM (system C), Weeks 10–11.
 
 Trains a LoRA adapter (r=16) on the 4-bit quantized Qwen3-4B-Instruct-2507 with the
-Data Lead's instruction pairs (data/finetune/week10_train.jsonl). The loss is computed
-on the assistant answer only. A small stratified validation set (10% per task, at
-least one pair) gives the answer loss and perplexity of the base model (before
-training) and of the adapter (after each epoch).
+Data Lead's instruction pairs (default: data/finetune/week11_train.jsonl, run 2). The
+loss is computed on the assistant answer only. A small stratified validation set (10%
+per task, at least one pair) gives the answer loss and perplexity of the base model
+(before training) and of the adapter (after each epoch). The adapter is also saved
+after every epoch (epoch-1/, epoch-2/, ...), so that the best checkpoint can be
+selected on the dev split afterwards (src/finetune/select_checkpoint.py).
 
 Needs a CUDA GPU (Colab T4 is enough) and: transformers >= 5, trl >= 1, peft, accelerate,
 bitsandbytes, datasets (checked with transformers 5.26, trl 1.19, peft 0.22). Run from the
 repository root:
 
-    python eval/validate_finetune.py                     # Data Lead checks, must pass first
-    python -m src.finetune.train_qlora                   # train and save the adapter
+    python eval/validate_finetune.py --data data/finetune/week11_train.jsonl --no-repeated-lines
+    python -m src.finetune.train_qlora                   # run 2: train and save the adapters
     python -m src.finetune.train_qlora --dry-run         # no GPU: prints the data split and config
 
-The adapter goes to models/qwen3-4b-qlora-w10/ (not committed: weights stay out of
-git, the corpus is not cleared for public release). The run report, with the data
-hash, the exact split, the hyperparameters, the loss curve and the library versions,
-goes to eval/week10/qlora/train_report.json and is committed.
+Run 2 (Week 11) goes to models/qwen3-4b-qlora-w11/ and eval/week11/qlora/. Run 1 (Week 10)
+is reproduced with:
 
-The generation outputs of the tuned model on the dev split (experiment E4) come from
-compare_models with --models qwen3-4b-qlora (see docs/week10/finetuning-lead.md).
+    python -m src.finetune.train_qlora --data data/finetune/week10_train.jsonl \
+        --adapter-dir models/qwen3-4b-qlora-w10 --report-dir eval/week10/qlora \
+        --experiment "Week 10 QLoRA run 1 (system C)"
+
+Adapters are not committed: weights stay out of git, the corpus is not cleared for public
+release. The run report, with the data hash, the exact split, the hyperparameters, the
+loss curve, the epoch checkpoints and the library versions, is committed.
+
+The generation outputs of the tuned model on the dev split come from compare_models with
+--models qwen3-4b-qlora --adapter DIR (see docs/week11/finetuning-lead.md).
 """
 import argparse
 import datetime as dt
@@ -33,10 +41,11 @@ from pathlib import Path
 
 from src.finetune.compare_models import GOLDEN, INSTRUCTION, MODELS, ROOT, read_jsonl
 
-TRAIN = ROOT / "data/finetune/week10_train.jsonl"
+TRAIN = ROOT / "data/finetune/week11_train.jsonl"
 BASE_MODEL = "qwen3-4b"
-ADAPTER_DIR = ROOT / "models/qwen3-4b-qlora-w10"
-REPORT_DIR = ROOT / "eval/week10/qlora"
+ADAPTER_DIR = ROOT / "models/qwen3-4b-qlora-w11"
+REPORT_DIR = ROOT / "eval/week11/qlora"
+EXPERIMENT = "Week 11 QLoRA run 2 (system C candidates)"
 TASKS = ("folk_generation", "rap_generation", "dialect_qa")
 
 # Same closing sentences as the evaluation prompts (compare_models.build_message), so the
@@ -202,8 +211,38 @@ def adapter_to_fp32(model, bf16):
     return cast
 
 
+def epoch_dir(adapter_dir, epoch):
+    """Folder of the adapter saved at the end of an epoch (epoch is a float in the trainer state)."""
+    return Path(adapter_dir) / f"epoch-{round(epoch)}"
+
+
+def checkpoint_table(saved, log_history, adapter_dir):
+    """Epoch checkpoints with the validation loss logged for the same epoch and their weights hash."""
+    val_loss = {round(entry["epoch"]): entry["eval_loss"] for entry in log_history
+                if "eval_loss" in entry and "epoch" in entry}
+    return [{**entry, "val_loss": val_loss.get(entry["epoch"]),
+             "val_perplexity": perplexity(val_loss.get(entry["epoch"])),
+             "adapter_sha256": sha256(epoch_dir(adapter_dir, entry["epoch"]) / "adapter_model.safetensors")}
+            for entry in saved]
+
+
+def epoch_saver(adapter_dir, tokenizer, saved):
+    """Trainer callback that saves the adapter (and tokenizer) after every epoch into
+    adapter_dir/epoch-N and appends {epoch, step, path} to the list `saved`."""
+    from transformers import TrainerCallback
+
+    class SaveEachEpoch(TrainerCallback):
+        def on_epoch_end(self, args, state, control, model=None, **kwargs):
+            path = epoch_dir(adapter_dir, state.epoch)
+            model.save_pretrained(path)
+            tokenizer.save_pretrained(path)
+            saved.append({"epoch": round(state.epoch), "step": state.global_step, "path": shown(path)})
+
+    return SaveEachEpoch()
+
+
 def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
-    """Load the 4-bit base, attach LoRA, train, evaluate before / after, save the adapter."""
+    """Load the 4-bit base, attach LoRA, train, evaluate before / after, save the adapters."""
     import torch
     from datasets import Dataset
     from huggingface_hub import model_info
@@ -239,8 +278,9 @@ def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
     train_data = Dataset.from_list(columns(train_rows))
     val_data = Dataset.from_list(columns(val_rows)) if val_rows else None
     args = SFTConfig(**trainer_args(config, adapter_dir / "trainer", bf16, val_data is not None))
+    saved = []
     trainer = SFTTrainer(model=model, args=args, train_dataset=train_data, eval_dataset=val_data,
-                         processing_class=tokenizer)
+                         processing_class=tokenizer, callbacks=[epoch_saver(adapter_dir, tokenizer, saved)])
     upcast = adapter_to_fp32(trainer.model, bf16)
 
     # Before training the LoRA update is zero, so this is the 4-bit base model.
@@ -265,6 +305,7 @@ def train(train_rows, val_rows, config, adapter_dir=ADAPTER_DIR):
             "base_loss": base_eval.get("eval_loss"), "base_perplexity": perplexity(base_eval.get("eval_loss")),
             "tuned_loss": final_eval.get("eval_loss"), "tuned_perplexity": perplexity(final_eval.get("eval_loss")),
         },
+        "checkpoints": checkpoint_table(saved, trainer.state.log_history, adapter_dir),
         "log_history": trainer.state.log_history,
         "gpu": torch.cuda.get_device_name(0),
         "peak_gpu_memory_gib": round(torch.cuda.max_memory_allocated() / 2**30, 2),
@@ -287,6 +328,7 @@ def main():
     parser.add_argument("--seed", type=int, default=DEFAULTS["seed"])
     parser.add_argument("--adapter-dir", type=Path, default=ADAPTER_DIR)
     parser.add_argument("--report-dir", type=Path, default=REPORT_DIR)
+    parser.add_argument("--experiment", default=EXPERIMENT, help="Label stored in the run report.")
     parser.add_argument("--dry-run", action="store_true", help="No GPU: print the split and config only.")
     args = parser.parse_args()
 
@@ -298,7 +340,7 @@ def main():
     count = lambda rs: {t: sum(r["task"] == t for r in rs) for t in TASKS if any(r["task"] == t for r in rs)}
     report = {
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "experiment": "Week 10 QLoRA run 1 (system C)",
+        "experiment": args.experiment,
         "data": {"path": shown(args.data), "sha256_lf": text_sha256(args.data),
                  "tasks": list(args.tasks), "train": count(train_rows), "val": count(val_rows),
                  "train_ids": [r["id"] for r in train_rows], "val_ids": [r["id"] for r in val_rows]},

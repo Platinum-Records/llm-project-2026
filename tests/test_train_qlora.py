@@ -99,7 +99,7 @@ def test_dry_run_prints_split_without_gpu(monkeypatch, capsys):
 def test_compare_models_knows_the_fine_tuned_model(tmp_path):
     assert cm.ADAPTERS["qwen3-4b-qlora"][0] in cm.MODELS
     settings = cm.model_settings("qwen3-4b-qlora")
-    assert settings == {"id": cm.MODELS["qwen3-4b"], "adapter": "models/qwen3-4b-qlora-w10"}
+    assert settings == {"id": cm.MODELS["qwen3-4b"], "adapter": "models/qwen3-4b-qlora-v1"}
     with pytest.raises(FileNotFoundError, match="train_qlora"):
         cm.adapter_path(tmp_path)
 
@@ -108,8 +108,41 @@ def test_dry_run_and_merged_table_for_system_c(tmp_path):
     cm.run(["qwen3-4b-qlora"], limit=1, dry_run=True, output=tmp_path,
            contexts_path=cm.ROOT / "eval/week8/model_comparison/contexts.json")
     summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
-    assert summary["settings"]["models"]["qwen3-4b-qlora"]["adapter"] == "models/qwen3-4b-qlora-w10"
+    assert summary["settings"]["models"]["qwen3-4b-qlora"]["adapter"] == "models/qwen3-4b-qlora-v1"
     table = cm.merged_table([cm.ROOT / "eval/week8/model_comparison", tmp_path],
                             models=["qwen3-4b", "qwen3-4b-qlora"])
     assert "| qwen3-4b | rag |" in table and "| qwen3-4b-qlora | rag |" in table
     assert "gemma3-4b" not in table
+
+
+def test_defaults_train_run_2_on_the_week_11_data():
+    assert tq.TRAIN.name == "week11_train.jsonl" and tq.ADAPTER_DIR.name == "qwen3-4b-qlora-w11"
+    rows = tq.load_pairs()
+    assert len(rows) == 62
+    # The Week 11 targets have no repeated line (Data Lead, E4 action).
+    for row in rows:
+        if row["task"] != "dialect_qa":
+            lines = [cm._plain_line(line) for line in row["messages"][1]["content"].splitlines()]
+            assert len(set(lines)) == len(lines), row["id"]
+
+
+def test_epoch_checkpoints_are_listed_with_their_validation_loss(tmp_path):
+    for epoch in (1, 2):
+        folder = tq.epoch_dir(tmp_path, float(epoch) - 1e-9)   # the trainer state holds a float
+        folder.mkdir()
+        (folder / "adapter_model.safetensors").write_bytes(b"weights %d" % epoch)
+    saved = [{"epoch": 1, "step": 7, "path": "a/epoch-1"}, {"epoch": 2, "step": 14, "path": "a/epoch-2"}]
+    history = [{"loss": 2.5, "epoch": 0.5}, {"eval_loss": 2.4, "epoch": 1.0}, {"eval_loss": 2.2, "epoch": 2.0}]
+    table = tq.checkpoint_table(saved, history, tmp_path)
+    assert [row["val_loss"] for row in table] == [2.4, 2.2]
+    assert table[1]["adapter_sha256"] == tq.sha256(tmp_path / "epoch-2" / "adapter_model.safetensors")
+    assert table[0]["val_perplexity"] == tq.perplexity(2.4)
+
+
+def test_repetition_penalty_is_recorded_and_refused_for_gemini(tmp_path):
+    cm.run(["qwen3-4b"], limit=1, dry_run=True, output=tmp_path, repetition_penalty=1.1,
+           contexts_path=cm.ROOT / "eval/week8/model_comparison/contexts.json")
+    settings = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))["settings"]
+    assert settings["repetition_penalty"] == 1.1 and "repetition_penalty=1.1" in settings["decoding"]
+    with pytest.raises(ValueError, match="Hugging Face"):
+        cm.make_generator("gemini", dry_run=True, repetition_penalty=1.1)

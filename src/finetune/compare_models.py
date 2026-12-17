@@ -23,10 +23,13 @@ gets exactly the same input as the untuned models:
 System C (fine-tuned SLM, Week 10) is the base Qwen3-4B with the QLoRA adapter from
 src/finetune/train_qlora.py, on the same contexts (experiment E4: C against B):
 
-    python -m src.finetune.compare_models --models qwen3-4b-qlora \
+    python -m src.finetune.compare_models --models qwen3-4b-qlora --adapter models/qwen3-4b-qlora-w10 \
         --contexts eval/week8/model_comparison/contexts.json --output eval/week10/system_c
     python -m src.finetune.compare_models --table eval/week8/model_comparison eval/week10/system_c \
         --models qwen3-4b qwen3-4b-qlora
+
+Week 11 adds --repetition-penalty (Hugging Face models only, recorded in summary.json), to
+test whether a decoding penalty removes the repeated lines of system C, applied to B alike.
 """
 import argparse
 import datetime as dt
@@ -49,7 +52,9 @@ MODELS = {
 }
 API_MODELS = {"gemini": "gemini-3.8-flash"}  # system A; override with --gemini-model
 # System C: base model name and default adapter folder (written by train_qlora.py); --adapter overrides.
-ADAPTERS = {"qwen3-4b-qlora": ("qwen3-4b", ROOT / "models/qwen3-4b-qlora-w10")}
+# Default: the selected fine-tuned SLM v1 (Week 11, docs/week11/finetuning-lead.md); run 1 is in
+# models/qwen3-4b-qlora-w10, the run 2 checkpoints in models/qwen3-4b-qlora-w11/epoch-N.
+ADAPTERS = {"qwen3-4b-qlora": ("qwen3-4b", ROOT / "models/qwen3-4b-qlora-v1")}
 CONDITIONS = ("no_rag", "rag")
 TASKS = ("generation", "dialect_qa")
 CONTEXT_K = 3
@@ -255,12 +260,13 @@ class HFGenerator:
     into the same BF16 base that system B uses, so B and C differ only by the adapter.
     """
 
-    def __init__(self, model_id, adapter=None):
+    def __init__(self, model_id, adapter=None, repetition_penalty=None):
         import torch
         from huggingface_hub import model_info
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
+        self.repetition_penalty = repetition_penalty
         self.revision = model_info(model_id).sha
         self.tokenizer = AutoTokenizer.from_pretrained(model_id, revision=self.revision)
         options = {"revision": self.revision, "dtype": torch.bfloat16, "device_map": "cuda"}
@@ -285,6 +291,8 @@ class HFGenerator:
         pad = self.tokenizer.pad_token_id or self.tokenizer.eos_token_id
         with self.torch.inference_mode():
             options = {"do_sample": True, "temperature": 0.8, "top_p": 0.95} if sample else {"do_sample": False}
+            if self.repetition_penalty:
+                options["repetition_penalty"] = self.repetition_penalty
             output = self.model.generate(**inputs, max_new_tokens=max_new_tokens, pad_token_id=pad, **options)
         new_tokens = output[0, inputs["input_ids"].shape[1]:]
         return self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip(), len(new_tokens)
@@ -444,15 +452,19 @@ def markdown_table(summary):
     return "\n".join(lines)
 
 
-def make_generator(name, dry_run=False, gemini_model=None, min_interval=6.0, adapter=None):
+def make_generator(name, dry_run=False, gemini_model=None, min_interval=6.0, adapter=None,
+                   repetition_penalty=None):
+    if repetition_penalty and name == "gemini":
+        # The Gemini API has presence / frequency penalties, which work differently.
+        raise ValueError("--repetition-penalty applies to the Hugging Face models only.")
     if dry_run:
         return DryRunGenerator()
     if name == "gemini":
         return GeminiGenerator(gemini_model or API_MODELS["gemini"], min_interval)
     if name in ADAPTERS:
         base, default = ADAPTERS[name]
-        return HFGenerator(MODELS[base], adapter or default)
-    return HFGenerator(MODELS[name])
+        return HFGenerator(MODELS[base], adapter or default, repetition_penalty)
+    return HFGenerator(MODELS[name], repetition_penalty=repetition_penalty)
 
 
 def model_settings(name, gemini_model=None, adapter=None):
@@ -479,7 +491,7 @@ def merged_table(directories, models=None):
 
 
 def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
-        gemini_model=None, min_interval=6.0, adapter=None):
+        gemini_model=None, min_interval=6.0, adapter=None, repetition_penalty=None):
     output.mkdir(parents=True, exist_ok=True)
     items = load_items(limit=limit)
     if contexts_path:
@@ -497,7 +509,7 @@ def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
                                           encoding="utf-8")
     summary, settings = {}, {"models": {}}
     for name in models:
-        generator = make_generator(name, dry_run, gemini_model, min_interval, adapter)
+        generator = make_generator(name, dry_run, gemini_model, min_interval, adapter, repetition_penalty)
         settings["models"][name] = {**model_settings(name, gemini_model, adapter),
                                     "revision": generator.revision}
         for condition in CONDITIONS:
@@ -531,7 +543,9 @@ def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "split": "dev", "items": len(items), "limit_per_task": limit, "dry_run": dry_run,
         "decoding": ("temperature 0 via the Gemini API (thinking level low when supported)"
-                     if models == ["gemini"] else "greedy (do_sample=False)"),
+                     if models == ["gemini"] else "greedy (do_sample=False)"
+                     + (f", repetition_penalty={repetition_penalty}" if repetition_penalty else "")),
+        "repetition_penalty": repetition_penalty,
         "dtype": None if models == ["gemini"] else "bfloat16",
         "max_new_tokens": MAX_NEW_TOKENS, "context_k": CONTEXT_K,
         "golden_sha256": hashlib.sha256(GOLDEN.read_bytes()).hexdigest(),
@@ -586,7 +600,9 @@ def main():
     parser.add_argument("--models", nargs="+", choices=sorted(MODELS) + sorted(ADAPTERS) + sorted(API_MODELS),
                         default=list(MODELS))
     parser.add_argument("--adapter", type=Path,
-                        help="LoRA adapter folder for qwen3-4b-qlora (default: models/qwen3-4b-qlora-w10).")
+                        help="LoRA adapter folder for qwen3-4b-qlora (default: models/qwen3-4b-qlora-v1).")
+    parser.add_argument("--repetition-penalty", type=float,
+                        help="Hugging Face repetition_penalty (e.g. 1.1); default: none, plain greedy decoding.")
     parser.add_argument("--table", type=Path, nargs="+", metavar="DIR",
                         help="Only print one table from these result folders, for the models in --models.")
     parser.add_argument("--limit", type=int, help="Run only the first N items per task.")
@@ -606,7 +622,7 @@ def main():
         print(merged_table(args.table, args.models))
         return
     run(args.models, args.limit, args.dry_run, args.output, args.contexts,
-        args.gemini_model, args.min_interval, args.adapter)
+        args.gemini_model, args.min_interval, args.adapter, args.repetition_penalty)
 
 
 if __name__ == "__main__":
