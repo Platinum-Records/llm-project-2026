@@ -99,8 +99,8 @@ def main():
     parser.add_argument("--mode", choices=["folk", "rap"], help="Skip the mode router.")
     parser.add_argument("--model", choices=sorted(MODELS) + sorted(ADAPTERS) + sorted(API_MODELS),
                         default="qwen3-4b",
-                        help="qwen3-4b (default, the project's SLM), qwen3-4b-qlora (Week 10 fine-tuned, "
-                             "adapter in models/qwen3-4b-qlora-w10), gemma3-4b, or gemini (commercial baseline).")
+                        help="qwen3-4b (default, the project's SLM), qwen3-4b-qlora (fine-tuned SLM v1, "
+                             "adapter in models/qwen3-4b-qlora-v1), gemma3-4b, or gemini (commercial baseline).")
     parser.add_argument("--gemini-model", default=API_MODELS["gemini"])
     parser.add_argument("--min-interval", type=float, default=5.0, help="Seconds between Gemini calls.")
     parser.add_argument("--retrieval", choices=["hybrid", "dense"], default="hybrid",

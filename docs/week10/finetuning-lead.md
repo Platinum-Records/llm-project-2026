@@ -42,13 +42,14 @@ The syllable, rhyme and regional-word constraints of the evaluation prompts are 
 
 **Colab (T4):** open `notebooks/week10_qlora.ipynb` and run the cells in order: validators, dry run, training, adapter copy to Drive, E4 smoke test, E4 full run, B vs C table, results zip. Unpack the zip into the repository and commit `eval/week10/`.
 
-Commands, from the repository root:
+Commands, from the repository root (*since Week 11 the script defaults are run 2, so the run 1 arguments are spelled out*):
 
 ```sh
+RUN1="--data data/finetune/week10_train.jsonl --adapter-dir models/qwen3-4b-qlora-w10 --report-dir eval/week10/qlora"
 python eval/validate_finetune.py
-python -m src.finetune.train_qlora --dry-run        # split and config, no GPU
-python -m src.finetune.train_qlora                  # GPU: trains, saves models/qwen3-4b-qlora-w10/
-python -m src.finetune.compare_models --models qwen3-4b-qlora \
+python -m src.finetune.train_qlora $RUN1 --dry-run  # split and config, no GPU
+python -m src.finetune.train_qlora $RUN1            # GPU: trains, saves models/qwen3-4b-qlora-w10/
+python -m src.finetune.compare_models --models qwen3-4b-qlora --adapter models/qwen3-4b-qlora-w10 \
     --contexts eval/week8/model_comparison/contexts.json --output eval/week10/system_c
 python -m src.finetune.compare_models --table eval/week8/model_comparison eval/week10/system_c \
     --models qwen3-4b qwen3-4b-qlora
@@ -56,7 +57,7 @@ python -m src.finetune.compare_models --table eval/week8/model_comparison eval/w
 
 If the dialect pairs do not get the team's editorial sign-off in time, train without them: `--tasks folk_generation rap_generation`.
 
-The tuned model is also available to the agent for Week 11: `python -m src.agent.run "…" --model qwen3-4b-qlora` (adapter in `models/qwen3-4b-qlora-w10/`).
+The tuned model is also available to the agent for Week 11: `python -m src.agent.run "…" --model qwen3-4b-qlora` (*since Week 11 this loads v1 from `models/qwen3-4b-qlora-v1/`; see the [Week 11 report](../week11/finetuning-lead.md)*).
 
 ## Outputs
 
