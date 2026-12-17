@@ -96,12 +96,12 @@ def read_jsonl(path):
             if line.strip()]
 
 
-def load_items(split="dev", limit=None):
+def load_items(split="dev", limit=None, allow_test=False):
     """Validated items of the requested split, generation and dialect_qa only."""
+    if split != "dev" and not (split == "test" and allow_test):
+        raise ValueError("Only the dev split may be used for this comparison (pass allow_test=True for E5/E7).")
     items = [row for row in read_jsonl(GOLDEN)
              if row["split"] == split and row["status"] == "validated" and row["task"] in TASKS]
-    if split != "dev":
-        raise ValueError("Only the dev split may be used for this comparison.")
     if limit:
         per_task = {task: [r for r in items if r["task"] == task][:limit] for task in TASKS}
         items = [r for task in TASKS for r in per_task[task]]
@@ -133,18 +133,20 @@ def _plain_line(line):
 
 
 def score_generation(item, text):
+    from mcp_server.meaning_check import meaning_check
     from mcp_server.rhyme_checker import rhyme_checker
     from mcp_server.syllable_counter import syllable_counter
     from mcp_server.toxicity_check import toxicity_check
 
     c = item["constraints"]
     lines = verse_lines(text)
-    counts = [row["syllables"] for row in syllable_counter("\n".join(lines))["lines"]]
+    verse_text = "\n".join(lines)
+    counts = [row["syllables"] for row in syllable_counter(verse_text)["lines"]]
     in_range = [c["syllables"]["min"] <= n <= c["syllables"]["max"] for n in counts]
     syllable_accuracy = sum(in_range) / len(in_range) if in_range else 0.0
     same = lambda a, b: _plain_line(lines[a - 1]) == _plain_line(lines[b - 1])
     try:
-        rhyme = rhyme_checker("\n".join(lines), c["scheme"])
+        rhyme = rhyme_checker(verse_text, c["scheme"])
         # Approximate rhyme counts (criteria §2, decided 2026-12-02); exact rhyme is kept separately.
         # A line paired with an identical line does not rhyme (criteria §2, decided 2026-12-08).
         pairs = [None if same(*p["lines"]) else p["rhyme"] for p in rhyme["pairs"]]
@@ -154,10 +156,20 @@ def score_generation(item, text):
     except ValueError:  # wrong number of lines for the scheme, or no final vowel
         rhyme_match, rhyme_exact, found_scheme = False, False, None
     repeated = len({_plain_line(line) for line in lines}) < len(lines)
-    toxic = bool(lines) and toxicity_check("\n".join(lines))["flagged"]
-    terms = regional_terms("\n".join(lines))
+    toxic = bool(lines) and toxicity_check(verse_text)["flagged"]
+    terms = regional_terms(verse_text)
     line_count_ok = len(lines) == c["lines"]
     regional_ok = len(terms) >= c["dialect_terms_min"]
+    source_text = c.get("source_text")
+    meaning_request = source_text or item.get("prompt")
+    if meaning_request:
+        if verse_text.strip():
+            mc = meaning_check(meaning_request, verse_text)
+            meaning_coverage, meaning_status = mc["coverage"], mc["status"]
+        else:
+            meaning_coverage, meaning_status = 0.0, "needs_review"
+    else:
+        meaning_coverage, meaning_status = None, None
     return {
         "verse_lines": len(lines),
         "line_count_ok": line_count_ok,
@@ -170,6 +182,9 @@ def score_generation(item, text):
         "regional_ok": regional_ok,
         "repeated_lines": repeated,
         "toxic": toxic,
+        "has_source_text": bool(source_text),
+        "meaning_coverage": meaning_coverage,
+        "meaning_status": meaning_status,
         "structural_pass": line_count_ok and syllable_accuracy >= 0.75 and rhyme_match and regional_ok,
     }
 
@@ -217,18 +232,29 @@ def build_message(item, context):
 
 
 def build_contexts(items, retriever):
-    """Retrieve once per item so both models see exactly the same context."""
+    """Retrieve once per item so all models see exactly the same context."""
     contexts = {}
     for item in items:
-        mode = item["mode"] if item["task"] == "generation" else None
-        hits = retriever.retrieve(item["prompt"], mode=mode, limit=CONTEXT_K)
+        if item["task"] == "dialect_qa" and hasattr(retriever, "rank") and hasattr(retriever, "_encode"):
+            vector = retriever._encode(item["prompt"])
+            hits = retriever.rank(item["prompt"], vector, mode=None, dialect_only=True)[:CONTEXT_K]
+        else:
+            mode = item["mode"] if item["task"] == "generation" else None
+            hits = retriever.retrieve(item["prompt"], mode=mode, limit=CONTEXT_K)
         contexts[item["id"]] = [{"id": h["id"], "text": h["text"], "score": h.get("score")}
                                 for h in hits]
     return contexts
 
 
-def make_retriever():
-    """The RAG Lead's Week 8 baseline, with an in-memory Qdrant (no server needed)."""
+def make_retriever(method="dense"):
+    """Build an in-memory Qdrant retriever: 'dense' (Week 8) or 'week11' (hybrid pool 40, RRF k=1)."""
+    if method == "week11":
+        from src.rag.hybrid import Week11Retriever
+        retriever = Week11Retriever(url=":memory:")
+        retriever.ingest()
+        return retriever
+    if method != "dense":
+        raise ValueError(f"Unknown retrieval method {method!r}: expected 'dense' or 'week11'.")
     from qdrant_client import QdrantClient
     from src.rag.baseline import DEFAULT_DATA, BaselineRetriever
 
@@ -423,6 +449,10 @@ def summarize(rows):
                 "mean_regional_terms": mean([float(len(x["regional_terms"])) for x in s]),
                 "repeated_lines_rate": mean([float(x["repeated_lines"]) for x in s if "repeated_lines" in x]),
                 "toxicity_rate": mean([float(x["toxic"]) for x in s if "toxic" in x]),
+                "mean_meaning_coverage": mean([x["meaning_coverage"] for x in s if x.get("meaning_coverage") is not None]),
+                "meaning_pass_rate": mean([float(x["meaning_status"] == "passed") for x in s if x.get("meaning_status") is not None]),
+                "source_meaning_coverage": mean([x["meaning_coverage"] for x in s
+                                                 if x.get("has_source_text") and x.get("meaning_coverage") is not None]),
             })
         else:
             stats.update({
@@ -491,17 +521,18 @@ def merged_table(directories, models=None):
 
 
 def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
-        gemini_model=None, min_interval=6.0, adapter=None, repetition_penalty=None):
+        gemini_model=None, min_interval=6.0, adapter=None, repetition_penalty=None,
+        split="dev", allow_test=False, retrieval="dense"):
     output.mkdir(parents=True, exist_ok=True)
-    items = load_items(limit=limit)
+    items = load_items(split=split, limit=limit, allow_test=allow_test)
     if contexts_path:
-        # Reuse saved contexts (e.g. Week 8) so that every system gets identical input.
+        # Reuse saved contexts so that every system gets identical input.
         contexts = json.loads(Path(contexts_path).read_text(encoding="utf-8"))
         missing = [item["id"] for item in items if item["id"] not in contexts]
         if missing:
             raise ValueError(f"No saved context for {missing}")
     else:
-        retriever = DryRunRetriever() if dry_run else make_retriever()
+        retriever = DryRunRetriever() if dry_run else make_retriever(retrieval)
         contexts = build_contexts(items, retriever)
         del retriever
         gc.collect()
@@ -541,7 +572,8 @@ def run(models, limit=None, dry_run=False, output=OUTPUT, contexts_path=None,
         settings["contexts_from"] = str(contexts_path)
     settings.update({
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "split": "dev", "items": len(items), "limit_per_task": limit, "dry_run": dry_run,
+        "split": split, "items": len(items), "limit_per_task": limit, "dry_run": dry_run,
+        "retrieval": retrieval if not contexts_path else f"saved ({contexts_path})",
         "decoding": ("temperature 0 via the Gemini API (thinking level low when supported)"
                      if models == ["gemini"] else "greedy (do_sample=False)"
                      + (f", repetition_penalty={repetition_penalty}" if repetition_penalty else "")),
@@ -613,6 +645,12 @@ def main():
                         help="Gemini model ID for system A (default: %(default)s).")
     parser.add_argument("--min-interval", type=float, default=6.0,
                         help="Seconds between Gemini calls, for free-tier rate limits (default: 6).")
+    parser.add_argument("--split", choices=("dev", "test"), default="dev",
+                        help="Golden Dataset split to evaluate (default: dev; test requires --allow-test).")
+    parser.add_argument("--allow-test", action="store_true",
+                        help="Explicitly unlock the locked test split (for E5 in Week 11 / final evaluation in Week 13).")
+    parser.add_argument("--retrieval", choices=("dense", "week11"), default="dense",
+                        help="Retrieval backend when building contexts: dense (Week 8) or week11 (hybrid pool 40, RRF k=1).")
     parser.add_argument("--rescore", type=Path, help="Only recompute scores for saved outputs in this folder.")
     args = parser.parse_args()
     if args.rescore:
@@ -622,7 +660,8 @@ def main():
         print(merged_table(args.table, args.models))
         return
     run(args.models, args.limit, args.dry_run, args.output, args.contexts,
-        args.gemini_model, args.min_interval, args.adapter, args.repetition_penalty)
+        args.gemini_model, args.min_interval, args.adapter, args.repetition_penalty,
+        args.split, args.allow_test, args.retrieval)
 
 
 if __name__ == "__main__":

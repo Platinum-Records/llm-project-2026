@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "models": {
+      "qwen3-4b-qlora": {
+        "id": "Qwen/Qwen3-4B-Instruct-2507",
+        "adapter": "models/qwen3-4b-qlora-v1",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554+adapter:8aa1edc755bc"
+      }
+    },
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "contexts_from": "eval/week11/e5/system_b/contexts.json",
+    "date": "2026-12-17T14:45:47+00:00",
+    "split": "test",
+    "items": 24,
+    "limit_per_task": null,
+    "dry_run": false,
+    "retrieval": "saved (eval/week11/e5/system_b/contexts.json)",
+    "decoding": "greedy (do_sample=False), repetition_penalty=1.1",
+    "repetition_penalty": 1.1,
+    "dtype": "bfloat16",
+    "max_new_tokens": {
+      "generation": 200,
+      "dialect_qa": 300
+    },
+    "context_k": 3,
+    "golden_sha256": "e5310fdd2670822585c8bd0e3aac0ce3abad3dba32d365ad2c2e388939a4cc3d",
+    "corpus_sha256": "2796c1b6b57d6e44a331a29c2affd0bda0987fb74bbdc4a511ec8ad29b48bdf2"
+  },
+  "results": {
+    "qwen3-4b-qlora__no_rag": {
+      "dialect_qa": {
+        "items": 6,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 3.6667,
+        "mean_token_f1_proxy": 0.0401,
+        "grounding_hit_rate": null,
+        "mean_answer_words": 17.1667
+      },
+      "generation/folk": {
+        "items": 9,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 3.8678,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 1.0,
+        "mean_syllable_accuracy": 0.4167,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
+        "regional_ok_rate": 0.0,
+        "mean_regional_terms": 0.3333,
+        "repeated_lines_rate": 0.0,
+        "toxicity_rate": 0.0,
+        "mean_meaning_coverage": 0.2593,
+        "meaning_pass_rate": 0.1111,
+        "source_meaning_coverage": 1.0
+      },
+      "generation/rap": {
+        "items": 9,
+        "hit_token_limit": 1,
+        "mean_generation_seconds": 5.5511,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 0.8889,
+        "mean_syllable_accuracy": 0.0,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
+        "regional_ok_rate": 0.0,
+        "mean_regional_terms": 0.0,
+        "repeated_lines_rate": 0.2222,
+        "toxicity_rate": 0.0,
+        "mean_meaning_coverage": 0.213,
+        "meaning_pass_rate": 0.0,
+        "source_meaning_coverage": 0.6667
+      }
+    },
+    "qwen3-4b-qlora__rag": {
+      "dialect_qa": {
+        "items": 6,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 4.3933,
+        "mean_token_f1_proxy": 0.243,
+        "grounding_hit_rate": 0.8333,
+        "mean_answer_words": 18.3333
+      },
+      "generation/folk": {
+        "items": 9,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 4.9956,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 0.8889,
+        "mean_syllable_accuracy": 0.5,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
+        "regional_ok_rate": 0.0,
+        "mean_regional_terms": 0.2222,
+        "repeated_lines_rate": 0.5556,
+        "toxicity_rate": 0.0,
+        "mean_meaning_coverage": 0.3241,
+        "meaning_pass_rate": 0.2222,
+        "source_meaning_coverage": 1.0
+      },
+      "generation/rap": {
+        "items": 9,
+        "hit_token_limit": 0,
+        "mean_generation_seconds": 5.7256,
+        "structural_pass_rate": 0.0,
+        "line_count_ok_rate": 0.8889,
+        "mean_syllable_accuracy": 0.2593,
+        "rhyme_match_rate": 0.0,
+        "rhyme_exact_rate": 0.0,
+        "regional_ok_rate": 0.1111,
+        "mean_regional_terms": 0.1111,
+        "repeated_lines_rate": 0.1111,
+        "toxicity_rate": 0.0,
+        "mean_meaning_coverage": 0.3407,
+        "meaning_pass_rate": 0.1111,
+        "source_meaning_coverage": 1.0
+      }
+    }
+  }
+}

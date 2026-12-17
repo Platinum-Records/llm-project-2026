@@ -13,7 +13,7 @@ An agent that turns ordinary prompts into **Transylvanian folk poetry** or **reg
 | 8 | Baseline RAG and dataset finalisation | ✅ Done | [RAG](docs/week8/rag.md) · [Model comparison](docs/week8/finetuning-lead.md) · [Golden Dataset](data/eval/README.md) · [Evaluation criteria](docs/evaluation-criteria.md) |
 | 9 | Progress check: agent loop with RAG and three tools | ✅ Done | [Progress report](docs/week9/progress-report.md) · [Data](docs/week9/data-lead.md) · [RAG / E3](docs/week9/rag.md) · [System A vs B](docs/week9/finetuning-lead.md) · [Agent](docs/week9/agent.md) |
 | 10 | Fine-tuning and ingestion | ✅ Done | [Data Lead dataset and validation](docs/week10/data-lead.md) · [RAG retrieval experiment](docs/week10/rag.md) · [First QLoRA run (system C)](docs/week10/finetuning-lead.md) · [`ingest_dataset` and toxicity filter](docs/week10/mcp-agent.md) · [E4 evaluation](docs/week10/evaluation.md) |
-| 11 | Full toolset and model comparison | In progress | [Data Lead cleaned datasets](docs/week11/data-lead.md) · [MCP tools and grounding](docs/week11/mcp-agent.md) · [QLoRA run 2 and fine-tuned SLM v1](docs/week11/finetuning-lead.md) |
+| 11 | Full toolset and model comparison | ✅ Done | [Data Lead cleaned datasets](docs/week11/data-lead.md) · [RAG selection](docs/week11/rag.md) · [MCP tools and grounding](docs/week11/mcp-agent.md) · [QLoRA run 2 and fine-tuned SLM v1](docs/week11/finetuning-lead.md) · [E5 evaluation](docs/week11/evaluation.md) |
 | 12 | GitHub progress review | In progress | [Fine-tuning implementation and results v1](docs/week12/finetuning-lead.md) |
 | 13 | Final evaluation and improvements | Planned | |
 | 14 | Final presentation | Planned | |
