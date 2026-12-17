@@ -1,0 +1,11 @@
+{
+  "name": "qwen3-4b-qlora-v1",
+  "selected": "run1",
+  "copied_from": "models/qwen3-4b-qlora-w10",
+  "results": "eval/week10/system_c",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554+adapter:8aa1edc755bc",
+  "adapter_sha256": "8aa1edc755bcd9ee8ee026593d29801bd05b3fdfab7f91812159e8ee30383dbc",
+  "drive": "MyDrive/platinum-records/qwen3-4b-qlora-v1",
+  "selection_score": 0.2287
+}

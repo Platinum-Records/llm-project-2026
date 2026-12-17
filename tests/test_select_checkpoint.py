@@ -70,3 +70,15 @@ def test_week10_outputs_reproduce_the_evaluation_report():
     assert run1["cells"]["folk/no_rag"]["mean_syllable_accuracy"] == pytest.approx(0.46, abs=0.01)
     assert run1["cells"]["folk/no_rag"]["not_repeated_rate"] == pytest.approx(1 - 0.71, abs=0.01)
     assert result["paired"]["folk/no_rag"]["syllable_accuracy"]["p"] == 0.001
+
+
+def test_model_v1_reference_matches_a_reported_training_run():
+    """The committed v1 reference points to an adapter whose hash a run report records."""
+    v1 = json.loads((cm.ROOT / "eval/week11/model_v1.json").read_text(encoding="utf-8"))
+    run1 = json.loads((cm.ROOT / "eval/week10/qlora/train_report.json").read_text(encoding="utf-8"))
+    run2 = json.loads((cm.ROOT / "eval/week11/qlora/train_report.json").read_text(encoding="utf-8"))
+    reported = {run1["adapter_sha256"]} | {c["adapter_sha256"] for c in run2["checkpoints"]}
+    assert v1["adapter_sha256"] in reported
+    assert v1["revision"].startswith(run1["base_model"]["revision"])
+    selection = json.loads((cm.ROOT / "eval/week11/selection/selection.json").read_text(encoding="utf-8"))
+    assert selection["selected"] == v1["selected"]
