@@ -1,0 +1,410 @@
+{
+ "g-008": [
+  {
+   "id": "gloss-cocon",
+   "text": "„cocon” (învechit; azi în Maramureș): copilaș, prunc.",
+   "score": null
+  },
+  {
+   "id": "gloss-oleaca",
+   "text": "„oleacă” (popular, regional): puțin de tot.",
+   "score": null
+  },
+  {
+   "id": "gloss-no-bine",
+   "text": "„no” sau „noa” (interjecție, Transilvania): „Ei (bine)!”; deci „no, bine” înseamnă „ei bine”.",
+   "score": null
+  }
+ ],
+ "g-011": [
+  {
+   "id": "gloss-oleaca",
+   "text": "„oleacă” (popular, regional): puțin de tot.",
+   "score": null
+  },
+  {
+   "id": "gloss-curechi",
+   "text": "„curechi” (regional, nordul țării): varză.",
+   "score": null
+  },
+  {
+   "id": "gloss-hodini",
+   "text": "„a se hodini” (regional): a se odihni.",
+   "score": null
+  }
+ ],
+ "g-012": [
+  {
+   "id": "gloss-a-sta-la-povesti",
+   "text": "„a sta la povești”: a povesti, a socializa.",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-011",
+   "text": "Floricică albăstrea,\nMândră, mândrulena mea,\nDupă fața ta de domnă\nLumea-ntreagă se întornă;\nRâsu-ți lumea veselește,\nPlânsu-ți lumea amărește,\nȘi de dragul dumitale\nȘtie chiar și sfântul soare:\nCă la tine când privește,\nStă și numai asfințește.",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-037",
+   "text": "Trandafir cu bun miros,\nDrag mi-i, Doamne, cel frumos.\nȘi călare și pe jos,\nȘi la lucru și la joc\nTe face să stai pe loc.",
+   "score": null
+  }
+ ],
+ "g-023": [
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-080",
+   "text": "Harnică-i nevasta mea,\nHarnică, dracu s-o ia!\nC-avem cânepă de vară\nȘ-o mănâncă focul pe-afară,\nIară cânepa de toamnă\nÎn șopron stă ca o doamnă!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-055",
+   "text": "Frunză verde, foaie lată,\nNu fi, maică, supărată,\nCă ne-om mai vedea vreodată.\nSpune tu la frații mei\nCă mă despărțesc de ei,\nȘi la cele surorele\nCă mă despărțesc de ele\nCu lacrimi și cu durere!",
+   "score": null
+  }
+ ],
+ "g-025": [
+  {
+   "id": "folk-jb1895-024",
+   "text": "Foaie verde de sasău\nȚu, țu, țu, murguțul meu!\nSă întrăm în sat cu soare,\nC-am o mândră ca ș-o floare\nȘi ne-așteaptă cu mâncare.\nAcolo dac’ om sosi,\nEa frumos ne-a omeni;\nȚie iarbă și ovăs,\nMie gură și scoverzi!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-061",
+   "text": "Cine joacă și nu strigă,\nFace-i-s-ar gura strâmbă,\nC-așa-i jocu' românesc\nCu strigăt ardelenesc,\nCând l-aud, mă-nveselesc!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  }
+ ],
+ "g-027": [
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  },
+  {
+   "id": "rap-original-008",
+   "text": "La etajul patru plouă peste blocuri cenușii,\nVecinii sting luminile, eu strâng idei târzii.\nPe geam se scurg minute ca versurile-n caiet,\nȘi dintr-o zi obișnuită fac un mic portret.",
+   "score": null
+  },
+  {
+   "id": "rap-original-014",
+   "text": "Nu am reflectoare, doar un bec pe coridor,\nDar pun în patru versuri ce mă doare și mi-e dor.\nCând vocea se ridică, nu caut aplauze,\nCi un adevăr mai simplu între două scurte pauze.",
+   "score": null
+  }
+ ],
+ "g-030": [
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  },
+  {
+   "id": "rap-original-015",
+   "text": "În bibliotecă-i liniște, dar paginile vorbesc,\nDespre drumuri și-ntrebări pe care le regăsesc.\nÎntorc încet o filă, afară ninge lin,\nȘi plec cu alte gânduri decât cele cu care vin.",
+   "score": null
+  },
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  }
+ ],
+ "g-034": [
+  {
+   "id": "folk-jb1895-024",
+   "text": "Foaie verde de sasău\nȚu, țu, țu, murguțul meu!\nSă întrăm în sat cu soare,\nC-am o mândră ca ș-o floare\nȘi ne-așteaptă cu mâncare.\nAcolo dac’ om sosi,\nEa frumos ne-a omeni;\nȚie iarbă și ovăs,\nMie gură și scoverzi!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-041",
+   "text": "Ieșii seara pe uliță\nȘi-mi văzui mândra-n portiță\nGata ca o păuniță:\nMândra mea pe lume una,\nCumu-i între stele luna!…\nPărul ei mătasă moale\nCa și inul când înfloare;\nÎmpănată cu scumpie,\nTuturor dragă… și mie!",
+   "score": null
+  }
+ ],
+ "g-041": [
+  {
+   "id": "folk-jb1895-070",
+   "text": "Cine dracu-a mai văzut\nIepure vara cosind,\nIepuroaica fân strângând,\nCioara cu ciocul greblând\nȘi baba de joc fugind!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-058",
+   "text": "Foaie verde, bob năut,\nLungu-i drumul și bătut;\nNu-i bătut de car cu boi,\nNici de turmele de oi,\nCi de ochișorii mei.\nHaide, pui de turturea,\nDe-mi arată cărarea,\nSă mă duc în țara mea.\nȚara mea e lapte dulce\nȘi din ea nu m-aș mai duce!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-015",
+   "text": "Pentru ochi ca murele,\nOcolesc pădurile;\nPentru sprâncene-mbinate,\nUmblu țara jumătate\nȘi Moldova-a treia parte;\nPentru ochi ca sfântul soare,\nUmblu noaptea pe răzoare.",
+   "score": null
+  }
+ ],
+ "g-042": [
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-041",
+   "text": "Ieșii seara pe uliță\nȘi-mi văzui mândra-n portiță\nGata ca o păuniță:\nMândra mea pe lume una,\nCumu-i între stele luna!…\nPărul ei mătasă moale\nCa și inul când înfloare;\nÎmpănată cu scumpie,\nTuturor dragă… și mie!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-015",
+   "text": "Pentru ochi ca murele,\nOcolesc pădurile;\nPentru sprâncene-mbinate,\nUmblu țara jumătate\nȘi Moldova-a treia parte;\nPentru ochi ca sfântul soare,\nUmblu noaptea pe răzoare.",
+   "score": null
+  }
+ ],
+ "g-044": [
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-071",
+   "text": "Cântă puiul cucului\nÎn mijlocul codrului.\nȘ-așa cântă de cu dor,\nFrunzele în vânt că zbor;\nȘ-așa cântă de cu jale,\nDe pică frunza pe cale;\nȘ-așa cântă de duios,\nDe pică frunzele jos.",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-059",
+   "text": "Foaie verde de pelin,\nStrăinu-s, Doamne, străin.\nStrăinu-s ca pasărea,\nN-am milă nicăierea:\nStrăinu-s ca puiul de mierlă,\nNu capăt nici prânz, nici cină;\nStrăinu-s ca puiul de cuc,\nMilă n-am unde mă duc!",
+   "score": null
+  }
+ ],
+ "g-045": [
+  {
+   "id": "folk-jb1895-019",
+   "text": "Fagilor frumoșilor,\nFagilor umbroșilor,\nFaceți-mi un pic de umbră,\nSă mă umbresc cu-a mea mândră;\nCă am mândră tinerea,\nTinerea și gingășea,\nȘi îi arde soarele\nPieptul cu mărgelele,\nBrâul și inelele!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-058",
+   "text": "Foaie verde, bob năut,\nLungu-i drumul și bătut;\nNu-i bătut de car cu boi,\nNici de turmele de oi,\nCi de ochișorii mei.\nHaide, pui de turturea,\nDe-mi arată cărarea,\nSă mă duc în țara mea.\nȚara mea e lapte dulce\nȘi din ea nu m-aș mai duce!",
+   "score": null
+  }
+ ],
+ "g-051": [
+  {
+   "id": "folk-jb1895-027",
+   "text": "Vai de min’, ce-mi place mie,\nMăru roșu din hârtie,\nBadea, care știe-a scrie;\nMăru roșu jumătate,\nBădița, care ști’ carte!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-080",
+   "text": "Harnică-i nevasta mea,\nHarnică, dracu s-o ia!\nC-avem cânepă de vară\nȘ-o mănâncă focul pe-afară,\nIară cânepa de toamnă\nÎn șopron stă ca o doamnă!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-007",
+   "text": "Pentru mândra, care-mi place,\nTrei zile la domni aș face;\nDa pentru care-i urâtă,\nUna mică-mi pare multă.",
+   "score": null
+  }
+ ],
+ "g-052": [
+  {
+   "id": "folk-jb1895-057",
+   "text": "Bate-mi vântul dinspre munți,\nOf, dorule!\nVine-mi dor de la părinți;\nBate-mi vântul dinspre deal,\nVine-mi dor de la Ardeal!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-026",
+   "text": "Tătăișă, draga mea,\nNu te tare supăra,\nCă mândră ca dumneata\nNu-i nime, câtu-i lumea;\nȘi câtu-i satul de mare\nNu-i casă c-a dumitale:\nLa ferești\nCu flori domnești!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-045",
+   "text": "Vai de mine, cât dor duc,\nColea seara când mă culc;\nDimineața, când mă scol,\nSunt cu sânul plin de dor;\nDimineața când mă-mbrac,\nSunt cu sânul plin de drag!",
+   "score": null
+  }
+ ],
+ "g-058": [
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  },
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  },
+  {
+   "id": "rap-original-021",
+   "text": "No, bade, stai oleacă, nu te grăbi la drum,\nCă-n Ardeal tot ce-i fain se face încet, ca acum.\nMama pune pită caldă lângă curechi pe masă,\nȘi-mi zice „hodinește-te, că ești la tine-acasă”.",
+   "score": null
+  }
+ ],
+ "g-061": [
+  {
+   "id": "rap-original-008",
+   "text": "La etajul patru plouă peste blocuri cenușii,\nVecinii sting luminile, eu strâng idei târzii.\nPe geam se scurg minute ca versurile-n caiet,\nȘi dintr-o zi obișnuită fac un mic portret.",
+   "score": null
+  },
+  {
+   "id": "rap-original-012",
+   "text": "În cartier, la colț, se schimbă vești și salutări,\nPe ziduri se așază umbre lungi de înserări.\nNu-i locul din reviste, dar îl cunosc pe nume,\nAici am prins curaj să ies cu vocea mea în lume.",
+   "score": null
+  },
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  }
+ ],
+ "g-062": [
+  {
+   "id": "rap-original-008",
+   "text": "La etajul patru plouă peste blocuri cenușii,\nVecinii sting luminile, eu strâng idei târzii.\nPe geam se scurg minute ca versurile-n caiet,\nȘi dintr-o zi obișnuită fac un mic portret.",
+   "score": null
+  },
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  },
+  {
+   "id": "rap-original-013",
+   "text": "Îți las, zi de mâine, o promisiune mică,\nSă nu mă-ntorc din drum când apare câte-o frică.\nSă-mi țin aproape oamenii, să spun ce am de spus,\nȘi-n orice zi mai grea să caut drumul în sus.",
+   "score": null
+  }
+ ],
+ "g-064": [
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  },
+  {
+   "id": "rap-original-013",
+   "text": "Îți las, zi de mâine, o promisiune mică,\nSă nu mă-ntorc din drum când apare câte-o frică.\nSă-mi țin aproape oamenii, să spun ce am de spus,\nȘi-n orice zi mai grea să caut drumul în sus.",
+   "score": null
+  },
+  {
+   "id": "rap-original-015",
+   "text": "În bibliotecă-i liniște, dar paginile vorbesc,\nDespre drumuri și-ntrebări pe care le regăsesc.\nÎntorc încet o filă, afară ninge lin,\nȘi plec cu alte gânduri decât cele cu care vin.",
+   "score": null
+  }
+ ],
+ "g-066": [
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  },
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  },
+  {
+   "id": "rap-original-015",
+   "text": "În bibliotecă-i liniște, dar paginile vorbesc,\nDespre drumuri și-ntrebări pe care le regăsesc.\nÎntorc încet o filă, afară ninge lin,\nȘi plec cu alte gânduri decât cele cu care vin.",
+   "score": null
+  }
+ ],
+ "g-067": [
+  {
+   "id": "rap-original-010",
+   "text": "Ciocanul bate ritmul, o roată se rotește,\nUn om repară lucruri și-n liniște zâmbește.\nMă uit la mâini muncite, la timpul lor cinstit,\nȘi scriu despre răbdarea cu care-au construit.",
+   "score": null
+  },
+  {
+   "id": "rap-original-004",
+   "text": "În piață se aud povești pe lângă mere coapte,\nO bunică pune-n sacoșă răbdare pentru noapte.\nUn vânzător își strigă marfa peste zarvă,\nEu prind ritmul dintre tarabe și-l așez pe-o coală albă.",
+   "score": null
+  },
+  {
+   "id": "rap-original-015",
+   "text": "În bibliotecă-i liniște, dar paginile vorbesc,\nDespre drumuri și-ntrebări pe care le regăsesc.\nÎntorc încet o filă, afară ninge lin,\nȘi plec cu alte gânduri decât cele cu care vin.",
+   "score": null
+  }
+ ],
+ "g-079": [
+  {
+   "id": "rap-original-014",
+   "text": "Nu am reflectoare, doar un bec pe coridor,\nDar pun în patru versuri ce mă doare și mi-e dor.\nCând vocea se ridică, nu caut aplauze,\nCi un adevăr mai simplu între două scurte pauze.",
+   "score": null
+  },
+  {
+   "id": "rap-original-007",
+   "text": "Nu-mi trebuie ecoul ca să știu ce am de spus,\nCând pașii sunt nesiguri, îmi țin privirea sus.\nNu vreau să fiu o copie dintr-un refren străin,\nÎmi caut vocea proprie și-nvăț să o susțin.",
+   "score": null
+  },
+  {
+   "id": "rap-original-002",
+   "text": "Departe de colină, orașul pare-un val,\nDar port în buzunar un colț de cer din Ardeal.\nCând lumea-mi cere grabă, eu aleg să-mi amintesc\nDe drumul dintre case și oamenii ce-i iubesc.",
+   "score": null
+  }
+ ],
+ "g-082": [
+  {
+   "id": "gloss-no-bine",
+   "text": "„no” sau „noa” (interjecție, Transilvania): „Ei (bine)!”; deci „no, bine” înseamnă „ei bine”.",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-057",
+   "text": "Bate-mi vântul dinspre munți,\nOf, dorule!\nVine-mi dor de la părinți;\nBate-mi vântul dinspre deal,\nVine-mi dor de la Ardeal!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-026",
+   "text": "Tătăișă, draga mea,\nNu te tare supăra,\nCă mândră ca dumneata\nNu-i nime, câtu-i lumea;\nȘi câtu-i satul de mare\nNu-i casă c-a dumitale:\nLa ferești\nCu flori domnești!",
+   "score": null
+  }
+ ],
+ "g-086": [
+  {
+   "id": "folk-jb1895-036",
+   "text": "Dragu mi-i câmpu cu flori\nȘi bădița cu surori.\nDragu mi-i câmpu cu ceață\nȘi badiu cu chica creață.\nDragu mi-i badiu din joc\nCă miroasă-a busuioc!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-012",
+   "text": "Pentru tine, rujă plină,\nNici n-am somn, nici n-am odihnă;\nPentru tine, rujă creață,\nNici n-am somn, nici n-am viață!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-035",
+   "text": "Dragu mi-i câmpu cu flori\nȘi mândra cu cingători;\nDragu mi-i câmpu cu ceață\nȘi mândra cu ie creață!",
+   "score": null
+  }
+ ],
+ "g-090": [
+  {
+   "id": "gloss-oleaca",
+   "text": "„oleacă” (popular, regional): puțin de tot.",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-045",
+   "text": "Vai de mine, cât dor duc,\nColea seara când mă culc;\nDimineața, când mă scol,\nSunt cu sânul plin de dor;\nDimineața când mă-mbrac,\nSunt cu sânul plin de drag!",
+   "score": null
+  },
+  {
+   "id": "folk-jb1895-041",
+   "text": "Ieșii seara pe uliță\nȘi-mi văzui mândra-n portiță\nGata ca o păuniță:\nMândra mea pe lume una,\nCumu-i între stele luna!…\nPărul ei mătasă moale\nCa și inul când înfloare;\nÎmpănată cu scumpie,\nTuturor dragă… și mie!",
+   "score": null
+  }
+ ]
+}
