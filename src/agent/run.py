@@ -66,7 +66,8 @@ def show(kind, data):
 async def main_async(args):
     args.server_log.parent.mkdir(parents=True, exist_ok=True)
     llm = make_generator(args.model, dry_run=args.dry_run, gemini_model=args.gemini_model,
-                         min_interval=args.min_interval)
+                         min_interval=args.min_interval, adapter=args.adapter,
+                         repetition_penalty=args.repetition_penalty)
     command = server_command(args.server_log.resolve())
     params = StdioServerParameters(command=command[0], args=command[1:], cwd=ROOT,
                                    env={**os.environ, "RAG_METHOD": args.retrieval})
@@ -101,10 +102,14 @@ def main():
                         default="qwen3-4b",
                         help="qwen3-4b (default, the project's SLM), qwen3-4b-qlora (fine-tuned SLM v1, "
                              "adapter in models/qwen3-4b-qlora-v1), gemma3-4b, or gemini (commercial baseline).")
+    parser.add_argument("--adapter", type=Path,
+                        help="LoRA adapter folder for qwen3-4b-qlora (default: models/qwen3-4b-qlora-v1).")
+    parser.add_argument("--repetition-penalty", type=float,
+                        help="Hugging Face repetition_penalty (e.g. 1.1 for Qwen3-4B / v1).")
     parser.add_argument("--gemini-model", default=API_MODELS["gemini"])
     parser.add_argument("--min-interval", type=float, default=5.0, help="Seconds between Gemini calls.")
-    parser.add_argument("--retrieval", choices=["hybrid", "dense"], default="hybrid",
-                        help="hybrid = E3 best setup (default); dense = Week 8 baseline.")
+    parser.add_argument("--retrieval", choices=["week11", "hybrid", "dense"], default="week11",
+                        help="week11 = selected Week 11 hybrid (default); hybrid = E3 with reranker; dense = Week 8 baseline.")
     parser.add_argument("--max-revisions", type=int, default=MAX_REVISIONS)
     parser.add_argument("--dry-run", action="store_true", help="Fixed stand-in model: tests the loop without a GPU or key.")
     parser.add_argument("--json", type=Path, help="Save the full trace to this file.")
